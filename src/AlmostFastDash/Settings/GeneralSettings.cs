@@ -28,6 +28,17 @@ namespace AlmostFastDash.Settings
         /// <summary>Only your class, in a multiclass race.</summary>
         public bool TowerClassOnly { get; set; }
 
+        /// <summary>
+        /// The app launcher: other programs to start with iRacing (and close after it), from Settings › Launcher. Off
+        /// until it's turned on. The running dashboard starts them when iRacing starts and closes the ones it started.
+        /// </summary>
+        public bool LauncherEnabled { get; set; }
+        public List<LaunchApp> LauncherApps { get; set; } = new List<LaunchApp>();
+        /// <summary>Start the apps when iRacing starts a session (the dashboard must be running).</summary>
+        public bool LaunchWithIRacing { get; set; } = true;
+        /// <summary>Close the apps the launcher started once iRacing has closed.</summary>
+        public bool CloseWithIRacing { get; set; } = true;
+
         public int ScreenBrightness { get; set; } = 100;
 
         /// <summary>The wheel screen is sent only the parts of each frame that changed (much less to send). Off sends every frame
@@ -132,5 +143,22 @@ namespace AlmostFastDash.Settings
         public bool BrowEnabled { get; set; } = true;
         public string BrowPort { get; set; }
         public int BrowLedCount { get; set; } = 20;
+    }
+}
+
+namespace AlmostFastDash.Settings
+{
+    /// <summary>One program the launcher starts: Crew Chief, Garage 61, SimHub, a spotter, a stream tool.</summary>
+    internal sealed class LaunchApp
+    {
+        public string Path { get; set; } = "";
+        public string Arguments { get; set; } = "";
+        /// <summary>Seconds to wait after the app before it, so slow starters don't fight over the disk.</summary>
+        public int DelaySeconds { get; set; }
+        public bool Minimized { get; set; }
+        public bool Enabled { get; set; } = true;
+
+        /// <summary>The program's name: its file name without .exe.</summary>
+        public string Name => System.IO.Path.GetFileNameWithoutExtension(Path ?? "");
     }
 }

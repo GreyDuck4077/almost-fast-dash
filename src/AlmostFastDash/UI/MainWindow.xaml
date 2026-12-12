@@ -716,6 +716,67 @@
                         </StackPanel>
                     </Border>
 
+                    <!-- The app launcher: other programs to start with iRacing and close after it (MainWindow.Launcher.cs) -->
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,24,0">
+                                    <TextBlock Text="Launcher" Style="{StaticResource T.Title}"/>
+                                    <TextBlock Text="Start your other racing apps (Crew Chief, Garage 61, a spotter, OBS) with iRacing, and close them when it closes." Style="{StaticResource T.Caption}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <CheckBox x:Name="LauncherToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Top" Checked="Launcher_Changed" Unchecked="Launcher_Changed"/>
+                            </Grid>
+                            <StackPanel x:Name="LauncherOptions" Margin="0,18,0,0">
+                                <ItemsControl x:Name="LauncherList">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{DynamicResource Brush.SurfaceRaised}" CornerRadius="3" Padding="12,8" Margin="0,0,0,6">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding Enabled}" VerticalAlignment="Center" Margin="0,0,14,0" ToolTip="Start this app" Checked="LauncherApp_Changed" Unchecked="LauncherApp_Changed"/>
+                                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding Name}" Style="{StaticResource T.Label}"/>
+                                                        <TextBlock Text="{Binding Path}" Style="{StaticResource T.Caption}" TextTrimming="CharacterEllipsis"/>
+                                                    </StackPanel>
+                                                    <TextBlock Grid.Column="2" Text="Wait" Style="{StaticResource T.Caption}" VerticalAlignment="Center" Margin="12,0,6,0"/>
+                                                    <TextBox Grid.Column="3" Width="44" Text="{Binding DelaySeconds, UpdateSourceTrigger=LostFocus}" VerticalAlignment="Center" ToolTip="Seconds to wait before starting it" LostFocus="LauncherApp_Changed"/>
+                                                    <CheckBox Grid.Column="4" Content="Minimized" IsChecked="{Binding Minimized}" VerticalAlignment="Center" Margin="14,0,8,0" Foreground="{DynamicResource Brush.TextSecondary}" Checked="LauncherApp_Changed" Unchecked="LauncherApp_Changed"/>
+                                                    <Button Grid.Column="5" Style="{StaticResource Btn.Ghost}" Content="Remove" Tag="{Binding}" Click="LauncherRemove_Click" VerticalAlignment="Center"/>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock x:Name="LauncherEmpty" Text="No apps yet. Add the programs you run alongside iRacing." Style="{StaticResource T.Caption}" Margin="0,0,0,10"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,4,0,14">
+                                    <Button Style="{StaticResource Btn.Primary}" Content="Add an app" Click="LauncherAdd_Click"/>
+                                    <Button Style="{StaticResource Btn.Ghost}" Content="Launch now" Margin="8,0,0,0" Click="LauncherLaunch_Click"/>
+                                    <Button Style="{StaticResource Btn.Ghost}" Content="Close them" Margin="8,0,0,0" Click="LauncherClose_Click"/>
+                                </StackPanel>
+                                <Border Style="{StaticResource Divider}"/>
+                                <Grid Style="{StaticResource Row}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                        <TextBlock Text="Start them with iRacing" Style="{StaticResource T.Label}"/>
+                                        <TextBlock Text="When iRacing starts a session, while the dashboard runs. Apps already open are left as they are." Style="{StaticResource T.Caption}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                    <CheckBox x:Name="LaunchWithToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" Checked="Launcher_Changed" Unchecked="Launcher_Changed"/>
+                                </Grid>
+                                <Grid Style="{StaticResource Row}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                        <TextBlock Text="Close them after iRacing" Style="{StaticResource T.Label}"/>
+                                        <TextBlock Text="Only the apps the launcher started, 20 seconds after iRacing closes." Style="{StaticResource T.Caption}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                    <CheckBox x:Name="CloseWithToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" Checked="Launcher_Changed" Unchecked="Launcher_Changed"/>
+                                </Grid>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Text="Units" Style="{StaticResource T.Title}"/>
@@ -902,4 +963,4 @@
             </Border>
         </Grid>
     </Grid>
-</Window>
+</Window>

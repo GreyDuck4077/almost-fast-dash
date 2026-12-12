@@ -40,6 +40,7 @@ namespace AlmostFastDash.UI
             AutoSwitchToggle.IsChecked = general.AutoSwitchByDiscipline;
             DiagnosticsToggle.IsChecked = general.DiagnosticsEnabled;
             LoadParts();
+            LoadLauncher();
             MoveOldStartupShortcut();
             StartupToggle.IsChecked = File.Exists(StartupShortcutPath);
         }

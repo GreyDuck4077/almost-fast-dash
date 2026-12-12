@@ -123,6 +123,7 @@ namespace AlmostFastDash.Runner
             LightLoop lights = null;
             ScreenSender wheel = null;
             TowerOverlay tower = null;
+            LauncherPart launcher = null;
             void FollowParts()
             {
                 GeneralSettings parts = runtime.Settings.General;
@@ -149,6 +150,8 @@ namespace AlmostFastDash.Runner
                     Console.WriteLine("Standings tower turned off.");
                 }
                 else if (parts.StandingsTowerEnabled && tower == null) tower = new TowerOverlay();
+                if (parts.LauncherEnabled && launcher == null) launcher = new LauncherPart();
+                else if (!parts.LauncherEnabled) launcher = null;
             }
             using (new FineTimer())
             {
@@ -208,6 +211,7 @@ namespace AlmostFastDash.Runner
                         }
                         wheel?.SetBrightness(runtime.Settings.General.ScreenBrightness);
                         tower?.Update(snapshot, general);
+                        launcher?.Update(snapshot, general);
 
                         bool shiftFlashOn = snapshot.ShiftAlert && ((Environment.TickCount / 140) & 1) == 0;
                         if (snapshot.Connected)
