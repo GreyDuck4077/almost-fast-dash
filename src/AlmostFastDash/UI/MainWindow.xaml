@@ -261,7 +261,7 @@
                             </Grid.ColumnDefinitions>
                             <!-- The wheel screen, and the LEDs of every set-up device under it -->
                             <StackPanel Width="512">
-                                <Border Width="512" Height="288" CornerRadius="10" BorderBrush="#232A35" BorderThickness="1" Background="#07090C">
+                                <Border Width="512" Height="288" CornerRadius="10" BorderBrush="#2C2C37" BorderThickness="1" Background="#0C0C10">
                                     <Border CornerRadius="9">
                                         <Border.Background>
                                             <ImageBrush x:Name="PreviewBrush" Stretch="Uniform"/>
@@ -826,7 +826,7 @@
         <!-- ================= First start: a thank-you over the whole window, once (GeneralSettings.ShowThanks) ================= -->
         <Grid x:Name="ThanksOverlay" Grid.ColumnSpan="2" Visibility="Collapsed" Background="#B8000000"
               MouseLeftButtonDown="ThanksBackdrop_MouseLeftButtonDown">
-            <Border Style="{StaticResource Card}" Width="470" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="30,28" Background="#1B212B"
+            <Border Style="{StaticResource Card}" Width="470" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="30,28" Background="#1B1B24"
                     MouseLeftButtonDown="ThanksCard_MouseLeftButtonDown">
                 <StackPanel>
                     <Image Source="pack://application:,,,/AlmostFastDash;component/Assets/AppIcon.png" Width="52" Height="52"

@@ -52,8 +52,8 @@ namespace AlmostFastDash.Lights
                 panel.Children.Add(row);
                 DeviceStages.Children.Add(new Border
                 {
-                    Background = new SolidColorBrush(Color.FromRgb(5, 7, 10)),
-                        BorderBrush = new SolidColorBrush(Color.FromRgb(29, 35, 45)), BorderThickness = new Thickness(1),
+                    Background = new SolidColorBrush(Color.FromRgb(10, 10, 14)),
+                        BorderBrush = new SolidColorBrush(Color.FromRgb(44, 44, 55)), BorderThickness = new Thickness(1),
                     CornerRadius = new CornerRadius(12), Padding = new Thickness(16, 12, 16, 12), Margin = new Thickness(0, 0, 0, 12),
                     Child = panel
                 });

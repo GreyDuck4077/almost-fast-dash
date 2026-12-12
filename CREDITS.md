@@ -1,7 +1,7 @@
 # Credits and notices
 
 Almost Fast Dash is free software under the GNU General Public License v3.0 (see
-[LICENSE](LICENSE)). It includes no third-party code or libraries (only the Roboto font, below): it is built
+[LICENSE](LICENSE)). It includes no third-party code or libraries (only the Roboto and Azeret Mono fonts, below): it is built
 only on Windows and the .NET Framework that ships with it. It does talk to other
 people's software and hardware, and it was built on their published work. This
 page credits them and explains exactly what was used.
@@ -114,6 +114,10 @@ No code from SimHub or from VoCore's driver is included.
   the font iRacing lists for its own UI, is built into the exe. Roboto is
   © Google and licensed under the
   [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+- [Azeret Mono](https://fonts.google.com/specimen/Azeret+Mono), the monospaced
+  font iRacing lists for its own UI, is built into the exe for numbers and
+  formulas. It is © 2021 The Azeret Project Authors and licensed under the SIL
+  Open Font License 1.1, included as `src/AlmostFastDash/Assets/Fonts/AzeretMono-OFL.txt`.
 
 ## Trademarks
 

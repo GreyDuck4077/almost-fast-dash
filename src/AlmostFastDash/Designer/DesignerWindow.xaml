@@ -136,11 +136,11 @@
                     <Border Width="30" Height="30" CornerRadius="8" Margin="0,0,10,0">
                         <Border.Background>
                             <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                <GradientStop Color="#2DD4BF"/>
-                                <GradientStop Color="#3B82F6" Offset="1"/>
+                                <GradientStop Color="#3D7BF7"/>
+                                <GradientStop Color="#254185" Offset="1"/>
                             </LinearGradientBrush>
                         </Border.Background>
-                        <TextBlock Style="{StaticResource T.Icon}" Text="&#xE790;" FontSize="14" Foreground="#04221E" HorizontalAlignment="Center"/>
+                        <TextBlock Style="{StaticResource T.Icon}" Text="&#xE790;" FontSize="14" Foreground="#FFFFFF" HorizontalAlignment="Center"/>
                     </Border>
                     <StackPanel VerticalAlignment="Center" MinWidth="120">
                         <TextBlock x:Name="TitleText" Text="Dashboard" FontWeight="SemiBold"/>
@@ -265,8 +265,8 @@
                 <DrawingBrush TileMode="Tile" Viewport="0,0,22,22" ViewportUnits="Absolute" Stretch="None">
                     <DrawingBrush.Drawing>
                         <DrawingGroup>
-                            <GeometryDrawing Brush="#07090C" Geometry="M0,0 H22 V22 H0 Z"/>
-                            <GeometryDrawing Brush="#1B212B" Geometry="M10.4,10.4 H11.6 V11.6 H10.4 Z"/>
+                            <GeometryDrawing Brush="#0C0C10" Geometry="M0,0 H22 V22 H0 Z"/>
+                            <GeometryDrawing Brush="#1B1B24" Geometry="M10.4,10.4 H11.6 V11.6 H10.4 Z"/>
                         </DrawingGroup>
                     </DrawingBrush.Drawing>
                 </DrawingBrush>
@@ -277,7 +277,7 @@
                     <Grid.LayoutTransform>
                         <ScaleTransform x:Name="CanvasScale" ScaleX="1" ScaleY="1"/>
                     </Grid.LayoutTransform>
-                    <Border x:Name="Bezel" Width="854" Height="480" BorderBrush="#2A323E" BorderThickness="0">
+                    <Border x:Name="Bezel" Width="854" Height="480" BorderBrush="#3A3A46" BorderThickness="0">
                         <Border.Effect>
                             <DropShadowEffect BlurRadius="40" ShadowDepth="0" Opacity="0.6" Color="Black"/>
                         </Border.Effect>

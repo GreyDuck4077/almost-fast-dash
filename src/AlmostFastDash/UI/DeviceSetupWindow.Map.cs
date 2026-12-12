@@ -140,7 +140,7 @@ namespace AlmostFastDash.UI
             _mapDrawing = new ContentControl { HorizontalAlignment = HorizontalAlignment.Center };
             body.Children.Add(new Border
             {
-                Background = new SolidColorBrush(Color.FromRgb(5, 7, 10)), BorderBrush = (Brush)FindResource("Brush.Border"),
+                Background = new SolidColorBrush(Color.FromRgb(10, 10, 14)), BorderBrush = (Brush)FindResource("Brush.Border"),
                     BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(12), Padding = new Thickness(24), Child = _mapDrawing
             });
