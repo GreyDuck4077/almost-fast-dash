@@ -156,7 +156,7 @@ namespace AlmostFastDash.UI
                 IntPtr hwnd = new WindowInteropHelper(this).Handle;
                 int dark = 1;
                 DwmSetWindowAttribute(hwnd, 20, ref dark, sizeof(int));
-                int caption = 0x00130E0B; // COLORREF (BGR) of Brush.Bg #0B0E13
+                int caption = 0x00181212; // COLORREF (BGR) of Brush.Bg #121218
                 DwmSetWindowAttribute(hwnd, 35, ref caption, sizeof(int));
             }
             catch { }

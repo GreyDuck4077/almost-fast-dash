@@ -1,7 +1,7 @@
 # Credits and notices
 
 Almost Fast Dash is free software under the GNU General Public License v3.0 (see
-[LICENSE](LICENSE)). It includes no third-party code or libraries: it is built
+[LICENSE](LICENSE)). It includes no third-party code or libraries (only the Roboto font, below): it is built
 only on Windows and the .NET Framework that ships with it. It does talk to other
 people's software and hardware, and it was built on their published work. This
 page credits them and explains exactly what was used.
@@ -107,6 +107,13 @@ No code from SimHub or from VoCore's driver is included.
   project's own code. No artwork is copied.
 - Bahnschrift and Segoe UI are Windows fonts. The app uses them from Windows and
   doesn't include them.
+- The app's look follows iRacing's in-sim UI. Its panel colour, `#1B1B24`, is the
+  one [benofficial2's Official Overlays](https://github.com/fixfactory/bo2-official-overlays)
+  (GPL-3.0-or-later) documents as matching iRacing's new UI.
+- [Roboto](https://fonts.google.com/specimen/Roboto) (Regular, Medium and Bold),
+  the font iRacing lists for its own UI, is built into the exe. Roboto is
+  © Google and licensed under the
+  [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
 ## Trademarks
 
