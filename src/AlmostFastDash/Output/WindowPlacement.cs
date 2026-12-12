@@ -89,6 +89,14 @@ namespace AlmostFastDash.Output
         /// </summary>
         internal static Rectangle Default(string mode, double aspect, Rectangle work)
         {
+            if (mode == StandingsTower)
+            {
+                // Down the left side, as on a race broadcast.
+                double tall = work.Height * 0.62, wide = tall * aspect;
+                if (wide > work.Width * 0.24) { wide = work.Width * 0.24; tall = wide / aspect; }
+                return new Rectangle(work.X + (int)(work.Width * 0.012), work.Y + (int)(work.Height * 0.1), (int)Math.Round(wide),
+                    (int)Math.Round(tall));
+            }
             bool overlay = mode == "Overlay";
             double height = work.Height * (overlay ? 0.26 : 0.45), width = height * aspect;
             double widest = work.Width * (overlay ? 0.6 : 0.7);
@@ -101,6 +109,9 @@ namespace AlmostFastDash.Output
 
         /// <summary>Narrower than this and the dashboard can't be read, or grabbed to make it bigger again.</summary>
         internal const int MinimumWidth = 160;
+
+        /// <summary>The name the standings tower's place is kept under.</summary>
+        internal const string StandingsTower = "Standings";
     }
 
     /// <summary>
@@ -113,12 +124,18 @@ namespace AlmostFastDash.Output
         private static readonly string FilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "overlay.unlock");
         private const double FreshSeconds = 3;
         private static DateTime _nextReadUtc;
-        private static bool _requested;
+        private static string _requested;
 
-        /// <summary>Asks for the overlay to be unlocked (call at least every second while placing it).</summary>
-        public static void Write()
+        /// <summary>What the file names when the standings tower is being placed rather than the dashboard.</summary>
+        public const string Tower = "tower";
+
+        /// <summary>
+        /// Asks for the overlay to be unlocked (call at least every second while placing it): the dashboard over the game,
+        /// or with <see cref="Tower"/> the standings tower.
+        /// </summary>
+        public static void Write(string which = "unlock")
         {
-            try { File.WriteAllText(FilePath, "unlock"); }
+            try { File.WriteAllText(FilePath, which); }
             catch (IOException) { }
             catch (UnauthorizedAccessException) { }
         }
@@ -130,20 +147,22 @@ namespace AlmostFastDash.Output
             catch (UnauthorizedAccessException) { }
         }
 
-        /// <summary>Whether the overlay should be unlocked now; the file is looked at four times a second at most.</summary>
-        public static bool Requested()
+        /// <summary>Whether that overlay should be unlocked now; the file is looked at four times a second at most.</summary>
+        public static bool Requested(string which = "unlock")
         {
             DateTime now = DateTime.UtcNow;
-            if (now < _nextReadUtc) return _requested;
-            _nextReadUtc = now.AddMilliseconds(250);
-            try
+            if (now >= _nextReadUtc)
             {
-                var file = new FileInfo(FilePath);
-                _requested = file.Exists && IsFresh(file.LastWriteTimeUtc, now);
+                _nextReadUtc = now.AddMilliseconds(250);
+                try
+                {
+                    var file = new FileInfo(FilePath);
+                    _requested = file.Exists && IsFresh(file.LastWriteTimeUtc, now) ? File.ReadAllText(FilePath).Trim() : null;
+                }
+                catch (IOException) { _requested = null; }
+                catch (UnauthorizedAccessException) { _requested = null; }
             }
-            catch (IOException) { _requested = false; }
-            catch (UnauthorizedAccessException) { _requested = false; }
-            return _requested;
+            return _requested == which;
         }
 
         internal static bool IsFresh(DateTime writtenUtc, DateTime nowUtc) => (nowUtc - writtenUtc).TotalSeconds <= FreshSeconds;

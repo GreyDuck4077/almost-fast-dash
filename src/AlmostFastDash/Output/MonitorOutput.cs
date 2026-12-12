@@ -51,10 +51,13 @@ namespace AlmostFastDash.Output
         private int _opacity = 100;
         private string _title;
         private DrawingRectangle _place;
+        // The name its place is kept under in dashboard.window: its mode, or its own name for an overlay such as the standings tower.
+        private readonly string _placeKey;
 
-        private MonitorOutput(string mode, MonitorChoice display, DrawingSize dashboard, string title)
+        private MonitorOutput(string mode, MonitorChoice display, DrawingSize dashboard, string title, string placeKey = null)
         {
             Mode = mode;
+            _placeKey = placeKey ?? mode;
             Device = display?.Device;
             DashboardSize = dashboard;
             _aspect = dashboard.Width > 0 && dashboard.Height > 0 ? (double)dashboard.Width / dashboard.Height : 16 / 9.0;
@@ -62,7 +65,7 @@ namespace AlmostFastDash.Output
             // Over the game it waits to be shown, so it never flashes up over the desktop.
             _wanted = mode != Overlay;
             DrawingRectangle place = mode == FullScreen ? display.Bounds
-                : WindowPlacement.Resolve(WindowPlacement.Load(mode), mode, dashboard,
+                : WindowPlacement.Resolve(WindowPlacement.Load(_placeKey), _placeKey, dashboard,
                 System.Windows.Forms.Screen.AllScreens.Select(s => s.Bounds).ToArray(),
                 System.Windows.Forms.Screen.PrimaryScreen.WorkingArea);
             _place = place;
@@ -71,6 +74,16 @@ namespace AlmostFastDash.Output
             _thread.Start();
             _started.Wait(5000);
         }
+
+        /// <summary>
+        /// An overlay of its own over the game (the standings tower), placed under <paramref name="placeKey"/>: like the dashboard
+        /// over the game, see-through, clicked through and never active, shown by <see cref="Update"/>.
+        /// </summary>
+        public static MonitorOutput OverGame(string placeKey, DrawingSize size, string title) =>
+            new MonitorOutput(Overlay, null, size, title, placeKey);
+
+        /// <summary>Its size on screen in pixels, as last placed or resized: what to draw at for sharp text.</summary>
+        public DrawingSize PlaceSize => _place.Size;
 
         /// <summary>FullScreen, Window or Overlay.</summary>
         public string Mode { get; }
@@ -406,13 +419,13 @@ namespace AlmostFastDash.Output
             ClientToScreen(_handle, ref corner);
             if (client.Right <= 0 || client.Bottom <= 0) return;
             _place = new DrawingRectangle(corner.X, corner.Y, client.Right, client.Bottom);
-            WindowPlacement.Save(Mode, _place);
+            WindowPlacement.Save(_placeKey, _place);
         }
 
         /// <summary>What shows while the dashboard over the game is unlocked: a frame, a note, and a corner to drag.</summary>
         private FrameworkElement PlacingFrame()
         {
-            var accent = new SolidColorBrush(Color.FromRgb(45, 212, 191));
+            var accent = new SolidColorBrush(Color.FromRgb(61, 123, 247));
             var grid = new Grid { Visibility = Visibility.Collapsed };
             // Faint enough to see the dashboard through, there to grab even where the dashboard is see-through.
             grid.Children.Add(new Border { Background = new SolidColorBrush(Color.FromArgb(70, 0, 0, 0)), BorderBrush = accent,

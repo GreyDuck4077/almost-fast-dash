@@ -122,6 +122,7 @@ namespace AlmostFastDash.Runner
             // looking for the hardware), and it starts or stops within a second of the switch.
             LightLoop lights = null;
             ScreenSender wheel = null;
+            TowerOverlay tower = null;
             void FollowParts()
             {
                 GeneralSettings parts = runtime.Settings.General;
@@ -141,6 +142,13 @@ namespace AlmostFastDash.Runner
                     wheel = null;
                     Console.WriteLine("Wheel screen turned off.");
                 }
+                if (!parts.StandingsTowerEnabled && tower != null)
+                {
+                    tower.Dispose();
+                    tower = null;
+                    Console.WriteLine("Standings tower turned off.");
+                }
+                else if (parts.StandingsTowerEnabled && tower == null) tower = new TowerOverlay();
             }
             using (new FineTimer())
             {
@@ -199,6 +207,7 @@ namespace AlmostFastDash.Runner
                                 overlay && OverlayUnlock.Requested());
                         }
                         wheel?.SetBrightness(runtime.Settings.General.ScreenBrightness);
+                        tower?.Update(snapshot, general);
 
                         bool shiftFlashOn = snapshot.ShiftAlert && ((Environment.TickCount / 140) & 1) == 0;
                         if (snapshot.Connected)
@@ -355,6 +364,7 @@ namespace AlmostFastDash.Runner
                     monitor?.Dispose();
                     wheel?.Dispose();
                     lights?.Dispose();
+                    tower?.Dispose();
                     NoteHidden(null);
                 }
             }

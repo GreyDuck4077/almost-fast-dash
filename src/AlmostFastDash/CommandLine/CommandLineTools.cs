@@ -55,6 +55,8 @@ namespace AlmostFastDash.CommandLine
             string liveReport = ParseOption(args, "--live-check");
             if (liveReport != null) return LiveCheck.Run(liveReport,
                 int.TryParse(ParseOption(args, liveReport), out int liveSeconds) ? liveSeconds : 20);
+            string towerImage = ParseOption(args, "--render-tower");
+            if (towerImage != null) return RenderCommands.RenderTower(towerImage);
             string uiScenario = ParseOption(args, "--ui-snapshot");
             if (uiScenario != null) return UiSnapshot.Run(uiScenario, ParseOption(args, uiScenario) ?? "ui.png");
             return null;

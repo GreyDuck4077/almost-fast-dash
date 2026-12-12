@@ -16,6 +16,18 @@ namespace AlmostFastDash.Settings
         public bool WheelScreenEnabled { get; set; } = true;
         public bool LightsEnabled { get; set; } = true;
 
+        /// <summary>
+        /// The standings tower over the game: the running order down the left of the screen, as on a race broadcast. Off
+        /// until it's turned on, so an update never puts something new over the game unasked.
+        /// </summary>
+        public bool StandingsTowerEnabled { get; set; }
+        /// <summary>Rows in the tower, 10 to 30. With more cars than that, the leaders and the cars around you.</summary>
+        public int TowerRows { get; set; } = 20;
+        /// <summary>"Interval" (to the car ahead, as on TV) or "Leader" (to the leader).</summary>
+        public string TowerGap { get; set; } = "Interval";
+        /// <summary>Only your class, in a multiclass race.</summary>
+        public bool TowerClassOnly { get; set; }
+
         public int ScreenBrightness { get; set; } = 100;
 
         /// <summary>The wheel screen is sent only the parts of each frame that changed (much less to send). Off sends every frame

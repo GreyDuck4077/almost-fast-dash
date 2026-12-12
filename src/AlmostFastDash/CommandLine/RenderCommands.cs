@@ -7,6 +7,51 @@ namespace AlmostFastDash.CommandLine
 {
     internal static class RenderCommands
     {
+        /// <summary>
+        /// Saves pictures of the standings tower with the preview standings (--render-tower out.png): as a race with
+        /// intervals, gaps to the leader, a long field cut around you, and a practice; each over a grey backdrop.
+        /// </summary>
+        internal static int RenderTower(string path)
+        {
+            TelemetrySnapshot race = IRacingTelemetrySource.CreatePreviewSnapshot();
+            var cases = new List<Tuple<string, TowerModel, int>>
+            {
+                Tuple.Create("interval", TowerModel.From(race, 20, true, false), 20),
+                Tuple.Create("leader", TowerModel.From(race, 20, false, false), 20),
+                Tuple.Create("cut", TowerModel.From(race, 10, true, false), 10),
+            };
+            // You further back, so a ten-row tower has to jump from the leaders to you.
+            StandingsEntry[] moved = race.Standings.Select(r => new StandingsEntry
+            {
+                Position = r.Position, ClassPosition = r.ClassPosition, CarIdx = r.CarIdx, Name = r.Name, CarNumber = r.CarNumber,
+                ClassName = r.Position % 3 == 0 ? "GTP" : r.ClassName,
+                ClassColor = r.Position % 3 == 0 ? System.Drawing.Color.FromArgb(255, 89, 89) : r.ClassColor,
+                GapToLeader = r.GapToLeader, LapsBehind = r.LapsBehind, Laps = r.Laps, BestLap = r.BestLap,
+                InPits = r.InPits, IsPlayer = r.Position == 14
+            }).ToArray();
+            race.Standings = moved;
+            cases.Add(Tuple.Create("cut-multiclass", TowerModel.From(race, 10, true, false), 10));
+            int width = 300;
+            foreach (Tuple<string, TowerModel, int> c in cases)
+                using (var tower = new StandingsTower(c.Item3))
+                {
+                    tower.Draw(c.Item2, width);
+                    using (var picture = new System.Drawing.Bitmap(tower.Frame.Width + 40, tower.Frame.Height + 40))
+                    {
+                        using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(picture))
+                        {
+                            g.Clear(System.Drawing.Color.FromArgb(96, 104, 112));
+                            g.DrawImage(tower.Frame, 20, 20);
+                        }
+                        string file = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path)),
+                            Path.GetFileNameWithoutExtension(path) + "-" + c.Item1 + ".png");
+                        picture.Save(file, System.Drawing.Imaging.ImageFormat.Png);
+                        Console.WriteLine(file);
+                    }
+                }
+            return 0;
+        }
+
         /// <summary>Saves a picture of every saved dashboard (in settings.json next to the exe), in each state and on each page.</summary>
         internal static int RenderDashboards(string directory)
         {
