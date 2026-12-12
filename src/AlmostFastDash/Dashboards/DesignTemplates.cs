@@ -42,6 +42,8 @@ namespace AlmostFastDash.Dashboards
                 Description = "Ovals: full-height blind-spot bars, rev bars meeting in the middle, the relative and the race order." },
             new DesignTemplate { Id = "racedisplay", Name = "Race Display", Accent = "#00E08A", Create = Readable(RaceDisplay),
                 Description = "A pro race display: LED row, huge gear, timing columns; a wheel button pages to standings and engine." },
+            new DesignTemplate { Id = "paddock", Name = "Paddock", Accent = "#3D7BF7", Create = Readable(Paddock),
+                Description = "In the look of iRacing's own screens: flat dark panels, Roboto, timing, fuel and the relative." },
             new DesignTemplate { Id = "blank", Name = "Blank canvas", Accent = "#22D3EE", Create = Readable(Blank),
                 Description = "A dark background and nothing else, to build your own." },
         };

@@ -21,6 +21,10 @@ namespace AlmostFastDash.Overlays
         /// <summary>Roboto, the font iRacing lists for its own UI; Segoe UI if it can't be loaded.</summary>
         public static FontFamily Roboto => Family("Roboto");
 
+        /// <summary>Whether <paramref name="name"/> is one of the fonts built into the exe (Roboto).</summary>
+        public static bool IsBuiltIn(string name) =>
+            !string.IsNullOrWhiteSpace(name) && name.Trim().Equals("Roboto", StringComparison.OrdinalIgnoreCase);
+
         public static FontFamily Family(string name)
         {
             lock (Gate)

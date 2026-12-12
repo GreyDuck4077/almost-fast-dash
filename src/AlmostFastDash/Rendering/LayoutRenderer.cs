@@ -542,6 +542,13 @@ namespace AlmostFastDash.Rendering
             FontStyle style = bold ? FontStyle.Bold : FontStyle.Regular;
             try
             {
+                // Roboto is built into the exe (iRacing's own UI font), so it's there without being installed.
+                if (EmbeddedFonts.IsBuiltIn(family))
+                {
+                    font = new Font(EmbeddedFonts.Roboto, px, style, GraphicsUnit.Pixel);
+                    _fonts[key] = font;
+                    return font;
+                }
                 font = new Font(family, px, style, GraphicsUnit.Pixel);
                 // GDI+ silently substitutes unknown families; fall back to the house face instead.
                 if (!font.Name.Equals(family, StringComparison.OrdinalIgnoreCase) &&

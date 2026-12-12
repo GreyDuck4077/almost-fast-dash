@@ -14,7 +14,7 @@ namespace AlmostFastDash.UI
     public partial class MainWindow : Window
     {
         private static readonly string[] AccentPresetColors =
-            { "#2DD4BF", "#27C7D9", "#0A84FF", "#5E5CE6", "#BF5AF2", "#FF375F", "#FF9F0A", "#30D158" };
+            { "#2DD4BF", "#27C7D9", "#3D7BF7", "#5E5CE6", "#BF5AF2", "#FF375F", "#FF9F0A", "#30D158" };
 
         private readonly AppSettings _settings;
         private DashboardSettings _dashboard;
