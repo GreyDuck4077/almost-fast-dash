@@ -21,6 +21,8 @@ namespace AlmostFastDash.UI
         /// <summary>Whether a wheel screen is plugged in, looked up at most every two seconds.</summary>
         private bool ScreenPresent()
         {
+            // Turned off in Parts of the app: never looked for.
+            if (!_settings.General.WheelScreenEnabled) return false;
             if (DateTime.UtcNow - _screenCheckedAt < TimeSpan.FromSeconds(2)) return _screenPresent;
             _screenCheckedAt = DateTime.UtcNow;
             try { _screenPresent = WheelScreen.IsPresent(); }

@@ -8,6 +8,14 @@ namespace AlmostFastDash.Settings
         /// <summary>Every LED device that has been set up: the LEDs on a wheel screen, light bars, strips.</summary>
         public List<DeviceSettings> Devices { get; set; } = new List<DeviceSettings>();
 
+        /// <summary>
+        /// Parts of the app that can be turned off in Settings › Parts of the app. A part that's off never starts: no
+        /// thread, no looking for its hardware, and its controls are hidden. Settings from before these existed read
+        /// as on.
+        /// </summary>
+        public bool WheelScreenEnabled { get; set; } = true;
+        public bool LightsEnabled { get; set; } = true;
+
         public int ScreenBrightness { get; set; } = 100;
 
         /// <summary>The wheel screen is sent only the parts of each frame that changed (much less to send). Off sends every frame

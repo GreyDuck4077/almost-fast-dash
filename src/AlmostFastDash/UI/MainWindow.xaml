@@ -468,7 +468,7 @@
                                Text="Set each device up once and every dashboard uses it."/>
 
                     <!-- LED devices: everything with LEDs, each set up with the device wizard -->
-                    <Border Style="{StaticResource Card}">
+                    <Border x:Name="LedDevicesCard" Style="{StaticResource Card}">
                         <StackPanel>
                             <Grid Margin="0,0,0,18">
                                 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
@@ -490,7 +490,7 @@
                     </Border>
 
                     <!-- The wheel screen -->
-                    <Border Style="{StaticResource Card}">
+                    <Border x:Name="WheelScreenCard" Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Text="Wheel screen" Style="{StaticResource T.Title}"/>
                             <TextBlock Text="Only one program can drive it at a time, so close other dashboard software." Style="{StaticResource T.Caption}" Margin="0,4,0,18"/>
@@ -634,6 +634,31 @@
                     <TextBlock Text="Settings" Style="{StaticResource T.PageTitle}"/>
                     <TextBlock Style="{StaticResource T.Secondary}" Margin="0,6,0,24"
                                Text="Units, startup and how the app runs."/>
+
+                    <!-- Parts of the app: one that's off never starts and its controls are hidden (MainWindow.Parts.cs) -->
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="Parts of the app" Style="{StaticResource T.Title}"/>
+                            <TextBlock Text="Turn off what you don't use. A part that's off never starts, so it uses nothing." Style="{StaticResource T.Caption}" Margin="0,4,0,18"/>
+                            <Grid Style="{StaticResource Row}">
+                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                    <TextBlock Text="Wheel screen" Style="{StaticResource T.Label}"/>
+                                    <TextBlock Text="Off: the app never looks for a wheel screen over USB." Style="{StaticResource T.Caption}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <CheckBox x:Name="WheelScreenToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" Checked="Parts_Click" Unchecked="Parts_Click"/>
+                            </Grid>
+                            <Border Style="{StaticResource Divider}"/>
+                            <Grid Style="{StaticResource Row}">
+                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                    <TextBlock Text="LED lights" Style="{StaticResource T.Label}"/>
+                                    <TextBlock Text="Off: no LED loop, no device connections, and the light designer is hidden." Style="{StaticResource T.Caption}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <CheckBox x:Name="LightsToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" Checked="Parts_Click" Unchecked="Parts_Click"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
 
                     <Border Style="{StaticResource Card}">
                         <StackPanel>

@@ -107,6 +107,23 @@ namespace AlmostFastDash.UI
         private void UpdateLayeredPreview()
         {
             if (_dashboard == null) return;
+            if (!_settings.General.LightsEnabled)
+            {
+                // LED lights turned off in Parts of the app: just the screen preview, with no lights worked out
+                // and no devices touched.
+                AnimateEditorScreen(PreviewRequest.ForState(PreviewStateName, _previewSynthetic, _livePreview?.GetSnapshot()));
+                // The running dashboard can still show the preview on the wheel screen.
+                bool onWheel = !Offline && IsLoaded && EditorPage.Visibility == Visibility.Visible && MirrorLeds.IsChecked == true &&
+                    _dashboardRunning && _settings.General.WheelScreenEnabled && !_dashboardOperationInProgress &&
+                    WindowState != WindowState.Minimized;
+                if (!onWheel) ReleaseDevices();
+                else if (Environment.TickCount - _lastRequestTick > 500 || Environment.TickCount < _lastRequestTick)
+                {
+                    PreviewRequest.Write(_dashboard.Id, PreviewStateName);
+                    _lastRequestTick = Environment.TickCount;
+                }
+                return;
+            }
             BuildLedStrips();
             LightProfile profile = _dashboard.Lights;
             if (_previewLights == null || _previewDashboard != _dashboard || _previewLightsProfile != profile
