@@ -146,7 +146,7 @@ namespace AlmostFastDash.Designer
                 string condition = _ghosts[set.First().Id];
                 var tag = new Border
                 {
-                    Background = new SolidColorBrush(Color.FromArgb(225, 12, 15, 20)), CornerRadius = new CornerRadius(3 * Px),
+                    Background = new SolidColorBrush(Color.FromArgb(225, 18, 18, 24)), CornerRadius = new CornerRadius(3 * Px),
                         IsHitTestVisible = false,
                     Padding = new Thickness(5 * Px, 1 * Px, 5 * Px, 2 * Px), BorderBrush = muted, BorderThickness = new Thickness(1 * Px),
                     Child = new TextBlock { Text = condition, FontSize = 10.5 * Px,

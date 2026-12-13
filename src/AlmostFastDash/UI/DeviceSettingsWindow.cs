@@ -144,7 +144,7 @@ namespace AlmostFastDash.UI
             }
             return new Border
             {
-                Background = new SolidColorBrush(Color.FromRgb(5, 7, 10)), BorderBrush = (Brush)FindResource("Brush.Border"),
+                Background = new SolidColorBrush(Color.FromRgb(10, 10, 14)), BorderBrush = (Brush)FindResource("Brush.Border"),
                     BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(10), Padding = new Thickness(16), Margin = new Thickness(0, 10, 0, 10),
                 Child = LedDrawing.Arrange(_device, dots, size)

@@ -26,7 +26,7 @@ namespace AlmostFastDash.UI
             }
         }
 
-        public const string Changelog = "https://github.com/Sota4077/almost-fast-dash/blob/main/CHANGELOG.md";
+        public const string Changelog = "https://github.com/GreyDuck4077/almost-fast-dash/blob/main/CHANGELOG.md";
 
         public static readonly string[] Highlights =
         {

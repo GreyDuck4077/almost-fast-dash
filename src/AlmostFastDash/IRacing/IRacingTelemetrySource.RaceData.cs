@@ -41,6 +41,10 @@ namespace AlmostFastDash.IRacing
             UpdateSectors(t, s);
             s.Tyres = ReadTyres(t);
 
+            // Every car's laps, sectors and stops, followed on every sample so sector times are close.
+            _field.Update(t.SessionUniqueID, Optional(t, "SessionTime"), t.Session?.IsRace == true, ReadTelemetryInt(t, "SessionState") == 4,
+                t["CarIdxLapCompleted"] as int[], t["CarIdxLastLapTime"] as float[], t.CarIdxLapDistPct, t.CarIdxOnPitRoad,
+                t.SessionData?.SectorStarts);
             if (UtcNow >= _nextStandingsUtc)
             {
                 // The leaderboard changes slowly; rebuilding it four times a second is plenty.
@@ -220,6 +224,30 @@ namespace AlmostFastDash.IRacing
             return tyres;
         }
 
+        private readonly FieldHistory _field = new FieldHistory();
+
+        /// <summary>
+        /// Fills each row from the field's history (laps, sectors, stops, start place), then each class's strength and
+        /// size and everyone's estimated iRating change were the race to end in this order.
+        /// </summary>
+        private void AddHistory(List<StandingsEntry> rows, bool raceStart)
+        {
+            _field.NoteStart(rows, raceStart);
+            foreach (StandingsEntry row in rows)
+            {
+                FieldHistory.Car car = _field.Of(row.CarIdx);
+                if (car == null) continue;
+                row.StartPosition = car.StartPosition;
+                row.StartClassPosition = car.StartClassPosition;
+                row.PitStops = car.PitStops;
+                row.StintLaps = Math.Max(0, row.Laps - car.LapLeftPits);
+                row.LastStopSeconds = car.LastStopSeconds;
+                row.RecentLaps = car.Laps.ToArray();
+                row.LastSectors = (double[])car.LastSectors.Clone();
+            }
+            IRatingEstimate.Fill(rows);
+        }
+
         private StandingsEntry[] BuildStandings(Telemetry t, out double sessionBest, out double classBest)
         {
             sessionBest = 0;
@@ -304,6 +332,7 @@ namespace AlmostFastDash.IRacing
                     row.Interval = k == 0 ? 0 : Math.Max(0, row.GapToLeader - rows[k - 1].GapToLeader);
                     row.DeltaToPlayer = mine == null ? 0 : row.GapToLeader - mine.GapToLeader;
                 }
+                AddHistory(rows, race && ReadTelemetryInt(t, "SessionState") == 4 && rows.Count > 0 && rows[0].Laps <= 1);
                 return rows.ToArray();
             }
             catch

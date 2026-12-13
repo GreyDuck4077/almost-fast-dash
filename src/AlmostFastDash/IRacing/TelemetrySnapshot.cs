@@ -391,5 +391,15 @@ namespace AlmostFastDash.IRacing
         /// <summary>Seconds behind the leader, behind the car one place ahead, and to you (negative when ahead of you).</summary>
         public double GapToLeader, Interval, DeltaToPlayer;
         public bool IsPlayer, InPits;
+        /// <summary>Where it started the race, overall and in class (0 until the race goes green).</summary>
+        public int StartPosition, StartClassPosition;
+        /// <summary>Pit stops so far, laps since it last left the pits, and how long its last stop took, lane in to lane out.</summary>
+        public int PitStops, StintLaps;
+        public double LastStopSeconds;
+        /// <summary>Its last laps, newest first (up to ten), and its sectors on the last lap.</summary>
+        public double[] RecentLaps = new double[0], LastSectors = new double[0];
+        /// <summary>Its class's strength of field and size, and its estimated iRating change were the race to end now.</summary>
+        public int ClassStrength, ClassSize;
+        public double IRatingChange;
     }
 }

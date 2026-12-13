@@ -84,6 +84,30 @@ namespace AlmostFastDash.CommandLine
 
     internal static class RecordingReplay
     {
+        /// <summary>Saves the standings tower for <paramref name="snapshot"/>, every column on, as &lt;report&gt;-tower.png.</summary>
+        private static void SaveTower(TelemetrySnapshot snapshot, string reportPath)
+        {
+            var general = new GeneralSettings
+            {
+                TowerColumns = StandingsColumns.All.Select(c => new TowerColumn { Id = c.Id, On = true }).ToList(),
+                TowerRows = 30, TowerNames = "F. Last"
+            };
+            TowerLayout layout = TowerLayout.From(general);
+            using (var tower = new StandingsTower(layout))
+            {
+                tower.Draw(TowerModel.From(snapshot, layout), layout.Width);
+                using (var picture = new System.Drawing.Bitmap(tower.Frame.Width, tower.Frame.Height))
+                {
+                    using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(picture))
+                    {
+                        g.Clear(System.Drawing.Color.FromArgb(96, 104, 112));
+                        g.DrawImage(tower.Frame, 0, 0);
+                    }
+                    picture.Save(Path.ChangeExtension(reportPath, null) + "-tower.png", System.Drawing.Imaging.ImageFormat.Png);
+                }
+            }
+        }
+
         public static int Run(string recording, string reportPath)
         {
             AppSettings settings = SettingsStore.Load();
@@ -176,6 +200,8 @@ namespace AlmostFastDash.CommandLine
                 spans.AddRange(activity.Observe(frame, devices, sessionTime, null, renderer.Profile.Gamma));
             }
             spans.AddRange(activity.Flush());
+            // The standings tower as it stood at the end, with every column, next to the report.
+            if (final != null && final.Standings.Length > 0) SaveTower(final, reportPath);
 
             var revs = new HashSet<string>(settings.Dashboards.Where(d => d.Lights != null).SelectMany(d => d.Lights.Layers)
                 .Where(l => l.Effect == "revs").Select(l => l.Name));

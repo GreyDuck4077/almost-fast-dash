@@ -8,6 +8,93 @@ namespace AlmostFastDash.Settings
         /// <summary>Every LED device that has been set up: the LEDs on a wheel screen, light bars, strips.</summary>
         public List<DeviceSettings> Devices { get; set; } = new List<DeviceSettings>();
 
+        /// <summary>
+        /// Parts of the app that can be turned off by their switches (Devices and Overlays pages). A part that's off never starts: no
+        /// thread, no looking for its hardware, and its controls are hidden. Settings from before these existed read
+        /// as on.
+        /// </summary>
+        public bool WheelScreenEnabled { get; set; } = true;
+        public bool LightsEnabled { get; set; } = true;
+
+        /// <summary>
+        /// The standings tower over the game: the running order down the left of the screen, as on a race broadcast. Off
+        /// until it's turned on, so an update never puts something new over the game unasked.
+        /// </summary>
+        /// <summary>
+        /// The master switches of the sidebar's sections. Dashboards off: nothing is drawn on the wheel screen or the PC.
+        /// Overlays off: no overlay over the game, whatever each one's own switch says. (Startup's is LauncherEnabled.)
+        /// </summary>
+        public bool DashboardsEnabled { get; set; } = true;
+        public bool OverlaysEnabled { get; set; } = true;
+        /// <summary>Demo mode: the overlays show over the screen with made-up racing while iRacing isn't in a session.</summary>
+        public bool OverlayDemo { get; set; }
+
+        public bool StandingsTowerEnabled { get; set; }
+        /// <summary>
+        /// Lines in the tower, 15 to 35: class headings and cars. With more cars than that, each other class's leaders,
+        /// then your class's leaders and the cars around you.
+        /// </summary>
+        public int TowerRows { get; set; } = 20;
+        /// <summary>Only your class, in a multiclass race; otherwise each other class's leaders above yours.</summary>
+        public bool TowerClassOnly { get; set; }
+        /// <summary>Leaders shown for each other class, 1 to 3.</summary>
+        public int TowerOtherLeaders { get; set; } = 3;
+        /// <summary>The tower's columns, in order, each on or off (StandingsColumns lists them all).</summary>
+        public List<TowerColumn> TowerColumns { get; set; } = new List<TowerColumn>();
+        /// <summary>"LAST" (SURNAME, as on TV), "F. Last", "First L." or "First Last".</summary>
+        public string TowerNames { get; set; } = "LAST";
+        /// <summary>Decimals on gaps and deltas, 1 or 2, and whether a + shows on a gap.</summary>
+        public int TowerDecimals { get; set; } = 1;
+        public bool TowerSign { get; set; } = true;
+        /// <summary>How solid every overlay's rows are behind the text, 0 to 100 (the name is from when only the tower had it).</summary>
+        public int TowerOpacity { get; set; } = 92;
+
+        /// <summary>
+        /// The lap time log: your laps, newest first, with the gap to your best before it, the track's temperature and
+        /// laps with an incident or a stop marked. Off until it's turned on.
+        /// </summary>
+        public bool LapLogEnabled { get; set; }
+        /// <summary>Laps it shows, 5 to 15.</summary>
+        public int LapLogRows { get; set; } = 8;
+        /// <summary>Whether the track's temperature at the end of each lap shows.</summary>
+        public bool LapLogTemps { get; set; } = true;
+
+        /// <summary>Data blocks: tiles of the numbers you pick (DataBlockCatalog lists them). Off until it's turned on.</summary>
+        public bool DataBlocksEnabled { get; set; }
+        /// <summary>The tiles, in order, each on or off.</summary>
+        public List<TowerColumn> DataBlocks { get; set; } = new List<TowerColumn>();
+        /// <summary>Tiles side by side before a new row, 1 to 8.</summary>
+        public int DataBlocksPerRow { get; set; } = 4;
+
+        /// <summary>
+        /// Horizontal standings: the cars around you as a strip across the top of the screen. Off until it's turned on.
+        /// </summary>
+        public bool TickerEnabled { get; set; }
+        /// <summary>Cars it shows, 5 to 13, with you in the middle when it can.</summary>
+        public int TickerCars { get; set; } = 9;
+        /// <summary>"Interval" (to the car ahead) or "You" (to you; + for a car ahead).</summary>
+        public string TickerGap { get; set; } = "Interval";
+        /// <summary>Only your class, in a multiclass race.</summary>
+        public bool TickerClassOnly { get; set; } = true;
+
+        /// <summary>The Overlays page's cards whose options are open (Tower, LapLog, DataBlocks, Ticker); the rest are folded away.</summary>
+        public List<string> OverlaysOpen { get; set; } = new List<string>();
+
+        /// <summary>
+        /// The app launcher: other programs to start with iRacing (and close after it), from Settings › Launcher. Off
+        /// until it's turned on. The running dashboard starts them when iRacing starts and closes the ones it started.
+        /// </summary>
+        public bool LauncherEnabled { get; set; }
+        public List<LaunchApp> LauncherApps { get; set; } = new List<LaunchApp>();
+        /// <summary>Start the apps when iRacing starts a session (the dashboard must be running).</summary>
+        public bool LaunchWithIRacing { get; set; } = true;
+        /// <summary>Close the apps the launcher started once iRacing has closed.</summary>
+        public bool CloseWithIRacing { get; set; } = true;
+        /// <summary>Programs to close when iRacing starts, to free the PC for it (by file name, such as chrome.exe).</summary>
+        public List<CloseApp> CloseOnStart { get; set; } = new List<CloseApp>();
+        /// <summary>Open the closed programs again once iRacing has closed.</summary>
+        public bool ReopenClosedApps { get; set; } = true;
+
         public int ScreenBrightness { get; set; } = 100;
 
         /// <summary>The wheel screen is sent only the parts of each frame that changed (much less to send). Off sends every frame
@@ -61,7 +148,7 @@ namespace AlmostFastDash.Settings
         public string FuelUnit { get; set; } = "Liters";
         /// <summary>"Celsius" or "Fahrenheit"; empty follows the speed unit (km/h gives Celsius), as before it could be chosen.</summary>
         public string TemperatureUnit { get; set; }
-        /// <summary>The sidebar page the window opens on: Dashboards, Devices or Settings.</summary>
+        /// <summary>The sidebar page the window opens on: Dashboards, Overlays, Startup, Devices or Settings.</summary>
         public string StartPage { get; set; } = "Dashboards";
         /// <summary>Minimizing the window hides it to the notification area instead of the taskbar.</summary>
         public bool MinimizeToTray { get; set; }
@@ -112,5 +199,48 @@ namespace AlmostFastDash.Settings
         public bool BrowEnabled { get; set; } = true;
         public string BrowPort { get; set; }
         public int BrowLedCount { get; set; } = 20;
+    }
+}
+
+namespace AlmostFastDash.Settings
+{
+    /// <summary>One program the launcher starts: Crew Chief, Garage 61, SimHub, a spotter, a stream tool.</summary>
+    internal sealed class LaunchApp
+    {
+        public string Path { get; set; } = "";
+        public string Arguments { get; set; } = "";
+        /// <summary>Seconds to wait after the app before it, so slow starters don't fight over the disk.</summary>
+        public int DelaySeconds { get; set; }
+        public bool Minimized { get; set; }
+        public bool Enabled { get; set; } = true;
+
+        /// <summary>The program's name: its file name without .exe.</summary>
+        public string Name => System.IO.Path.GetFileNameWithoutExtension(Path ?? "");
+    }
+}
+
+namespace AlmostFastDash.Settings
+{
+    /// <summary>A program to close while iRacing runs: a browser, a launcher, a sync tool.</summary>
+    internal sealed class CloseApp
+    {
+        /// <summary>Its file name (chrome.exe) or, when picked with Browse, its whole path.</summary>
+        public string Path { get; set; } = "";
+        public bool Enabled { get; set; } = true;
+        /// <summary>End it at once rather than asking it to close (for apps that ignore a polite close or sit in the tray).</summary>
+        public bool Force { get; set; }
+
+        /// <summary>The process name: the file name without .exe.</summary>
+        public string Name => System.IO.Path.GetFileNameWithoutExtension(Path ?? "");
+    }
+}
+
+namespace AlmostFastDash.Settings
+{
+    /// <summary>One of the standings tower's columns, on or off, in the order the list keeps.</summary>
+    internal sealed class TowerColumn
+    {
+        public string Id { get; set; } = "";
+        public bool On { get; set; }
     }
 }

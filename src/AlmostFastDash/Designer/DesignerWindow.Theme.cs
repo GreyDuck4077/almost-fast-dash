@@ -169,11 +169,13 @@ namespace AlmostFastDash.Designer
         internal static List<string> FontNames()
         {
             if (_fontNames != null) return _fontNames;
-            var preferred = new[] { "Bahnschrift", "Bahnschrift SemiBold", "Bahnschrift Condensed", "Bahnschrift SemiBold Condensed",
+            var preferred = new[] { "Bahnschrift", "Roboto", "Bahnschrift SemiBold", "Bahnschrift Condensed", "Bahnschrift SemiBold Condensed",
                 "Bahnschrift Light", "Segoe UI", "Segoe UI Black", "Segoe UI Semibold", "Consolas", "Arial Black", "Impact" };
             using (var installed = new System.Drawing.Text.InstalledFontCollection())
             {
                 var names = installed.Families.Select(f => f.Name).ToList();
+                // Roboto is built in (iRacing's UI font), installed or not.
+                if (!names.Contains("Roboto")) names.Add("Roboto");
                 _fontNames = preferred.Where(names.Contains).Concat(names.Where(n => !preferred.Contains(n)).OrderBy(n => n)).ToList();
             }
             return _fontNames;

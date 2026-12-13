@@ -1,7 +1,7 @@
 # Credits and notices
 
 Almost Fast Dash is free software under the GNU General Public License v3.0 (see
-[LICENSE](LICENSE)). It includes no third-party code or libraries: it is built
+[LICENSE](LICENSE)). It includes no third-party code or libraries (only the Roboto and Azeret Mono fonts, below): it is built
 only on Windows and the .NET Framework that ships with it. It does talk to other
 people's software and hardware, and it was built on their published work. This
 page credits them and explains exactly what was used.
@@ -107,6 +107,24 @@ No code from SimHub or from VoCore's driver is included.
   project's own code. No artwork is copied.
 - Bahnschrift and Segoe UI are Windows fonts. The app uses them from Windows and
   doesn't include them.
+- The app's look follows iRacing's in-sim UI. Its panel colour, `#1B1B24`, is the
+  one [benofficial2's Official Overlays](https://github.com/fixfactory/bo2-official-overlays)
+  (GPL-3.0-or-later) documents as matching iRacing's new UI.
+- [Roboto](https://fonts.google.com/specimen/Roboto) (Regular, Medium and Bold),
+  the font iRacing lists for its own UI, is built into the exe. Roboto is
+  © Google and licensed under the
+  [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+- [Azeret Mono](https://fonts.google.com/specimen/Azeret+Mono), the monospaced
+  font iRacing lists for its own UI, is built into the exe for numbers and
+  formulas. It is © 2021 The Azeret Project Authors and licensed under the SIL
+  Open Font License 1.1, included as `src/AlmostFastDash/Assets/Fonts/AzeretMono-OFL.txt`.
+- The standings tower's estimated iRating change follows `IRatingCalculator.cs`
+  in [benofficial2's Official Overlays](https://github.com/fixfactory/bo2-official-overlays),
+  Copyright (C) 2025-2026 benofficial2, GPL-3.0-or-later
+  (`src/AlmostFastDash/IRacing/IRatingEstimate.cs`).
+- The standings tower's set of columns was chosen with the TrackThirtyTwo™
+  Leaderboard's published feature list as a reference. No code, layout or art
+  from it is used.
 
 ## Trademarks
 

@@ -1,9 +1,11 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Controls;
 
 namespace AlmostFastDash.UI
 {
@@ -32,13 +34,15 @@ namespace AlmostFastDash.UI
             FuelReserve0.IsChecked = FuelReserveHalf.IsChecked != true && FuelReserve1.IsChecked != true && FuelReserve2.IsChecked != true;
             TempC.IsChecked = new UnitSystem(general).Celsius;
             TempF.IsChecked = TempC.IsChecked != true;
-            OpenDevices.IsChecked = general.StartPage == "Devices";
-            OpenSettings.IsChecked = general.StartPage == "Settings";
-            OpenDashboards.IsChecked = OpenDevices.IsChecked != true && OpenSettings.IsChecked != true;
+            RadioButton[] pages = StartPageChoice.Children.OfType<RadioButton>().ToArray();
+            (pages.FirstOrDefault(p => (string)p.Tag == general.StartPage) ?? pages[0]).IsChecked = true;
             TrayToggle.IsChecked = general.MinimizeToTray;
             UpdatesToggle.IsChecked = general.CheckForUpdates;
             AutoSwitchToggle.IsChecked = general.AutoSwitchByDiscipline;
             DiagnosticsToggle.IsChecked = general.DiagnosticsEnabled;
+            LoadParts();
+            LoadLauncher();
+            LoadSections();
             MoveOldStartupShortcut();
             StartupToggle.IsChecked = File.Exists(StartupShortcutPath);
         }
@@ -58,8 +62,8 @@ namespace AlmostFastDash.UI
         private void StartPage_Changed(object sender, RoutedEventArgs e)
         {
             if (_loading) return;
-            _settings.General.StartPage = OpenDevices.IsChecked == true ? "Devices" : OpenSettings.IsChecked == true ? "Settings"
-                : "Dashboards";
+            if (!(sender is RadioButton page) || page.IsChecked != true) return;
+            _settings.General.StartPage = (string)page.Tag;
             Save();
         }
 

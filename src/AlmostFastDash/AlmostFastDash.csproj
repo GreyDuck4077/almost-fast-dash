@@ -52,6 +52,8 @@
   <ItemGroup>
     <Resource Include="Assets\AppIcon.png" />
     <Resource Include="Assets\AppIcon.ico" />
+    <!-- Roboto (Apache 2.0) and Azeret Mono (OFL), the fonts iRacing lists for its own UI; see CREDITS.md. -->
+    <Resource Include="Assets\Fonts\*.ttf" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(Configuration)' != 'Checks'">

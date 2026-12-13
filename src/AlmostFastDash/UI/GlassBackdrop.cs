@@ -34,7 +34,7 @@ namespace AlmostFastDash.UI
                 source.CompositionTarget.BackgroundColor = Colors.Transparent;
                 var margins = new Margins { Left = -1, Right = -1, Top = -1, Bottom = -1 };
                 DwmExtendFrameIntoClientArea(handle, ref margins);
-                window.Background = new SolidColorBrush(Color.FromArgb(tintAlpha, 8, 11, 16));
+                window.Background = new SolidColorBrush(Color.FromArgb(tintAlpha, 18, 18, 24));
             }
             catch
             {

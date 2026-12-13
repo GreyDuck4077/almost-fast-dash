@@ -106,7 +106,7 @@ namespace AlmostFastDash.UI
         {
             string performance = _dashboardRunning ? ScreenStats.Read() : null;
             ScreenPerformance.Text = performance != null ? char.ToUpper(performance[0]) + performance.Substring(1) + "."
-                : _dashboardRunning ? "Measuring…" : "Start the dashboard to measure.";
+                : _dashboardRunning ? "Measuring…" : "Start the dashboards to measure.";
             RefreshScreenStatus();
             if (_deviceStatus.Count == 0) return;
             // Live states only while something is driving the devices; otherwise just whether each is plugged in.

@@ -31,11 +31,14 @@ both projects in Visual Studio or Rider.
 
 The one exe is three programs, chosen by the command line in `Program.cs`:
 
-- **The app's window** (no options): `UI\MainWindow`, where dashboards, devices
-  and settings are chosen. It opens the screen designer (`Designer\`) and the
+- **The app's window** (no options): `UI\MainWindow`, where dashboards, overlays,
+  startup apps, devices and settings are chosen. It opens the screen designer (`Designer\`) and the
   light designer (`Lights\LightsWindow`).
 - **The dashboard** (`--run`): `Runner\DashboardRunner`, which runs in the
-  background, started and stopped by the window's start button.
+  background and runs the dashboards, the overlays and the startup apps. The
+  window's two play buttons start and stop the dashboards and the overlays
+  apart, by writing `run.parts`; the process follows it within a second and
+  ends when neither is left.
 - **Tools** (`--render-templates`, `--live-check` and the rest):
   `CommandLine\`, for development and support.
 
@@ -43,7 +46,8 @@ The window and the dashboard are separate processes. They share `settings.json`
 (the window writes it; the dashboard reloads it when it changes) and talk
 through small files next to the exe: `preview.request` (show this preview),
 `screen.status` (how the screen keeps up), `dashboard.running`,
-`dashboard.active` and `dashboard.hidden`.
+`dashboard.active`, `dashboard.hidden`, `run.parts` (which halves run) and
+`overlay.unlock` (the overlay being moved).
 
 What the dashboard does, about 60 times a second:
 
@@ -87,12 +91,13 @@ namespace) per part. `GlobalUsings.cs` opens every part to every file.
 | `Dashboards\` | What a dashboard is (`DashLayout`, widgets and their settings), the templates, blocks, modules, the readability audit and export files. |
 | `Rendering\` | Drawing a dashboard: `LayoutRenderer`, the widget painters, fills, layer effects, Liquid Glass, flags and the radar. |
 | `Output\` | Where a frame goes: the wheel screen over USB (`WheelScreen`, `ScreenSender`, `FrameEncoder`) or a window on the PC (`MonitorOutput`). |
+| `Overlays\` | The overlays over the game: the standings tower, lap log, data blocks and horizontal standings (`OverlayPanel` is their base), and the made-up race demo mode plays. |
 | `Devices\` | LED devices (serial, Adalight, WLED), their shapes and mapping, and wheel buttons. |
 | `Lights\` | Light layers and effects, the LED loop, and the light designer. |
 | `Designer\` | The screen designer window, split by part: `DesignerWindow.Tools.cs`, `.Inspector.cs`, `.Layers.cs` and so on. |
 | `UI\` | The main window (split by page), the device wizard, the look (`Theme.xaml`) and shared window pieces. |
 | `Settings\` | `settings.json`: what's in it, saving with backups, and upgrading settings from earlier versions. |
-| `Runner\` | The dashboard's loop, its precise timer, previews and diagnostic logs. |
+| `Runner\` | The dashboard's loop, which halves run (`RunParts`), the startup apps (`StartupApps`), its precise timer, previews and diagnostic logs. |
 | `CommandLine\` | The developer and support tools. |
 | `Checks\` | The end-to-end checks, built only into the Checks configuration. |
 
@@ -222,7 +227,7 @@ the radar can only be checked in a live session with `--live-check`.
 | Option | What it does |
 | --- | --- |
 | *(none)* | Opens the app. |
-| `--run` | Runs the dashboard (what the start button and Start with Windows use). |
+| `--run` | Runs the dashboard process (what the play buttons and Start with Windows use). |
 | `--stop` | Asks a running dashboard to stop. |
 | `--replay-ibt <file.ibt> <report.txt>` | Replays an iRacing telemetry recording through the app: every flag, each lap's times, falloff and fuel, the traced track map, and every light that stayed on longer than a second. |
 | `--live-check <report.txt> [seconds]` | Run while you're in a session. Records what iRacing sends for every value the dashboards use and what the app makes of it: gaps by both methods, fuel, the race order, the radar compared with iRacing's spotter, and the screen's measured performance. |
@@ -232,6 +237,10 @@ the radar can only be checked in a live session with `--live-check`.
 | `--render-library <folder>` | Saves contact sheets of every Library item and a list of every setting. |
 | `--audit-dashboards <report.txt>` | Checks every template and saved dashboard, as drawn on every screen and tap view, for text that's too small, too faint, runs into other text, reaches past its widget's edge or is taller than its space. Exits with 1 when it finds anything. |
 | `--profile-dashboards <report.txt>` | Times every template and saved dashboard drawing 480 frames of the animated lap, as the wheel draws them. Reports each one's median, mean and slowest frames, and the widgets that took the time. |
+| `--render-tower <file.png>` | Saves a picture of the standings tower with a made-up multiclass race. |
+| `--render-overlays <folder>` | Saves a picture of every other overlay: the lap log, data blocks (the defaults and every tile) and horizontal standings with both kinds of gap. |
+| `--tower-check` | Prints checks of the overlays' logic: the tower's rows and columns, the lap log's laps, the data blocks and the horizontal standings. Exits with 1 on a failure. |
+| `--startup-check` | Prints checks of the startup apps: what's protected from closing, matching programs, and putting back what was closed. |
 | `--ui-snapshot <scenario> <file.png>` | Opens a window in a scripted state and saves a picture of it. |
 | `--screen-test [report.txt]` | With the dashboard stopped: a test pattern on the wheel screen (a whole frame, numbered squares sent as areas, then a sliding bar sent as whole frames and as only what changed). Reports the screen's model and both frame rates. |
 | `--led-soak <COM port> <LED count> [--fast]` | Streams fast-changing frames to an LED board for 90 seconds and reports whether it kept up. |

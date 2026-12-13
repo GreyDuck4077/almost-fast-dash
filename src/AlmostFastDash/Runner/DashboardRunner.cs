@@ -95,6 +95,8 @@ namespace AlmostFastDash.Runner
                         if (File.Exists(DashboardStatusPath) &&
                             File.ReadAllText(DashboardStatusPath).Trim() == Process.GetCurrentProcess().Id.ToString())
                         {
+                            // Before the status, so a play button that writes it again once this has stopped keeps its choice.
+                            RunParts.Clear();
                             File.Delete(DashboardStatusPath);
                             if (File.Exists(ActiveDashboardPath)) File.Delete(ActiveDashboardPath);
                         }
@@ -118,13 +120,70 @@ namespace AlmostFastDash.Runner
             // The LEDs and the wheel screen each have a thread of their own: the screen connects, reconnects and
             // sends by itself, so this loop only decides what to draw and when, and draws the next frame while
             // the last one is still being sent. Their frame waits need Windows' 1 ms timer to keep 60 a second.
+            // Either can be turned off by its switch on the Devices page: then it isn't started at all (no thread, no
+            // looking for the hardware), and it starts or stops within a second of the switch.
+            LightLoop lights = null;
+            ScreenSender wheel = null;
+            TowerOverlay tower = null;
+            // The other overlays: each made when its switch (and the Overlays section) is on, and closed when either goes off.
+            var panels = new (Func<GeneralSettings, bool> wanted, Func<OverlayPanel> make)[]
+            {
+                (g => g.LapLogEnabled, () => new LapLogPanel()),
+                (g => g.DataBlocksEnabled, () => new DataBlocksPanel()),
+                (g => g.TickerEnabled, () => new HorizontalStandingsPanel())
+            };
+            var panelOverlays = new PanelOverlay[panels.Length];
+            LauncherPart launcher = null;
+            void FollowParts()
+            {
+                GeneralSettings parts = runtime.Settings.General;
+                // The main window's two play buttons start and stop the dashboards and the overlays apart (run.parts).
+                (bool runDashboards, bool runOverlays) = RunParts.Read();
+                bool lightsWanted = parts.LightsEnabled && runDashboards;
+                if (lightsWanted && lights == null)
+                    lights = new LightLoop(() => preview.Apply(telemetry.GetSnapshot()), () => runtime.Settings, () => runtime.Dashboard,
+                        diagnostics.RecordLight);
+                else if (!lightsWanted && lights != null)
+                {
+                    lights.Dispose();
+                    lights = null;
+                    Console.WriteLine("LED lights turned off.");
+                }
+                bool wheelWanted = parts.WheelScreenEnabled && parts.DashboardsEnabled && runDashboards;
+                if (wheelWanted && wheel == null) wheel = new ScreenSender(() => runtime.Settings.General, stats);
+                else if (!wheelWanted && wheel != null)
+                {
+                    wheel.Dispose();
+                    wheel = null;
+                    Console.WriteLine("Wheel screen turned off.");
+                }
+                bool towerWanted = parts.StandingsTowerEnabled && parts.OverlaysEnabled && runOverlays;
+                if (!towerWanted && tower != null)
+                {
+                    tower.Dispose();
+                    tower = null;
+                    Console.WriteLine("Standings tower turned off.");
+                }
+                else if (towerWanted && tower == null) tower = new TowerOverlay();
+                for (int p = 0; p < panels.Length; p++)
+                {
+                    bool wanted = parts.OverlaysEnabled && runOverlays && panels[p].wanted(parts);
+                    if (wanted && panelOverlays[p] == null) panelOverlays[p] = new PanelOverlay(panels[p].make());
+                    else if (!wanted && panelOverlays[p] != null)
+                    {
+                        panelOverlays[p].Dispose();
+                        panelOverlays[p] = null;
+                        Console.WriteLine("Overlay turned off.");
+                    }
+                }
+                if (parts.LauncherEnabled && launcher == null) launcher = new LauncherPart();
+                else if (!parts.LauncherEnabled) launcher = null;
+            }
             using (new FineTimer())
-            using (new LightLoop(() => preview.Apply(telemetry.GetSnapshot()), () => runtime.Settings, () => runtime.Dashboard,
-                diagnostics.RecordLight))
-            using (var wheel = new ScreenSender(() => runtime.Settings.General, stats))
             {
                 try
                 {
+                    FollowParts();
                     DateTime nextSettingsCheckUtc = DateTime.MinValue;
                     // The dashboard's own fingerprint of everything it shows: it redraws only when that changes.
                     int? lastDrawn = null;
@@ -133,6 +192,7 @@ namespace AlmostFastDash.Runner
                     int wheelBlanked = -1;
                     System.Drawing.Bitmap blank = null;
                     MonitorOutput lastMonitor = null;
+                    ScreenSender lastWheel = null;
                     bool? lastTelemetryConnection = null;
                     int lastObservedGear = int.MinValue;
                     int transitionFromGear = 0;
@@ -157,8 +217,17 @@ namespace AlmostFastDash.Runner
                                 lastDrawn = null;
                                 Console.WriteLine("Dashboard: " + runtime.Dashboard.Name);
                             }
-                            monitor = MonitorOutput.Follow(monitor, runtime.Settings.General, runtime.Dashboard.Name,
-                                runtime.Dashboard.ScreenSize());
+                            // Dashboards turned off (the Dashboards page's switch): no window, nothing drawn; overlays and the
+                            // launcher still run.
+                            if (runtime.Settings.General.DashboardsEnabled && RunParts.Read().dashboards)
+                                monitor = MonitorOutput.Follow(monitor, runtime.Settings.General, runtime.Dashboard.Name,
+                                    runtime.Dashboard.ScreenSize());
+                            else if (monitor != null)
+                            {
+                                monitor.Dispose();
+                                monitor = null;
+                            }
+                            FollowParts();
                         }
                         // Show when (at the top of the main window): the dashboard shows only at the chosen points in
                         // iRacing. Before iRacing is running, and for a preview, it shows as it always has.
@@ -174,7 +243,10 @@ namespace AlmostFastDash.Runner
                                 shown && (!overlay || !general.OverlayOnlyWhileRacing || snapshot.Connected),
                                 overlay && OverlayUnlock.Requested());
                         }
-                        wheel.SetBrightness(runtime.Settings.General.ScreenBrightness);
+                        wheel?.SetBrightness(runtime.Settings.General.ScreenBrightness);
+                        tower?.Update(snapshot, general);
+                        foreach (PanelOverlay panel in panelOverlays) panel?.Update(snapshot, general);
+                        launcher?.Update(snapshot, general);
 
                         bool shiftFlashOn = snapshot.ShiftAlert && ((Environment.TickCount / 140) & 1) == 0;
                         if (snapshot.Connected)
@@ -225,7 +297,7 @@ namespace AlmostFastDash.Runner
                         {
                             if (runtime.Renderer.Tap(x, y, snapshot)) Console.WriteLine("Tap at " + Math.Round(x) + ", " + Math.Round(y));
                         }
-                        while (wheel.TryTakeTap(out System.Drawing.Point tap))
+                        while (wheel != null && wheel.TryTakeTap(out System.Drawing.Point tap))
                         {
                             // A dashboard of another size is fitted to the screen: undo that fit for the tap.
                             System.Drawing.Size screen = wheel.Size;
@@ -238,8 +310,10 @@ namespace AlmostFastDash.Runner
 
                         // Hidden by Show when: the wheel screen goes black once, and stays so until it's shown again
                         // (then it gets a whole frame).
-                        bool onWheel = wheel.Connected && shown;
-                        if (wheel.Connected && !shown && wheelBlanked != wheel.Generation && wheel.Ready)
+                        if (wheel != lastWheel) wheelBlanked = -1;
+                        bool wheelConnected = wheel != null && wheel.Connected;
+                        bool onWheel = wheelConnected && shown;
+                        if (wheelConnected && !shown && wheelBlanked != wheel.Generation && wheel.Ready)
                         {
                             System.Drawing.Size size = wheel.Size;
                             if (blank == null || blank.Size != size)
@@ -260,10 +334,13 @@ namespace AlmostFastDash.Runner
 
                         // A screen that has just connected, or a window just opened or shown again, needs a whole frame.
                         bool showing = monitor != null && monitor.Showing;
-                        if (wheel.Generation != wheelGeneration || monitor != lastMonitor ||
+                        // (A wheel screen turned off and on again is a new sender, and so needs a whole frame too.)
+                        int currentWheel = wheel?.Generation ?? -1;
+                        if (wheel != lastWheel || currentWheel != wheelGeneration || monitor != lastMonitor ||
                             (monitor != null && monitor.Generation != monitorGeneration))
                         {
-                            wheelGeneration = wheel.Generation;
+                            lastWheel = wheel;
+                            wheelGeneration = currentWheel;
                             lastMonitor = monitor;
                             monitorGeneration = monitor?.Generation ?? 0;
                             lastDrawn = null;
@@ -317,13 +394,17 @@ namespace AlmostFastDash.Runner
                             if (left >= 1) StopRequested.Wait((int)left);
                         }
                         // A frame is due but a screen is still sending the last: draw the moment it's taken.
-                        else if (wheel.Connected && !wheel.Ready) wheel.WaitReady((int)period);
+                        else if (wheel != null && wheel.Connected && !wheel.Ready) wheel.WaitReady((int)period);
                         else StopRequested.Wait(2);
                     }
                 }
                 finally
                 {
                     monitor?.Dispose();
+                    wheel?.Dispose();
+                    lights?.Dispose();
+                    tower?.Dispose();
+                    foreach (PanelOverlay panel in panelOverlays) panel?.Dispose();
                     NoteHidden(null);
                 }
             }

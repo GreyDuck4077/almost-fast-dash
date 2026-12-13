@@ -14,7 +14,7 @@ namespace AlmostFastDash.UI
     public partial class MainWindow : Window
     {
         private static readonly string[] AccentPresetColors =
-            { "#2DD4BF", "#27C7D9", "#0A84FF", "#5E5CE6", "#BF5AF2", "#FF375F", "#FF9F0A", "#30D158" };
+            { "#2DD4BF", "#27C7D9", "#3D7BF7", "#5E5CE6", "#BF5AF2", "#FF375F", "#FF9F0A", "#30D158" };
 
         private readonly AppSettings _settings;
         private DashboardSettings _dashboard;
@@ -50,8 +50,10 @@ namespace AlmostFastDash.UI
             // The page chosen in Settings › Open on.
             switch (_settings.General.StartPage)
             {
-                case "Devices": NavSettings.IsChecked = true; break;
-                case "Settings": NavApp.IsChecked = true; break;
+                case "Devices": NavDevices.IsChecked = true; break;
+                case "Settings": NavSettings.IsChecked = true; break;
+                case "Overlays": NavOverlays.IsChecked = true; break;
+                case "Startup": NavStartup.IsChecked = true; break;
                 default: NavGallery.IsChecked = true; break;
             }
             SetUpTray();
@@ -62,7 +64,7 @@ namespace AlmostFastDash.UI
             {
                 if (!_dashboardOperationInProgress) RefreshDashboardStatus();
                 RefreshShowOn();
-                if (SettingsPage.Visibility == Visibility.Visible) RefreshDeviceStatus();
+                if (DevicesPage.Visibility == Visibility.Visible) RefreshDeviceStatus();
                 if (GalleryPage.Visibility == Visibility.Visible) RefreshWelcome();
             };
             _statusTimer.Start();
@@ -156,7 +158,7 @@ namespace AlmostFastDash.UI
                 IntPtr hwnd = new WindowInteropHelper(this).Handle;
                 int dark = 1;
                 DwmSetWindowAttribute(hwnd, 20, ref dark, sizeof(int));
-                int caption = 0x00130E0B; // COLORREF (BGR) of Brush.Bg #0B0E13
+                int caption = 0x00181212; // COLORREF (BGR) of Brush.Bg #121218
                 DwmSetWindowAttribute(hwnd, 35, ref caption, sizeof(int));
             }
             catch { }

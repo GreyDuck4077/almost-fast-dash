@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Only a few devices have been tested on real hardware so far (see [Compatibility](https://github.com/Sota4077/almost-fast-dash#compatibility)).
+        Only a few devices have been tested on real hardware so far (see [Compatibility](https://github.com/GreyDuck4077/almost-fast-dash#compatibility)).
         A report on yours, even "it all just worked", helps everyone with the same device.
   - type: dropdown
     id: kind

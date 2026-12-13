@@ -55,6 +55,14 @@ namespace AlmostFastDash.CommandLine
             string liveReport = ParseOption(args, "--live-check");
             if (liveReport != null) return LiveCheck.Run(liveReport,
                 int.TryParse(ParseOption(args, liveReport), out int liveSeconds) ? liveSeconds : 20);
+            // Startup's opening and closing of programs, tried on ping.exe (a harmless program that waits).
+            if (args.Contains("--startup-check")) return StartupCheck.Run();
+            // The standings tower's data: lap and sector times, stops, iRating estimates and names, from made-up telemetry.
+            if (args.Contains("--tower-check")) return TowerCheck.Run();
+            string towerImage = ParseOption(args, "--render-tower");
+            if (towerImage != null) return RenderCommands.RenderTower(towerImage);
+            string overlaysFolder = ParseOption(args, "--render-overlays");
+            if (overlaysFolder != null) return RenderCommands.RenderOverlays(overlaysFolder);
             string uiScenario = ParseOption(args, "--ui-snapshot");
             if (uiScenario != null) return UiSnapshot.Run(uiScenario, ParseOption(args, uiScenario) ?? "ui.png");
             return null;

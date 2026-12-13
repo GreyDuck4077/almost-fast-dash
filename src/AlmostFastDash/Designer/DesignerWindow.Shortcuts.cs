@@ -109,7 +109,7 @@ namespace AlmostFastDash.Designer
                     var back = new DrawingVisual();
                     using (DrawingContext dc = back.RenderOpen())
                     {
-                        dc.DrawRectangle(new SolidColorBrush(Color.FromRgb(11, 14, 19)), null,
+                        dc.DrawRectangle(new SolidColorBrush(Color.FromRgb(18, 18, 24)), null,
                             new Rect(0, 0, content.ActualWidth, content.ActualHeight));
                         dc.DrawRectangle(dialog.Background, null, new Rect(0, 0, content.ActualWidth, content.ActualHeight));
                     }

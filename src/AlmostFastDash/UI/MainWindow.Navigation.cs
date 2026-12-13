@@ -28,12 +28,14 @@ namespace AlmostFastDash.UI
             }
             else if (scenario.Contains("devices"))
             {
-                NavSettings.IsChecked = true;
+                NavDevices.IsChecked = true;
                 if (scenario.Contains("bottom"))
-                    Dispatcher.BeginInvoke(new Action(() => SettingsPage.ScrollToEnd()),
+                    Dispatcher.BeginInvoke(new Action(() => DevicesPage.ScrollToEnd()),
                         System.Windows.Threading.DispatcherPriority.Loaded);
             }
-            else if (scenario.Contains("app")) NavApp.IsChecked = true;
+            else if (scenario.Contains("overlays")) NavOverlays.IsChecked = true;
+            else if (scenario.Contains("startup")) NavStartup.IsChecked = true;
+            else if (scenario.Contains("app")) NavSettings.IsChecked = true;
             // The first gallery card as the pointer finds it: its picture playing the animated lap.
             if (scenario.Contains("thanks")) ThanksOverlay.Visibility = Visibility.Visible;
             if (scenario.Contains("hover") && _galleryCards.Count > 0 && _galleryCards[0].Child is StackPanel stack &&
@@ -44,7 +46,7 @@ namespace AlmostFastDash.UI
             if (scroll.Success)
                 Dispatcher.BeginInvoke(new Action(() =>
                 {
-                    foreach (ScrollViewer page in new[] { GalleryPage, EditorPage, SettingsPage, AppPage })
+                    foreach (ScrollViewer page in new[] { GalleryPage, EditorPage, DevicesPage, SettingsPage, OverlaysPage, StartupPage })
                         if (page.Visibility == Visibility.Visible) page.ScrollToVerticalOffset(double.Parse(scroll.Groups[1].Value));
                 }), System.Windows.Threading.DispatcherPriority.Loaded);
         }
@@ -79,7 +81,7 @@ namespace AlmostFastDash.UI
 
         private void NavGallery_Checked(object sender, RoutedEventArgs e) => ShowPage(GalleryPage);
 
-        private void NavSettings_Checked(object sender, RoutedEventArgs e) => ShowPage(SettingsPage);
+        private void NavDevices_Checked(object sender, RoutedEventArgs e) => ShowPage(DevicesPage);
 
         private void BackToGallery_Click(object sender, RoutedEventArgs e) => ShowGallery();
 
@@ -128,20 +130,32 @@ namespace AlmostFastDash.UI
             _buildingDashboardNav = false;
         }
 
-        private void NavApp_Checked(object sender, RoutedEventArgs e) => ShowPage(AppPage);
+        private void NavSettings_Checked(object sender, RoutedEventArgs e) => ShowPage(SettingsPage);
+
+        private void NavOverlays_Checked(object sender, RoutedEventArgs e) => ShowPage(OverlaysPage);
+
+        private void NavStartup_Checked(object sender, RoutedEventArgs e) => ShowPage(StartupPage);
 
         private void ShowPage(ScrollViewer page)
         {
             DisarmConfirm();
             StopCardMotion();
             // Drilling into a dashboard comes in from the right, going back from the left; other pages rise into place.
-            ScrollViewer from = new[] { GalleryPage, EditorPage, SettingsPage,
-                AppPage }.FirstOrDefault(p => p.Visibility == Visibility.Visible);
+            ScrollViewer from = new[] { GalleryPage, EditorPage, DevicesPage, OverlaysPage, StartupPage,
+                SettingsPage }.FirstOrDefault(p => p.Visibility == Visibility.Visible);
             int direction = page == EditorPage && from == GalleryPage ? 1 : page == GalleryPage && from == EditorPage ? -1 : 0;
             GalleryPage.Visibility = page == GalleryPage ? Visibility.Visible : Visibility.Collapsed;
             EditorPage.Visibility = page == EditorPage ? Visibility.Visible : Visibility.Collapsed;
+            DevicesPage.Visibility = page == DevicesPage ? Visibility.Visible : Visibility.Collapsed;
             SettingsPage.Visibility = page == SettingsPage ? Visibility.Visible : Visibility.Collapsed;
-            AppPage.Visibility = page == AppPage ? Visibility.Visible : Visibility.Collapsed;
+            OverlaysPage.Visibility = page == OverlaysPage ? Visibility.Visible : Visibility.Collapsed;
+            StartupPage.Visibility = page == StartupPage ? Visibility.Visible : Visibility.Collapsed;
+            // Where and when the dashboard shows are the dashboards' controls: on their pages and on Devices,
+            // whose "Dashboard on your PC" card sets up what Show on picks; out of the way everywhere else.
+            Visibility dashboardControls = page == GalleryPage || page == EditorPage || page == DevicesPage
+                ? Visibility.Visible : Visibility.Collapsed;
+            ShowOnBar.Visibility = dashboardControls;
+            ShowWhenBar.Visibility = dashboardControls;
             bool dashboards = page == GalleryPage || page == EditorPage;
             if (dashboards) BuildDashboardSubNav();
             ShowSubNav(DashboardSubNav, dashboards);
@@ -151,7 +165,7 @@ namespace AlmostFastDash.UI
                 BuildGalleryCards();
                 if (page != from) Motion.Stagger(DashboardCards.Children);
             }
-            if (page == SettingsPage)
+            if (page == DevicesPage)
             {
                 BuildDeviceList();
                 if (page != from) Motion.Stagger(DevicesHost.Children, 45);

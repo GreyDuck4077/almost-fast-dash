@@ -18,31 +18,62 @@ namespace AlmostFastDash.UI
 
         private async void StartDashboard_Click(object sender, RoutedEventArgs e) => await StartDashboardAsync();
 
-        /// <summary>Starts the dashboard (restarting it if it's running) and updates the header.</summary>
-        private async Task StartDashboardAsync()
+        /// <summary>
+        /// Starts the dashboards (restarting them if they're running) and updates the header. The overlays, if they're
+        /// running, carry on: both run in the one dashboard process, which follows run.parts.
+        /// </summary>
+        private async Task StartDashboardAsync() => await StartPartAsync(dashboards: true);
+
+        private async void StartOverlays_Click(object sender, RoutedEventArgs e) => await StartPartAsync(dashboards: false);
+
+        /// <summary>
+        /// Starts one half: in the running process when there is one (it picks it up within a second), or by starting
+        /// the process for just that half. Pressed again while it runs, it restarts the process, keeping both halves as
+        /// they were.
+        /// </summary>
+        private async Task StartPartAsync(bool dashboards)
         {
             FlushSave();
             _dashboardOperationInProgress = true;
             StartButton.IsEnabled = false;
+            OverlaysStartButton.IsEnabled = false;
             bool wasRunning = IsDashboardRunning();
-            if (wasRunning)
+            (bool runDashboards, bool runOverlays) = RunParts.Read();
+            bool already = wasRunning && (dashboards ? runDashboards : runOverlays);
+            if (dashboards) ReleaseDevices();
+            bool running;
+            if (wasRunning && !already)
             {
-                SetStatus("Stopping…", "Brush.Warning");
-                Launch("--stop");
-                await WaitForDashboardState(false, 10000);
+                PartStatus(dashboards, "Starting…", "Brush.Warning");
+                RunParts.Write(runDashboards || dashboards, runOverlays || !dashboards);
+                await Task.Delay(1200);
+                running = IsDashboardRunning();
             }
-            SetStatus(wasRunning ? "Restarting…" : "Starting…", "Brush.Warning");
-            ReleaseDevices();
-            Launch("--run");
-            bool running = await WaitForDashboardState(true, 10000);
+            else
+            {
+                if (wasRunning)
+                {
+                    PartStatus(dashboards, "Restarting…", "Brush.Warning");
+                    Launch("--stop");
+                    await WaitForDashboardState(false, 10000);
+                }
+                else PartStatus(dashboards, "Starting…", "Brush.Warning");
+                RunParts.Write(wasRunning ? runDashboards : dashboards, wasRunning ? runOverlays : !dashboards);
+                Launch("--run");
+                running = await WaitForDashboardState(true, 10000);
+            }
             _dashboardOperationInProgress = false;
             StartButton.IsEnabled = true;
-            if (running) RefreshDashboardStatus(); else SetStopped("Couldn't start");
+            OverlaysStartButton.IsEnabled = true;
+            RefreshDashboardStatus();
+            if (!running) PartStatus(dashboards, "Couldn't start", "Brush.Danger");
         }
 
-        private async void StopDashboard_Click(object sender, RoutedEventArgs e) => await StopDashboardAsync();
+        private async void StopDashboard_Click(object sender, RoutedEventArgs e) => await StopPartAsync(dashboards: true);
 
-        /// <summary>Stops the dashboard and updates the header; true once it has stopped.</summary>
+        private async void StopOverlays_Click(object sender, RoutedEventArgs e) => await StopPartAsync(dashboards: false);
+
+        /// <summary>Stops the dashboards and the overlays (the whole process); true once it has stopped.</summary>
         private async Task<bool> StopDashboardAsync()
         {
             _dashboardOperationInProgress = true;
@@ -52,6 +83,84 @@ namespace AlmostFastDash.UI
             _dashboardOperationInProgress = false;
             if (stopped) RefreshDashboardStatus(); else SetStatus("Didn't stop", "Brush.Danger");
             return stopped;
+        }
+
+        /// <summary>Stops one half; with the other not running either, the whole process stops.</summary>
+        private async Task StopPartAsync(bool dashboards)
+        {
+            (bool runDashboards, bool runOverlays) = RunParts.Read();
+            bool otherRuns = IsDashboardRunning() && (dashboards ? runOverlays : runDashboards);
+            if (!otherRuns)
+            {
+                if (dashboards) await StopDashboardAsync();
+                else
+                {
+                    _dashboardOperationInProgress = true;
+                    PartStatus(false, "Stopping…", "Brush.Warning");
+                    Launch("--stop");
+                    await WaitForDashboardState(false, 10000);
+                    _dashboardOperationInProgress = false;
+                    RefreshDashboardStatus();
+                }
+                return;
+            }
+            _dashboardOperationInProgress = true;
+            PartStatus(dashboards, "Stopping…", "Brush.Warning");
+            RunParts.Write(!dashboards && runDashboards, dashboards && runOverlays);
+            if (!dashboards)
+            {
+                StopPlacingTower();
+                StopPlacingPanel();
+            }
+            await Task.Delay(1200);
+            _dashboardOperationInProgress = false;
+            RefreshDashboardStatus();
+        }
+
+        private void PartStatus(bool dashboards, string text, string brushKey)
+        {
+            if (dashboards) SetStatus(text, brushKey);
+            else
+            {
+                OverlaysStatusText.Text = text;
+                OverlaysDot.Fill = (Brush)FindResource(brushKey);
+            }
+        }
+
+        /// <summary>Whether the overlays are running now: the dashboard process, with its overlay half on.</summary>
+        private static bool OverlaysRunning() => IsDashboardRunning() && RunParts.Read().overlays;
+
+        /// <summary>Whether the dashboards are running now: the dashboard process, with its dashboard half on.</summary>
+        private static bool DashboardsRunning() => IsDashboardRunning() && RunParts.Read().dashboards;
+
+        /// <summary>The Overlays control in the header: running or stopped, and how many overlays are on.</summary>
+        private void RefreshOverlaysStatus(bool processRunning)
+        {
+            GeneralSettings general = _settings.General;
+            int on = (general.StandingsTowerEnabled ? 1 : 0) + (general.LapLogEnabled ? 1 : 0) + (general.DataBlocksEnabled ? 1 : 0) +
+                (general.TickerEnabled ? 1 : 0);
+            bool running = processRunning && RunParts.Read().overlays;
+            if (!general.OverlaysEnabled)
+            {
+                PartStatus(false, "Turned off", "Brush.TextTertiary");
+                OverlaysCountText.Text = "";
+                OverlaysPill.ToolTip = "Overlays are turned off on the Overlays page.";
+            }
+            else if (running)
+            {
+                PartStatus(false, general.OverlayDemo ? "Running, demo" : "Running", "Brush.Success");
+                OverlaysCountText.Text = " · " + on + " on";
+                OverlaysPill.ToolTip = null;
+            }
+            else
+            {
+                PartStatus(false, "Stopped", "Brush.TextTertiary");
+                OverlaysCountText.Text = " · " + on + " on";
+                OverlaysPill.ToolTip = on == 0 ? "No overlay is turned on yet: turn them on on the Overlays page." : null;
+            }
+            SetRunButton(OverlaysStartButton, OverlaysStartIcon, !running, running ? "Restart the overlays" : "Start the overlays");
+            OverlaysStopButton.IsEnabled = running;
+            OverlaysStartButton.IsEnabled = general.OverlaysEnabled && !_dashboardOperationInProgress;
         }
 
         private static Process Launch(string arguments) => Process.Start(new ProcessStartInfo
@@ -91,13 +200,15 @@ namespace AlmostFastDash.UI
         private void RefreshDashboardStatus()
         {
             _dashboardRunning = IsDashboardRunning();
-            if (!_dashboardRunning)
+            RefreshOverlaysStatus(_dashboardRunning);
+            // The process can be running for the overlays alone: then the dashboards are stopped.
+            if (!_dashboardRunning || !RunParts.Read().dashboards)
             {
                 SetStopped("Stopped");
                 return;
             }
             SetStatus("Running", "Brush.Success");
-            SetRunButton(StartButton, StartIcon, false, "Restart the dashboard");
+            SetRunButton(StartButton, StartIcon, false, "Restart the dashboards");
             StopButton.IsEnabled = true;
             EndWelcome();
             string active = null, discipline = null;
@@ -127,7 +238,7 @@ namespace AlmostFastDash.UI
         private void SetStopped(string text)
         {
             SetStatus(text, "Brush.TextTertiary");
-            SetRunButton(StartButton, StartIcon, true, "Start the dashboard");
+            SetRunButton(StartButton, StartIcon, true, "Start the dashboards");
             StopButton.IsEnabled = false;
             ActiveText.Text = " · " + _settings.GetDefaultDashboard().Name;
             StatusPill.ToolTip = "Starts with " + _settings.GetDefaultDashboard().Name + ", the default dashboard";

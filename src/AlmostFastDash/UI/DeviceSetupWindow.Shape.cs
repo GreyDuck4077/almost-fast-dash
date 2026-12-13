@@ -44,7 +44,7 @@ namespace AlmostFastDash.UI
             _shapeDrawing = new ContentControl { HorizontalAlignment = HorizontalAlignment.Left };
             body.Children.Add(new Border
             {
-                Background = new SolidColorBrush(Color.FromRgb(5, 7, 10)), BorderBrush = (Brush)FindResource("Brush.Border"),
+                Background = new SolidColorBrush(Color.FromRgb(10, 10, 14)), BorderBrush = (Brush)FindResource("Brush.Border"),
                     BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(12), Padding = new Thickness(20), Child = _shapeDrawing, MinHeight = 80
             });

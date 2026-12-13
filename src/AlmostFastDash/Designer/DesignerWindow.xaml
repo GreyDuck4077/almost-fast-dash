@@ -136,11 +136,11 @@
                     <Border Width="30" Height="30" CornerRadius="8" Margin="0,0,10,0">
                         <Border.Background>
                             <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                <GradientStop Color="#2DD4BF"/>
-                                <GradientStop Color="#3B82F6" Offset="1"/>
+                                <GradientStop Color="#3D7BF7"/>
+                                <GradientStop Color="#254185" Offset="1"/>
                             </LinearGradientBrush>
                         </Border.Background>
-                        <TextBlock Style="{StaticResource T.Icon}" Text="&#xE790;" FontSize="14" Foreground="#04221E" HorizontalAlignment="Center"/>
+                        <TextBlock Style="{StaticResource T.Icon}" Text="&#xE790;" FontSize="14" Foreground="#FFFFFF" HorizontalAlignment="Center"/>
                     </Border>
                     <StackPanel VerticalAlignment="Center" MinWidth="120">
                         <TextBlock x:Name="TitleText" Text="Dashboard" FontWeight="SemiBold"/>
@@ -253,7 +253,7 @@
                         <TextBlock Style="{StaticResource T.Icon}" Text="&#xE76B;" FontSize="11"/>
                     </Button>
                 </DockPanel>
-                <ScrollViewer x:Name="WidgetsPanel" VerticalScrollBarVisibility="Auto">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel x:Name="Toolbox" Margin="14,0,14,16"/>
                 </ScrollViewer>
             </DockPanel>
@@ -265,19 +265,19 @@
                 <DrawingBrush TileMode="Tile" Viewport="0,0,22,22" ViewportUnits="Absolute" Stretch="None">
                     <DrawingBrush.Drawing>
                         <DrawingGroup>
-                            <GeometryDrawing Brush="#07090C" Geometry="M0,0 H22 V22 H0 Z"/>
-                            <GeometryDrawing Brush="#1B212B" Geometry="M10.4,10.4 H11.6 V11.6 H10.4 Z"/>
+                            <GeometryDrawing Brush="#0C0C10" Geometry="M0,0 H22 V22 H0 Z"/>
+                            <GeometryDrawing Brush="#1B1B24" Geometry="M10.4,10.4 H11.6 V11.6 H10.4 Z"/>
                         </DrawingGroup>
                     </DrawingBrush.Drawing>
                 </DrawingBrush>
             </Grid.Background>
             <ScrollViewer x:Name="CanvasScroller" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Focusable="False"
                           PreviewMouseWheel="CanvasScroller_PreviewMouseWheel">
-                <Grid x:Name="CanvasHost" Margin="48" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Grid Margin="48" HorizontalAlignment="Center" VerticalAlignment="Center">
                     <Grid.LayoutTransform>
                         <ScaleTransform x:Name="CanvasScale" ScaleX="1" ScaleY="1"/>
                     </Grid.LayoutTransform>
-                    <Border x:Name="Bezel" Width="854" Height="480" BorderBrush="#2A323E" BorderThickness="0">
+                    <Border x:Name="Bezel" Width="854" Height="480" BorderBrush="#3A3A46" BorderThickness="0">
                         <Border.Effect>
                             <DropShadowEffect BlurRadius="40" ShadowDepth="0" Opacity="0.6" Color="Black"/>
                         </Border.Effect>
@@ -312,11 +312,11 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition MinHeight="160"/>
                     <RowDefinition Height="Auto"/>
-                    <RowDefinition x:Name="LayersRow" Height="240" MinHeight="120"/>
+                    <RowDefinition Height="240" MinHeight="120"/>
                 </Grid.RowDefinitions>
                 <Border Style="{StaticResource Segmented}" Margin="14,12,14,4" HorizontalAlignment="Stretch">
                     <UniformGrid Columns="2">
-                        <RadioButton x:Name="TabProperties" Style="{StaticResource Segment}" MinWidth="0" Content="Properties" GroupName="RightTabs" IsChecked="True" Checked="RightTab_Checked"/>
+                        <RadioButton Style="{StaticResource Segment}" MinWidth="0" Content="Properties" GroupName="RightTabs" IsChecked="True" Checked="RightTab_Checked"/>
                         <RadioButton x:Name="TabTheme" Style="{StaticResource Segment}" MinWidth="0" Content="Theme" GroupName="RightTabs" Checked="RightTab_Checked"/>
                     </UniformGrid>
                 </Border>
@@ -330,7 +330,7 @@
                 <GridSplitter Grid.Row="2" Height="7" HorizontalAlignment="Stretch" VerticalAlignment="Center" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
                               Background="Transparent" Cursor="SizeNS" ToolTip="Drag to resize" Focusable="False"/>
                 <Border Grid.Row="2" Height="1" Background="{StaticResource Brush.Border}" IsHitTestVisible="False" VerticalAlignment="Center"/>
-                <DockPanel x:Name="LayersPanel" Grid.Row="3">
+                <DockPanel Grid.Row="3">
                     <DockPanel DockPanel.Dock="Top" Margin="16,8,10,4" LastChildFill="False">
                         <TextBlock Text="LAYERS" Style="{StaticResource T.Overline}" VerticalAlignment="Center"/>
                         <TextBlock x:Name="LayerCount" Style="{StaticResource T.Caption}" VerticalAlignment="Center" Margin="8,0,0,0"/>

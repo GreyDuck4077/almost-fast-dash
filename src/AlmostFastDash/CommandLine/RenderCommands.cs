@@ -7,6 +7,85 @@ namespace AlmostFastDash.CommandLine
 {
     internal static class RenderCommands
     {
+        /// <summary>
+        /// Saves pictures of the standings tower in the demo race (--render-tower out.png): its default columns,
+        /// every column, and a short tower; each over a grey backdrop.
+        /// </summary>
+        /// <summary>
+        /// Saves a picture of each overlay besides the tower in demo mode (--render-overlays folder): the lap log, data blocks
+        /// with their usual tiles and with every tile, and the horizontal standings, each over a grey backdrop.
+        /// </summary>
+        internal static int RenderOverlays(string folder)
+        {
+            Directory.CreateDirectory(folder);
+            TelemetrySnapshot race = new DemoRace().Now();
+            var every = new GeneralSettings { DataBlocks = DataBlockCatalog.All.Select(b => new TowerColumn { Id = b.Id, On = true }).ToList(),
+                DataBlocksPerRow = 6, TickerGap = "You" };
+            var cases = new List<Tuple<string, OverlayPanel, GeneralSettings>>
+            {
+                Tuple.Create("lap-log", (OverlayPanel)new LapLogPanel(), new GeneralSettings()),
+                Tuple.Create("data-blocks", (OverlayPanel)new DataBlocksPanel(), new GeneralSettings()),
+                Tuple.Create("data-blocks-all", (OverlayPanel)new DataBlocksPanel(), every),
+                Tuple.Create("horizontal-standings", (OverlayPanel)new HorizontalStandingsPanel(), new GeneralSettings()),
+                Tuple.Create("horizontal-standings-to-you", (OverlayPanel)new HorizontalStandingsPanel(), every)
+            };
+            foreach (Tuple<string, OverlayPanel, GeneralSettings> c in cases)
+                using (OverlayPanel panel = c.Item2)
+                {
+                    panel.Configure(c.Item3);
+                    panel.Draw(race, true, panel.BaseSize.Width);
+                    using (var picture = new System.Drawing.Bitmap(panel.Frame.Width + 40, panel.Frame.Height + 40))
+                    {
+                        using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(picture))
+                        {
+                            g.Clear(System.Drawing.Color.FromArgb(96, 104, 112));
+                            g.DrawImage(panel.Frame, 20, 20);
+                        }
+                        string file = Path.Combine(folder, c.Item1 + ".png");
+                        picture.Save(file, System.Drawing.Imaging.ImageFormat.Png);
+                        Console.WriteLine(file);
+                    }
+                }
+            return 0;
+        }
+
+        internal static int RenderTower(string path)
+        {
+            // The demo race a few seconds in, with the default columns, then with every column, then cut short.
+            var demo = new DemoRace();
+            TelemetrySnapshot race = demo.Now();
+            var general = new GeneralSettings();
+            var cases = new List<Tuple<string, TowerLayout>> { Tuple.Create("default", TowerLayout.From(general)) };
+            general.TowerColumns = StandingsColumns.All.Select(c => new TowerColumn { Id = c.Id, On = true }).ToList();
+            general.TowerNames = "F. Last";
+            general.TowerDecimals = 2;
+            cases.Add(Tuple.Create("all-columns", TowerLayout.From(general)));
+            general.TowerColumns = null;
+            general.TowerRows = 15;
+            general.TowerOtherLeaders = 1;
+            general.TowerNames = "First Last";
+            general.TowerOpacity = 60;
+            cases.Add(Tuple.Create("short", TowerLayout.From(general)));
+            foreach (Tuple<string, TowerLayout> c in cases)
+                using (var tower = new StandingsTower(c.Item2))
+                {
+                    tower.Draw(TowerModel.From(race, c.Item2), c.Item2.Width);
+                    using (var picture = new System.Drawing.Bitmap(tower.Frame.Width + 40, tower.Frame.Height + 40))
+                    {
+                        using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(picture))
+                        {
+                            g.Clear(System.Drawing.Color.FromArgb(96, 104, 112));
+                            g.DrawImage(tower.Frame, 20, 20);
+                        }
+                        string file = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path)),
+                            Path.GetFileNameWithoutExtension(path) + "-" + c.Item1 + ".png");
+                        picture.Save(file, System.Drawing.Imaging.ImageFormat.Png);
+                        Console.WriteLine(file);
+                    }
+                }
+            return 0;
+        }
+
         /// <summary>Saves a picture of every saved dashboard (in settings.json next to the exe), in each state and on each page.</summary>
         internal static int RenderDashboards(string directory)
         {

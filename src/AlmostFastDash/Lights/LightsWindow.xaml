@@ -94,11 +94,11 @@
         </Border>
 
         <!-- ================= Centre: LED stage ================= -->
-        <ScrollViewer Grid.Row="1" Grid.Column="1" VerticalScrollBarVisibility="Auto" Background="#07090C">
+        <ScrollViewer Grid.Row="1" Grid.Column="1" VerticalScrollBarVisibility="Auto" Background="#0C0C10">
             <StackPanel HorizontalAlignment="Center" Margin="32,36,32,32">
                 <!-- The wheel screen, then the LEDs of every set-up device -->
-                <Border Background="#05070A" BorderBrush="#1D232D" BorderThickness="1" CornerRadius="16" Padding="12" HorizontalAlignment="Center">
-                    <Border Width="560" Height="315" CornerRadius="8" BorderBrush="#232A35" BorderThickness="1" ClipToBounds="True">
+                <Border Background="#0A0A0E" BorderBrush="#2C2C37" BorderThickness="1" CornerRadius="16" Padding="12" HorizontalAlignment="Center">
+                    <Border Width="560" Height="315" CornerRadius="8" BorderBrush="#2C2C37" BorderThickness="1" ClipToBounds="True">
                         <Border.Background>
                             <ImageBrush x:Name="ScreenImage" Stretch="Uniform" Opacity="0.55"/>
                         </Border.Background>

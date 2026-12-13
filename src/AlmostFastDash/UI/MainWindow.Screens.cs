@@ -21,6 +21,8 @@ namespace AlmostFastDash.UI
         /// <summary>Whether a wheel screen is plugged in, looked up at most every two seconds.</summary>
         private bool ScreenPresent()
         {
+            // Turned off on the Devices page: never looked for.
+            if (!_settings.General.WheelScreenEnabled) return false;
             if (DateTime.UtcNow - _screenCheckedAt < TimeSpan.FromSeconds(2)) return _screenPresent;
             _screenCheckedAt = DateTime.UtcNow;
             try { _screenPresent = WheelScreen.IsPresent(); }
@@ -206,9 +208,9 @@ namespace AlmostFastDash.UI
                 StopPlacing();
                 return;
             }
-            if (!IsDashboardRunning())
+            if (!DashboardsRunning())
             {
-                const string start = "Start the dashboard first.";
+                const string start = "Start the dashboards first, with the play button next to Dashboards at the top.";
                 PlaceOverlayNote.Text = start;
                 ShowSaved(start);
                 return;

@@ -13,3 +13,4 @@ global using AlmostFastDash.Rendering;
 global using AlmostFastDash.Runner;
 global using AlmostFastDash.Settings;
 global using AlmostFastDash.UI;
+global using AlmostFastDash.Overlays;

@@ -2,8 +2,28 @@
 
 What changed in each version of Almost Fast Dash, newest first, in plain
 English. Every version is on the
-[releases page](https://github.com/Sota4077/almost-fast-dash/releases) with
+[releases page](https://github.com/GreyDuck4077/almost-fast-dash/releases) with
 its exe and checksum.
+
+## Next version (not released yet)
+
+- **A new look that matches iRacing,** in the app and on every overlay: its
+  colors, its fonts (Roboto and Azeret Mono) and its layout.
+- **Overlays** over the game, for what iRacing's own screens don't show: a
+  standings tower with the columns you pick and every class of a multiclass
+  race, a lap log, data blocks and horizontal standings. Each can be moved,
+  resized, turned on or off and folded away on the Overlays page.
+- **Demo mode** plays a made-up race on the overlays, to see and place them
+  without iRacing.
+- **Startup:** close what slows the PC down when iRacing starts, open the apps
+  you race with, and put it all back after.
+- **Two play buttons** at the top: the dashboards and the overlays start and
+  stop on their own. The tray menu has one item for each.
+- **Turn off what you don't use.** The dashboards, the overlays and Startup
+  each have a switch at the top of their page, and the wheel screen and LED
+  devices have one on their Devices card. A part that's off never starts.
+- **Open on** can now be any page.
+- **Paddock**, a new dashboard template.
 
 ## 3.75 · 2026-10-23
 
