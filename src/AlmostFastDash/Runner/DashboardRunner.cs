@@ -136,20 +136,22 @@ namespace AlmostFastDash.Runner
                     lights = null;
                     Console.WriteLine("LED lights turned off.");
                 }
-                if (parts.WheelScreenEnabled && wheel == null) wheel = new ScreenSender(() => runtime.Settings.General, stats);
-                else if (!parts.WheelScreenEnabled && wheel != null)
+                bool wheelWanted = parts.WheelScreenEnabled && parts.DashboardsEnabled;
+                if (wheelWanted && wheel == null) wheel = new ScreenSender(() => runtime.Settings.General, stats);
+                else if (!wheelWanted && wheel != null)
                 {
                     wheel.Dispose();
                     wheel = null;
                     Console.WriteLine("Wheel screen turned off.");
                 }
-                if (!parts.StandingsTowerEnabled && tower != null)
+                bool towerWanted = parts.StandingsTowerEnabled && parts.OverlaysEnabled;
+                if (!towerWanted && tower != null)
                 {
                     tower.Dispose();
                     tower = null;
                     Console.WriteLine("Standings tower turned off.");
                 }
-                else if (parts.StandingsTowerEnabled && tower == null) tower = new TowerOverlay();
+                else if (towerWanted && tower == null) tower = new TowerOverlay();
                 if (parts.LauncherEnabled && launcher == null) launcher = new LauncherPart();
                 else if (!parts.LauncherEnabled) launcher = null;
             }
@@ -191,8 +193,16 @@ namespace AlmostFastDash.Runner
                                 lastDrawn = null;
                                 Console.WriteLine("Dashboard: " + runtime.Dashboard.Name);
                             }
-                            monitor = MonitorOutput.Follow(monitor, runtime.Settings.General, runtime.Dashboard.Name,
-                                runtime.Dashboard.ScreenSize());
+                            // Dashboards turned off (the Dashboards page's switch): no window, nothing drawn; overlays and the
+                            // launcher still run.
+                            if (runtime.Settings.General.DashboardsEnabled)
+                                monitor = MonitorOutput.Follow(monitor, runtime.Settings.General, runtime.Dashboard.Name,
+                                    runtime.Dashboard.ScreenSize());
+                            else if (monitor != null)
+                            {
+                                monitor.Dispose();
+                                monitor = null;
+                            }
                             FollowParts();
                         }
                         // Show when (at the top of the main window): the dashboard shows only at the chosen points in

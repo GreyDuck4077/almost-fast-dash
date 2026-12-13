@@ -33,6 +33,8 @@ namespace AlmostFastDash.UI
                     Dispatcher.BeginInvoke(new Action(() => SettingsPage.ScrollToEnd()),
                         System.Windows.Threading.DispatcherPriority.Loaded);
             }
+            else if (scenario.Contains("overlays")) NavOverlays.IsChecked = true;
+            else if (scenario.Contains("startup")) NavStartup.IsChecked = true;
             else if (scenario.Contains("app")) NavApp.IsChecked = true;
             // The first gallery card as the pointer finds it: its picture playing the animated lap.
             if (scenario.Contains("thanks")) ThanksOverlay.Visibility = Visibility.Visible;
@@ -44,7 +46,7 @@ namespace AlmostFastDash.UI
             if (scroll.Success)
                 Dispatcher.BeginInvoke(new Action(() =>
                 {
-                    foreach (ScrollViewer page in new[] { GalleryPage, EditorPage, SettingsPage, AppPage })
+                    foreach (ScrollViewer page in new[] { GalleryPage, EditorPage, SettingsPage, AppPage, OverlaysPage, StartupPage })
                         if (page.Visibility == Visibility.Visible) page.ScrollToVerticalOffset(double.Parse(scroll.Groups[1].Value));
                 }), System.Windows.Threading.DispatcherPriority.Loaded);
         }
@@ -130,18 +132,24 @@ namespace AlmostFastDash.UI
 
         private void NavApp_Checked(object sender, RoutedEventArgs e) => ShowPage(AppPage);
 
+        private void NavOverlays_Checked(object sender, RoutedEventArgs e) => ShowPage(OverlaysPage);
+
+        private void NavStartup_Checked(object sender, RoutedEventArgs e) => ShowPage(StartupPage);
+
         private void ShowPage(ScrollViewer page)
         {
             DisarmConfirm();
             StopCardMotion();
             // Drilling into a dashboard comes in from the right, going back from the left; other pages rise into place.
-            ScrollViewer from = new[] { GalleryPage, EditorPage, SettingsPage,
+            ScrollViewer from = new[] { GalleryPage, EditorPage, SettingsPage, OverlaysPage, StartupPage,
                 AppPage }.FirstOrDefault(p => p.Visibility == Visibility.Visible);
             int direction = page == EditorPage && from == GalleryPage ? 1 : page == GalleryPage && from == EditorPage ? -1 : 0;
             GalleryPage.Visibility = page == GalleryPage ? Visibility.Visible : Visibility.Collapsed;
             EditorPage.Visibility = page == EditorPage ? Visibility.Visible : Visibility.Collapsed;
             SettingsPage.Visibility = page == SettingsPage ? Visibility.Visible : Visibility.Collapsed;
             AppPage.Visibility = page == AppPage ? Visibility.Visible : Visibility.Collapsed;
+            OverlaysPage.Visibility = page == OverlaysPage ? Visibility.Visible : Visibility.Collapsed;
+            StartupPage.Visibility = page == StartupPage ? Visibility.Visible : Visibility.Collapsed;
             bool dashboards = page == GalleryPage || page == EditorPage;
             if (dashboards) BuildDashboardSubNav();
             ShowSubNav(DashboardSubNav, dashboards);

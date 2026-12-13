@@ -20,6 +20,13 @@ namespace AlmostFastDash.Settings
         /// The standings tower over the game: the running order down the left of the screen, as on a race broadcast. Off
         /// until it's turned on, so an update never puts something new over the game unasked.
         /// </summary>
+        /// <summary>
+        /// The master switches of the sidebar's sections. Dashboards off: nothing is drawn on the wheel screen or the PC.
+        /// Overlays off: no overlay over the game, whatever each one's own switch says. (Startup's is LauncherEnabled.)
+        /// </summary>
+        public bool DashboardsEnabled { get; set; } = true;
+        public bool OverlaysEnabled { get; set; } = true;
+
         public bool StandingsTowerEnabled { get; set; }
         /// <summary>Rows in the tower, 10 to 30. With more cars than that, the leaders and the cars around you.</summary>
         public int TowerRows { get; set; } = 20;
@@ -38,6 +45,10 @@ namespace AlmostFastDash.Settings
         public bool LaunchWithIRacing { get; set; } = true;
         /// <summary>Close the apps the launcher started once iRacing has closed.</summary>
         public bool CloseWithIRacing { get; set; } = true;
+        /// <summary>Programs to close when iRacing starts, to free the PC for it (by file name, such as chrome.exe).</summary>
+        public List<CloseApp> CloseOnStart { get; set; } = new List<CloseApp>();
+        /// <summary>Open the closed programs again once iRacing has closed.</summary>
+        public bool ReopenClosedApps { get; set; } = true;
 
         public int ScreenBrightness { get; set; } = 100;
 
@@ -159,6 +170,22 @@ namespace AlmostFastDash.Settings
         public bool Enabled { get; set; } = true;
 
         /// <summary>The program's name: its file name without .exe.</summary>
+        public string Name => System.IO.Path.GetFileNameWithoutExtension(Path ?? "");
+    }
+}
+
+namespace AlmostFastDash.Settings
+{
+    /// <summary>A program to close while iRacing runs: a browser, a launcher, a sync tool.</summary>
+    internal sealed class CloseApp
+    {
+        /// <summary>Its file name (chrome.exe) or, when picked with Browse, its whole path.</summary>
+        public string Path { get; set; } = "";
+        public bool Enabled { get; set; } = true;
+        /// <summary>End it at once rather than asking it to close (for apps that ignore a polite close or sit in the tray).</summary>
+        public bool Force { get; set; }
+
+        /// <summary>The process name: the file name without .exe.</summary>
         public string Name => System.IO.Path.GetFileNameWithoutExtension(Path ?? "");
     }
 }

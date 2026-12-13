@@ -41,6 +41,7 @@ namespace AlmostFastDash.UI
             DiagnosticsToggle.IsChecked = general.DiagnosticsEnabled;
             LoadParts();
             LoadLauncher();
+            LoadSections();
             MoveOldStartupShortcut();
             StartupToggle.IsChecked = File.Exists(StartupShortcutPath);
         }

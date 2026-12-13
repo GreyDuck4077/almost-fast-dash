@@ -55,6 +55,8 @@ namespace AlmostFastDash.CommandLine
             string liveReport = ParseOption(args, "--live-check");
             if (liveReport != null) return LiveCheck.Run(liveReport,
                 int.TryParse(ParseOption(args, liveReport), out int liveSeconds) ? liveSeconds : 20);
+            // Startup's opening and closing of programs, tried on ping.exe (a harmless program that waits).
+            if (args.Contains("--startup-check")) return StartupCheck.Run();
             string towerImage = ParseOption(args, "--render-tower");
             if (towerImage != null) return RenderCommands.RenderTower(towerImage);
             string uiScenario = ParseOption(args, "--ui-snapshot");
