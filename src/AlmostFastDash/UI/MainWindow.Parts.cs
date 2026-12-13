@@ -30,6 +30,7 @@ namespace AlmostFastDash.UI
             if (_loading) return;
             _settings.General.WheelScreenEnabled = WheelScreenToggle.IsChecked == true;
             _settings.General.LightsEnabled = LightsToggle.IsChecked == true;
+            if (TowerToggle.IsChecked == true && !_settings.General.StandingsTowerEnabled) SetCardOpen("Tower", true);
             _settings.General.StandingsTowerEnabled = TowerToggle.IsChecked == true;
             if (!_settings.General.LightsEnabled) ReleaseDevices();
             if (!_settings.General.StandingsTowerEnabled) StopPlacingTower();
@@ -50,7 +51,7 @@ namespace AlmostFastDash.UI
             LedStripsHost.Visibility = lights;
             MirrorLeds.Visibility = general.WheelScreenEnabled || general.LightsEnabled ? Visibility.Visible : Visibility.Collapsed;
             MirrorNote.Visibility = MirrorLeds.Visibility;
-            TowerOptions.Visibility = general.StandingsTowerEnabled ? Visibility.Visible : Visibility.Collapsed;
+            ShowCard(TowerExpand, TowerOptions, "Tower", general.StandingsTowerEnabled);
             // Back on: look for the screen straight away rather than trust a stale answer.
             _screenCheckedAt = DateTime.MinValue;
         }

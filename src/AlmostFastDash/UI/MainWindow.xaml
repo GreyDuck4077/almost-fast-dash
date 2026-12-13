@@ -888,12 +888,13 @@
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <Grid>
-                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                <StackPanel Margin="0,0,24,0">
+                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,24,0" Background="Transparent" Cursor="Hand" Tag="Tower" ToolTip="Show or hide its options" MouseLeftButtonUp="OverlayCardTitle_Click">
                                     <TextBlock Text="Standings tower" Style="{StaticResource T.Title}"/>
                                     <TextBlock Text="The running order down the left of the screen, as on a race broadcast. With more cars than rows, the leaders and the cars around you." Style="{StaticResource T.Caption}" Margin="0,4,0,0" TextWrapping="Wrap"/>
                                 </StackPanel>
-                                <CheckBox x:Name="TowerToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Top" Checked="Parts_Click" Unchecked="Parts_Click"/>
+                                <Button x:Name="TowerExpand" Grid.Column="1" Style="{StaticResource Btn.Icon}" Content="&#xE70D;" Tag="Tower" VerticalAlignment="Top" Margin="0,0,12,0" ToolTip="Show or hide its options" Click="OverlayCard_Click"/>
+                                <CheckBox x:Name="TowerToggle" Grid.Column="2" Style="{StaticResource Switch}" VerticalAlignment="Top" Checked="Parts_Click" Unchecked="Parts_Click"/>
                             </Grid>
                             <StackPanel x:Name="TowerOptions" Margin="0,14,0,0">
                                 <Border Style="{StaticResource Divider}"/>
@@ -976,12 +977,13 @@
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <Grid>
-                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                <StackPanel Margin="0,0,24,0">
+                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,24,0" Background="Transparent" Cursor="Hand" Tag="LapLog" ToolTip="Show or hide its options" MouseLeftButtonUp="OverlayCardTitle_Click">
                                     <TextBlock Text="Lap log" Style="{StaticResource T.Title}"/>
                                     <TextBlock Text="Your laps, newest first: each time against your best before it, green for a new best, with the track's temperature and laps with an incident or a pit stop marked. Your best on top." Style="{StaticResource T.Caption}" Margin="0,4,0,0" TextWrapping="Wrap"/>
                                 </StackPanel>
-                                <CheckBox x:Name="LapLogToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Top" Checked="OverlayParts_Click" Unchecked="OverlayParts_Click"/>
+                                <Button x:Name="LapLogExpand" Grid.Column="1" Style="{StaticResource Btn.Icon}" Content="&#xE70D;" Tag="LapLog" VerticalAlignment="Top" Margin="0,0,12,0" ToolTip="Show or hide its options" Click="OverlayCard_Click"/>
+                                <CheckBox x:Name="LapLogToggle" Grid.Column="2" Style="{StaticResource Switch}" VerticalAlignment="Top" Checked="OverlayParts_Click" Unchecked="OverlayParts_Click"/>
                             </Grid>
                             <StackPanel x:Name="LapLogOptions" Margin="0,14,0,0">
                                 <Border Style="{StaticResource Divider}"/>
@@ -1016,12 +1018,13 @@
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <Grid>
-                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                <StackPanel Margin="0,0,24,0">
+                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,24,0" Background="Transparent" Cursor="Hand" Tag="DataBlocks" ToolTip="Show or hide its options" MouseLeftButtonUp="OverlayCardTitle_Click">
                                     <TextBlock Text="Data blocks" Style="{StaticResource T.Title}"/>
                                     <TextBlock Text="The numbers you pick as tiles: position, laps left, fuel, lap times, temperatures, iRating and more." Style="{StaticResource T.Caption}" Margin="0,4,0,0" TextWrapping="Wrap"/>
                                 </StackPanel>
-                                <CheckBox x:Name="DataBlocksToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Top" Checked="OverlayParts_Click" Unchecked="OverlayParts_Click"/>
+                                <Button x:Name="DataBlocksExpand" Grid.Column="1" Style="{StaticResource Btn.Icon}" Content="&#xE70D;" Tag="DataBlocks" VerticalAlignment="Top" Margin="0,0,12,0" ToolTip="Show or hide its options" Click="OverlayCard_Click"/>
+                                <CheckBox x:Name="DataBlocksToggle" Grid.Column="2" Style="{StaticResource Switch}" VerticalAlignment="Top" Checked="OverlayParts_Click" Unchecked="OverlayParts_Click"/>
                             </Grid>
                             <StackPanel x:Name="DataBlocksOptions" Margin="0,14,0,0">
                                 <Border Style="{StaticResource Divider}"/>
@@ -1057,12 +1060,13 @@
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <Grid>
-                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                <StackPanel Margin="0,0,24,0">
+                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,24,0" Background="Transparent" Cursor="Hand" Tag="Ticker" ToolTip="Show or hide its options" MouseLeftButtonUp="OverlayCardTitle_Click">
                                     <TextBlock Text="Horizontal standings" Style="{StaticResource T.Title}"/>
                                     <TextBlock Text="The cars around you as a strip across the top of the screen, as on a race broadcast: place, name and gap, yours in yellow." Style="{StaticResource T.Caption}" Margin="0,4,0,0" TextWrapping="Wrap"/>
                                 </StackPanel>
-                                <CheckBox x:Name="TickerToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Top" Checked="OverlayParts_Click" Unchecked="OverlayParts_Click"/>
+                                <Button x:Name="TickerExpand" Grid.Column="1" Style="{StaticResource Btn.Icon}" Content="&#xE70D;" Tag="Ticker" VerticalAlignment="Top" Margin="0,0,12,0" ToolTip="Show or hide its options" Click="OverlayCard_Click"/>
+                                <CheckBox x:Name="TickerToggle" Grid.Column="2" Style="{StaticResource Switch}" VerticalAlignment="Top" Checked="OverlayParts_Click" Unchecked="OverlayParts_Click"/>
                             </Grid>
                             <StackPanel x:Name="TickerOptions" Margin="0,14,0,0">
                                 <Border Style="{StaticResource Divider}"/>

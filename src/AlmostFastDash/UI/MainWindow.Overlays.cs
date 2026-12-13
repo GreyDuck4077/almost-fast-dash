@@ -37,6 +37,10 @@ namespace AlmostFastDash.UI
         {
             if (_loading) return;
             GeneralSettings general = _settings.General;
+            // An overlay just turned on opens its options.
+            if (LapLogToggle.IsChecked == true && !general.LapLogEnabled) SetCardOpen("LapLog", true);
+            if (DataBlocksToggle.IsChecked == true && !general.DataBlocksEnabled) SetCardOpen("DataBlocks", true);
+            if (TickerToggle.IsChecked == true && !general.TickerEnabled) SetCardOpen("Ticker", true);
             general.LapLogEnabled = LapLogToggle.IsChecked == true;
             general.DataBlocksEnabled = DataBlocksToggle.IsChecked == true;
             general.TickerEnabled = TickerToggle.IsChecked == true;
@@ -63,9 +67,44 @@ namespace AlmostFastDash.UI
         private void ApplyOverlayPanels()
         {
             GeneralSettings general = _settings.General;
-            LapLogOptions.Visibility = general.LapLogEnabled ? Visibility.Visible : Visibility.Collapsed;
-            DataBlocksOptions.Visibility = general.DataBlocksEnabled ? Visibility.Visible : Visibility.Collapsed;
-            TickerOptions.Visibility = general.TickerEnabled ? Visibility.Visible : Visibility.Collapsed;
+            ShowCard(LapLogExpand, LapLogOptions, "LapLog", general.LapLogEnabled);
+            ShowCard(DataBlocksExpand, DataBlocksOptions, "DataBlocks", general.DataBlocksEnabled);
+            ShowCard(TickerExpand, TickerOptions, "Ticker", general.TickerEnabled);
+        }
+
+        /// <summary>Whether an overlay card's options are open; a card folds to its title and switch.</summary>
+        private bool CardOpen(string key) => _settings.General.OverlaysOpen?.Contains(key) == true;
+
+        private void SetCardOpen(string key, bool open)
+        {
+            GeneralSettings general = _settings.General;
+            if (general.OverlaysOpen == null) general.OverlaysOpen = new List<string>();
+            general.OverlaysOpen.Remove(key);
+            if (open) general.OverlaysOpen.Add(key);
+        }
+
+        private void OverlayCard_Click(object sender, RoutedEventArgs e) => ToggleCard((string)((FrameworkElement)sender).Tag);
+
+        private void OverlayCardTitle_Click(object sender, System.Windows.Input.MouseButtonEventArgs e) =>
+            ToggleCard((string)((FrameworkElement)sender).Tag);
+
+        /// <summary>Opens or folds a card's options; an overlay that's off has none to show.</summary>
+        private void ToggleCard(string key)
+        {
+            if (!(key == "Tower" ? _settings.General.StandingsTowerEnabled : PanelOn(key))) return;
+            SetCardOpen(key, !CardOpen(key));
+            ApplyParts();
+            ApplyOverlayPanels();
+            Save();
+        }
+
+        /// <summary>The arrow: shown while the overlay is on, pointing up when its options are open.</summary>
+        private void ShowCard(Button arrow, FrameworkElement options, string key, bool on)
+        {
+            bool open = on && CardOpen(key);
+            options.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+            arrow.Visibility = on ? Visibility.Visible : Visibility.Hidden;
+            arrow.Content = open ? "\uE70E" : "\uE70D";
         }
 
         private bool PanelOn(string key) =>

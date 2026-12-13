@@ -77,6 +77,9 @@ namespace AlmostFastDash.Settings
         /// <summary>Only your class, in a multiclass race.</summary>
         public bool TickerClassOnly { get; set; } = true;
 
+        /// <summary>The Overlays page's cards whose options are open (Tower, LapLog, DataBlocks, Ticker); the rest are folded away.</summary>
+        public List<string> OverlaysOpen { get; set; } = new List<string>();
+
         /// <summary>
         /// The app launcher: other programs to start with iRacing (and close after it), from Settings › Launcher. Off
         /// until it's turned on. The running dashboard starts them when iRacing starts and closes the ones it started.
