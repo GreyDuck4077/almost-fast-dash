@@ -4,7 +4,7 @@ using System.Drawing;
 namespace AlmostFastDash.Overlays
 {
     /// <summary>
-    /// The standings tower over the game, run by the dashboard while it's turned on (Settings › Parts of the app). It
+    /// The standings tower over the game, run by the dashboard while it's turned on (its switch on the Overlays page). It
     /// has a window of its own, see-through and clicked through, and draws at most four times a second, only the rows
     /// that changed: the order itself is read from iRacing four times a second.
     /// </summary>

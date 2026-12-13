@@ -130,6 +130,9 @@ namespace AlmostFastDash.UI
         /// <summary>Whether the overlays are running now: the dashboard process, with its overlay half on.</summary>
         private static bool OverlaysRunning() => IsDashboardRunning() && RunParts.Read().overlays;
 
+        /// <summary>Whether the dashboards are running now: the dashboard process, with its dashboard half on.</summary>
+        private static bool DashboardsRunning() => IsDashboardRunning() && RunParts.Read().dashboards;
+
         /// <summary>The Overlays control in the header: running or stopped, and how many overlays are on.</summary>
         private void RefreshOverlaysStatus(bool processRunning)
         {

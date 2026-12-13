@@ -9,7 +9,7 @@ namespace AlmostFastDash.Settings
         public List<DeviceSettings> Devices { get; set; } = new List<DeviceSettings>();
 
         /// <summary>
-        /// Parts of the app that can be turned off in Settings › Parts of the app. A part that's off never starts: no
+        /// Parts of the app that can be turned off by their switches (Devices and Overlays pages). A part that's off never starts: no
         /// thread, no looking for its hardware, and its controls are hidden. Settings from before these existed read
         /// as on.
         /// </summary>
@@ -148,7 +148,7 @@ namespace AlmostFastDash.Settings
         public string FuelUnit { get; set; } = "Liters";
         /// <summary>"Celsius" or "Fahrenheit"; empty follows the speed unit (km/h gives Celsius), as before it could be chosen.</summary>
         public string TemperatureUnit { get; set; }
-        /// <summary>The sidebar page the window opens on: Dashboards, Devices or Settings.</summary>
+        /// <summary>The sidebar page the window opens on: Dashboards, Overlays, Startup, Devices or Settings.</summary>
         public string StartPage { get; set; } = "Dashboards";
         /// <summary>Minimizing the window hides it to the notification area instead of the taskbar.</summary>
         public bool MinimizeToTray { get; set; }

@@ -1,7 +1,9 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Threading;
 
 namespace AlmostFastDash.UI
 {
@@ -11,6 +13,8 @@ namespace AlmostFastDash.UI
     /// </summary>
     public partial class MainWindow
     {
+        private DispatcherTimer _placingTower;
+
         private void LoadTower()
         {
             GeneralSettings general = _settings.General;
@@ -66,5 +70,41 @@ namespace AlmostFastDash.UI
 
         private static string Picked(Panel choices) =>
             choices.Children.OfType<RadioButton>().FirstOrDefault(o => o.IsChecked == true)?.Tag as string;
+
+        /// <summary>
+        /// Unlocks the standings tower over the game to be moved and resized (with made-up standings if iRacing isn't
+        /// running), until Done or this window closes.
+        /// </summary>
+        private void PlaceTower_Click(object sender, RoutedEventArgs e)
+        {
+            StopPlacingPanel();
+            if (_placingTower != null)
+            {
+                StopPlacingTower();
+                return;
+            }
+            if (!OverlaysRunning())
+            {
+                PlaceTowerNote.Text = "Start the overlays first, with the play button next to Overlays at the top.";
+                ShowSaved("Start the overlays first.");
+                return;
+            }
+            OverlayUnlock.Write(OverlayUnlock.Tower);
+            _placingTower = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+            _placingTower.Tick += (s, a) => OverlayUnlock.Write(OverlayUnlock.Tower);
+            _placingTower.Start();
+            PlaceTowerButton.Content = "Done";
+            PlaceTowerNote.Text = "Drag it to move it, or its corner to resize it, then click Done.";
+        }
+
+        private void StopPlacingTower()
+        {
+            if (_placingTower == null) return;
+            _placingTower.Stop();
+            _placingTower = null;
+            OverlayUnlock.Clear();
+            PlaceTowerButton.Content = "Move";
+            PlaceTowerNote.Text = "Move and resize it over the game while the overlays run.";
+        }
     }
 }

@@ -6,7 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 
-namespace AlmostFastDash.Overlays
+namespace AlmostFastDash.Runner
 {
     /// <summary>
     /// Starts the launcher's apps and closes again only the ones it started. What it started is kept in

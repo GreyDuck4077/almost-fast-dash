@@ -109,7 +109,7 @@ namespace AlmostFastDash.UI
             if (_dashboard == null) return;
             if (!_settings.General.LightsEnabled)
             {
-                // LED lights turned off in Parts of the app: just the screen preview, with no lights worked out
+                // LED lights turned off on the Devices page: just the screen preview, with no lights worked out
                 // and no devices touched.
                 AnimateEditorScreen(PreviewRequest.ForState(PreviewStateName, _previewSynthetic, _livePreview?.GetSnapshot()));
                 // The running dashboard can still show the preview on the wheel screen.

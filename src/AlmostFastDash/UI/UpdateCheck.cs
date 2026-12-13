@@ -12,8 +12,8 @@ namespace AlmostFastDash.UI
     /// </summary>
     internal static class UpdateCheck
     {
-        public const string Releases = "https://github.com/Sota4077/almost-fast-dash/releases";
-        private const string Latest = "https://api.github.com/repos/Sota4077/almost-fast-dash/releases/latest";
+        public const string Releases = "https://github.com/GreyDuck4077/almost-fast-dash/releases";
+        private const string Latest = "https://api.github.com/repos/GreyDuck4077/almost-fast-dash/releases/latest";
 
         /// <summary>The newer release's version and page, or null when this one is current or the check fails.</summary>
         public static Task<Tuple<Version, string>> NewerAsync(Version current) => Task.Run(() =>

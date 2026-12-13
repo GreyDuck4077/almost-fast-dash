@@ -58,7 +58,7 @@
                         </StackPanel>
                     </Button>
                     <TextBlock x:Name="UpdateText" Style="{StaticResource T.Caption}" Margin="12,0,12,6" Visibility="Collapsed" TextWrapping="Wrap">
-                        <Hyperlink x:Name="UpdateLink" Click="UpdateLink_Click" Foreground="{StaticResource Brush.Accent}"><Run x:Name="UpdateRun"/></Hyperlink>
+                        <Hyperlink Click="UpdateLink_Click" Foreground="{StaticResource Brush.Accent}"><Run x:Name="UpdateRun"/></Hyperlink>
                     </TextBlock>
                     <TextBlock x:Name="VersionText" Style="{StaticResource T.Caption}" Foreground="{StaticResource Brush.TextTertiary}" Margin="12,0"/>
                 </StackPanel>
@@ -83,13 +83,13 @@
                             <TextBlock Text="Startup" VerticalAlignment="Center"/>
                         </StackPanel>
                     </RadioButton>
-                    <RadioButton x:Name="NavSettings" AutomationProperties.Name="Devices" Style="{StaticResource Nav.Item}" GroupName="Nav" Checked="NavSettings_Checked">
+                    <RadioButton x:Name="NavDevices" AutomationProperties.Name="Devices" Style="{StaticResource Nav.Item}" GroupName="Nav" Checked="NavDevices_Checked">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource T.Icon}" Text="&#xE772;" Margin="0,0,12,0"/>
                             <TextBlock Text="Devices" VerticalAlignment="Center"/>
                         </StackPanel>
                     </RadioButton>
-                    <RadioButton x:Name="NavApp" AutomationProperties.Name="Settings" Style="{StaticResource Nav.Item}" GroupName="Nav" Checked="NavApp_Checked">
+                    <RadioButton x:Name="NavSettings" AutomationProperties.Name="Settings" Style="{StaticResource Nav.Item}" GroupName="Nav" Checked="NavSettings_Checked">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource T.Icon}" Text="&#xE713;" Margin="0,0,12,0"/>
                             <TextBlock Text="Settings" VerticalAlignment="Center"/>
@@ -125,7 +125,7 @@
                                 </TextBlock>
                             </StackPanel>
                             <Button x:Name="StopButton" Style="{StaticResource Btn.RunIcon}" Content="&#xE71A;" Click="StopDashboard_Click" Margin="8,0,0,0"
-                                    ToolTip="Stop the dashboard"/>
+                                    ToolTip="Stop the dashboards"/>
                             <Button x:Name="StartButton" Style="{StaticResource Btn.RunIcon}" Click="StartDashboard_Click" Margin="4,0,0,0">
                                 <TextBlock x:Name="StartIcon" Style="{StaticResource T.Icon}" Text="&#xE768;" FontSize="12"/>
                             </Button>
@@ -244,9 +244,9 @@
                                         <TextBlock Text="3" Style="{StaticResource StepMark}"/>
                                     </Border>
                                     <StackPanel>
-                                        <TextBlock Text="Start the dashboard" Style="{StaticResource T.Label}"/>
+                                        <TextBlock Text="Start the dashboards" Style="{StaticResource T.Label}"/>
                                         <TextBlock Style="{StaticResource T.Caption}" TextWrapping="Wrap" Margin="0,4,0,0"
-                                                   Text="Press start at the top. It keeps running when this window is closed."/>
+                                                   Text="Press play next to Dashboards at the top. They keep running when this window is closed."/>
                                     </StackPanel>
                                 </DockPanel>
                             </UniformGrid>
@@ -319,7 +319,7 @@
                     </Border>
 
                     <!-- Layout design -->
-                    <Border x:Name="DesignCard" Style="{StaticResource Card}">
+                    <Border Style="{StaticResource Card}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
@@ -333,7 +333,7 @@
                                 <TextBlock x:Name="DesignCardTitle" Text="Screen layout" Style="{StaticResource T.Title}"/>
                                 <TextBlock x:Name="DesignCardText" Style="{StaticResource T.Caption}" Margin="0,4,0,0"/>
                             </StackPanel>
-                            <Button x:Name="DesignButton" Grid.Column="2" Style="{StaticResource Btn.Primary}" VerticalAlignment="Center" Margin="16,0,0,0" Click="Design_Click">
+                            <Button Grid.Column="2" Style="{StaticResource Btn.Primary}" VerticalAlignment="Center" Margin="16,0,0,0" Click="Design_Click">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource T.Icon}" Text="&#xE70F;" FontSize="12" Margin="0,0,8,0"/>
                                     <TextBlock x:Name="DesignButtonLabel" Text="Open designer" VerticalAlignment="Center"/>
@@ -407,7 +407,7 @@
                                 <TextBlock x:Name="LightsCardText" Style="{StaticResource T.Caption}" Margin="0,4,0,0"/>
                             </StackPanel>
                             <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
-                                <Button x:Name="LightsButton" Style="{StaticResource Btn.Primary}" Click="Lights_Click">
+                                <Button Style="{StaticResource Btn.Primary}" Click="Lights_Click">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource T.Icon}" Text="&#xE781;" FontSize="12" Margin="0,0,8,0"/>
                                         <TextBlock x:Name="LightsButtonLabel" Text="Open light designer" VerticalAlignment="Center"/>
@@ -470,7 +470,7 @@
                             <TextBlock Text="Manage" Style="{StaticResource T.Title}"/>
                             <TextBlock x:Name="ManageHelp" Style="{StaticResource T.Caption}" Margin="0,4,0,18"/>
                             <StackPanel Orientation="Horizontal">
-                                <Button x:Name="DuplicateButton" Margin="0,0,8,0" Click="Duplicate_Click">
+                                <Button Margin="0,0,8,0" Click="Duplicate_Click">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource T.Icon}" Text="&#xE8C8;" FontSize="12" Margin="0,0,8,0"/>
                                         <TextBlock Text="Duplicate" VerticalAlignment="Center"/>
@@ -495,39 +495,53 @@
             </ScrollViewer>
 
             <!-- ============ Device & app page ============ -->
-            <ScrollViewer x:Name="SettingsPage" Grid.Row="1" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+            <ScrollViewer x:Name="DevicesPage" Grid.Row="1" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
                 <StackPanel Margin="32,28,32,32" MaxWidth="1120">
                     <TextBlock Text="Devices" Style="{StaticResource T.PageTitle}"/>
                     <TextBlock Style="{StaticResource T.Secondary}" Margin="0,6,0,24"
                                Text="Set each device up once and every dashboard uses it."/>
 
                     <!-- LED devices: everything with LEDs, each set up with the device wizard -->
-                    <Border x:Name="LedDevicesCard" Style="{StaticResource Card}">
+                    <Border Style="{StaticResource Card}">
                         <StackPanel>
-                            <Grid Margin="0,0,0,18">
+                            <Grid x:Name="LedDevicesHeader" Margin="0,0,0,18">
                                 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                 <StackPanel Margin="0,0,24,0">
                                     <TextBlock Text="LED devices" Style="{StaticResource T.Title}"/>
                                     <TextBlock Style="{StaticResource T.Caption}" Margin="0,4,0,0" TextWrapping="Wrap" MaxWidth="600" HorizontalAlignment="Left"
-                                               Text="Wheel LEDs, light bars, Arduino boards, Adalight strips and WLED."/>
+                                               Text="Wheel LEDs, light bars, Arduino boards, Adalight strips and WLED." x:Name="LedDevicesCaption"/>
                                 </StackPanel>
-                                <Button Grid.Column="1" Style="{StaticResource Btn.Primary}" VerticalAlignment="Top" Click="AddDevice_Click">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Style="{StaticResource T.Icon}" Text="&#xE710;" FontSize="12" Margin="0,0,8,0"/>
-                                        <TextBlock Text="Add device" VerticalAlignment="Center"/>
-                                    </StackPanel>
-                                </Button>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                                    <Button x:Name="AddDeviceButton" Style="{StaticResource Btn.Primary}" Margin="0,0,20,0" Click="AddDevice_Click">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Style="{StaticResource T.Icon}" Text="&#xE710;" FontSize="12" Margin="0,0,8,0"/>
+                                            <TextBlock Text="Add device" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <!-- Off: no LED loop, no device connections, and the light designer is hidden (MainWindow.Parts.cs) -->
+                                    <CheckBox x:Name="LightsToggle" Style="{StaticResource Switch}" VerticalAlignment="Center" ToolTip="Use LED devices" Checked="Parts_Click" Unchecked="Parts_Click"/>
+                                </StackPanel>
                             </Grid>
+                            <StackPanel x:Name="LedDevicesBody">
                             <TextBlock x:Name="DevicesStatus" Style="{StaticResource T.Caption}" Margin="0,0,0,12" TextWrapping="Wrap" Visibility="Collapsed"/>
                             <StackPanel x:Name="DevicesHost"/>
+                            </StackPanel>
                         </StackPanel>
                     </Border>
 
                     <!-- The wheel screen -->
-                    <Border x:Name="WheelScreenCard" Style="{StaticResource Card}">
+                    <Border Style="{StaticResource Card}">
                         <StackPanel>
-                            <TextBlock Text="Wheel screen" Style="{StaticResource T.Title}"/>
-                            <TextBlock Text="Only one program can drive it at a time, so close other dashboard software." Style="{StaticResource T.Caption}" Margin="0,4,0,18"/>
+                            <Grid x:Name="WheelScreenHeader" Margin="0,0,0,18">
+                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,24,0">
+                                    <TextBlock Text="Wheel screen" Style="{StaticResource T.Title}"/>
+                                    <TextBlock x:Name="WheelScreenCaption" Text="Only one program can drive it at a time, so close other dashboard software." Style="{StaticResource T.Caption}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <!-- Off: the app never looks for a wheel screen over USB (MainWindow.Parts.cs) -->
+                                <CheckBox x:Name="WheelScreenToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Top" ToolTip="Use a wheel screen" Checked="Parts_Click" Unchecked="Parts_Click"/>
+                            </Grid>
+                            <StackPanel x:Name="WheelScreenBody">
                             <Grid Style="{StaticResource Row}">
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="260"/><ColumnDefinition/></Grid.ColumnDefinitions>
                                 <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
@@ -570,10 +584,10 @@
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="260"/><ColumnDefinition/></Grid.ColumnDefinitions>
                                 <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
                                     <TextBlock Text="Performance" Style="{StaticResource T.Label}"/>
-                                    <TextBlock Text="Measured while the dashboard runs." Style="{StaticResource T.Caption}" Margin="0,3,0,0"/>
+                                    <TextBlock Text="Measured while the dashboards run." Style="{StaticResource T.Caption}" Margin="0,3,0,0"/>
                                 </StackPanel>
                                 <TextBlock x:Name="ScreenPerformance" Grid.Column="1" Style="{StaticResource T.Secondary}" TextWrapping="Wrap" VerticalAlignment="Center"
-                                           Text="Start the dashboard to measure."/>
+                                           Text="Start the dashboards to measure."/>
                             </Grid>
                             <Border Style="{StaticResource Divider}"/>
                             <Grid Style="{StaticResource Row}">
@@ -584,11 +598,12 @@
                                 </StackPanel>
                                 <CheckBox x:Name="SendChangesToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" Checked="SendChanges_Click" Unchecked="SendChanges_Click"/>
                             </Grid>
+                            </StackPanel>
                         </StackPanel>
                     </Border>
 
                     <!-- The dashboard on the PC: a window, over the game, or full screen on another display (MonitorOutput.cs) -->
-                    <Border x:Name="PcCard" Style="{StaticResource Card}">
+                    <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Text="Dashboard on your PC" Style="{StaticResource T.Title}"/>
                             <TextBlock Style="{StaticResource T.Caption}" TextWrapping="Wrap" Margin="0,4,0,6"
@@ -663,36 +678,11 @@
             </ScrollViewer>
 
             <!-- ============ App settings page ============ -->
-            <ScrollViewer x:Name="AppPage" Grid.Row="1" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+            <ScrollViewer x:Name="SettingsPage" Grid.Row="1" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
                 <StackPanel Margin="32,28,32,32" MaxWidth="1120">
                     <TextBlock Text="Settings" Style="{StaticResource T.PageTitle}"/>
                     <TextBlock Style="{StaticResource T.Secondary}" Margin="0,6,0,24"
-                               Text="Units, startup and how the app runs."/>
-
-                    <!-- Parts of the app: one that's off never starts and its controls are hidden (MainWindow.Parts.cs) -->
-                    <Border Style="{StaticResource Card}">
-                        <StackPanel>
-                            <TextBlock Text="Parts of the app" Style="{StaticResource T.Title}"/>
-                            <TextBlock Text="Turn off what you don't use. A part that's off never starts, so it uses nothing." Style="{StaticResource T.Caption}" Margin="0,4,0,18"/>
-                            <Grid Style="{StaticResource Row}">
-                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
-                                    <TextBlock Text="Wheel screen" Style="{StaticResource T.Label}"/>
-                                    <TextBlock Text="Off: the app never looks for a wheel screen over USB." Style="{StaticResource T.Caption}" Margin="0,3,0,0" TextWrapping="Wrap"/>
-                                </StackPanel>
-                                <CheckBox x:Name="WheelScreenToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" Checked="Parts_Click" Unchecked="Parts_Click"/>
-                            </Grid>
-                            <Border Style="{StaticResource Divider}"/>
-                            <Grid Style="{StaticResource Row}">
-                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
-                                    <TextBlock Text="LED lights" Style="{StaticResource T.Label}"/>
-                                    <TextBlock Text="Off: no LED loop, no device connections, and the light designer is hidden." Style="{StaticResource T.Caption}" Margin="0,3,0,0" TextWrapping="Wrap"/>
-                                </StackPanel>
-                                <CheckBox x:Name="LightsToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" Checked="Parts_Click" Unchecked="Parts_Click"/>
-                            </Grid>
-                        </StackPanel>
-                    </Border>
+                               Text="Units, and how the app opens and runs."/>
 
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
@@ -769,10 +759,12 @@
                                     <TextBlock Text="The page shown at startup." Style="{StaticResource T.Caption}" Margin="0,3,0,0"/>
                                 </StackPanel>
                                 <Border Grid.Column="1" Style="{StaticResource Segmented}">
-                                    <StackPanel Orientation="Horizontal">
-                                        <RadioButton x:Name="OpenDashboards" Style="{StaticResource Segment}" GroupName="StartPage" Content="Dashboards" Checked="StartPage_Changed"/>
-                                        <RadioButton x:Name="OpenDevices" Style="{StaticResource Segment}" GroupName="StartPage" Content="Devices" Checked="StartPage_Changed"/>
-                                        <RadioButton x:Name="OpenSettings" Style="{StaticResource Segment}" GroupName="StartPage" Content="Settings" Checked="StartPage_Changed"/>
+                                    <StackPanel x:Name="StartPageChoice" Orientation="Horizontal">
+                                        <RadioButton Style="{StaticResource Segment}" GroupName="StartPage" Content="Dashboards" Tag="Dashboards" Checked="StartPage_Changed"/>
+                                        <RadioButton Style="{StaticResource Segment}" GroupName="StartPage" Content="Overlays" Tag="Overlays" Checked="StartPage_Changed"/>
+                                        <RadioButton Style="{StaticResource Segment}" GroupName="StartPage" Content="Startup" Tag="Startup" Checked="StartPage_Changed"/>
+                                        <RadioButton Style="{StaticResource Segment}" GroupName="StartPage" Content="Devices" Tag="Devices" Checked="StartPage_Changed"/>
+                                        <RadioButton Style="{StaticResource Segment}" GroupName="StartPage" Content="Settings" Tag="Settings" Checked="StartPage_Changed"/>
                                     </StackPanel>
                                 </Border>
                             </Grid>
@@ -781,7 +773,7 @@
                                 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                 <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
                                     <TextBlock Text="Minimize to the system tray" Style="{StaticResource T.Label}"/>
-                                    <TextBlock Text="The dashboard keeps running either way." Style="{StaticResource T.Caption}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                    <TextBlock Text="The dashboards and overlays keep running either way." Style="{StaticResource T.Caption}" Margin="0,3,0,0" TextWrapping="Wrap"/>
                                 </StackPanel>
                                 <CheckBox x:Name="TrayToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" Checked="Tray_Click" Unchecked="Tray_Click"/>
                             </Grid>
@@ -799,7 +791,7 @@
                                 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                 <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
                                     <TextBlock Text="Start with Windows" Style="{StaticResource T.Label}"/>
-                                    <TextBlock Text="Runs the dashboard in the background when you sign in." Style="{StaticResource T.Caption}" Margin="0,3,0,0"/>
+                                    <TextBlock Text="Runs the dashboards and overlays in the background when you sign in." Style="{StaticResource T.Caption}" Margin="0,3,0,0"/>
                                 </StackPanel>
                                 <CheckBox x:Name="StartupToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" Checked="Startup_Click" Unchecked="Startup_Click"/>
                             </Grid>
@@ -838,11 +830,11 @@
                                 </StackPanel>
                             </Grid>
                             <WrapPanel Margin="-8,6,0,10">
-                                <Button Style="{StaticResource Btn.Ghost}" Content="User guide" Tag="https://github.com/Sota4077/almost-fast-dash/blob/main/docs/guide.md" Click="AboutLink_Click"/>
-                                <Button Style="{StaticResource Btn.Ghost}" Content="What's new" Tag="https://github.com/Sota4077/almost-fast-dash/blob/main/CHANGELOG.md" Click="AboutLink_Click"/>
-                                <Button Style="{StaticResource Btn.Ghost}" Content="Report a problem" Tag="https://github.com/Sota4077/almost-fast-dash/issues/new/choose" Click="AboutLink_Click"/>
+                                <Button Style="{StaticResource Btn.Ghost}" Content="User guide" Tag="https://github.com/GreyDuck4077/almost-fast-dash/blob/main/docs/guide.md" Click="AboutLink_Click"/>
+                                <Button Style="{StaticResource Btn.Ghost}" Content="What's new" Tag="https://github.com/GreyDuck4077/almost-fast-dash/blob/main/CHANGELOG.md" Click="AboutLink_Click"/>
+                                <Button Style="{StaticResource Btn.Ghost}" Content="Report a problem" Tag="https://github.com/GreyDuck4077/almost-fast-dash/issues/new/choose" Click="AboutLink_Click"/>
                                 <Button Style="{StaticResource Btn.Ghost}" Content="Discord" Tag="{x:Static local:Links.Discord}" Click="AboutLink_Click"/>
-                                <Button Style="{StaticResource Btn.Ghost}" Content="Credits and license" Tag="https://github.com/Sota4077/almost-fast-dash/blob/main/CREDITS.md" Click="AboutLink_Click"/>
+                                <Button Style="{StaticResource Btn.Ghost}" Content="Credits and license" Tag="https://github.com/GreyDuck4077/almost-fast-dash/blob/main/CREDITS.md" Click="AboutLink_Click"/>
                             </WrapPanel>
                             <Grid Style="{StaticResource Row}" Margin="0,4,0,0">
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="260"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
@@ -864,7 +856,7 @@
                         <StackPanel>
                             <TextBlock Text="Overlays" Style="{StaticResource T.PageTitle}"/>
                             <TextBlock Style="{StaticResource T.Secondary}" Margin="0,6,0,0" TextWrapping="Wrap"
-                                       Text="Windows over iRacing, borderless, that your clicks pass through. They show while the dashboard runs; iRacing needs to be in borderless or windowed mode."/>
+                                       Text="Windows over iRacing, borderless, that your clicks pass through. Start them with the play button next to Overlays at the top; iRacing needs to be in borderless or windowed mode."/>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="24,4,0,0">
                             <TextBlock x:Name="OverlaysState" Style="{StaticResource T.Label}" VerticalAlignment="Center" Margin="0,0,12,0"/>
@@ -879,7 +871,7 @@
                             <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                             <StackPanel Margin="0,0,24,0">
                                 <TextBlock Text="Demo mode" Style="{StaticResource T.Title}"/>
-                                <TextBlock x:Name="DemoNote" Text="Shows the overlays that are on over your screen with a made-up race: gaps moving, passes, pit stops. Real standings take over as soon as iRacing is in a session." Style="{StaticResource T.Caption}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                <TextBlock Text="Shows the overlays that are on over your screen with a made-up race: gaps moving, passes, pit stops. Real standings take over as soon as iRacing is in a session." Style="{StaticResource T.Caption}" Margin="0,4,0,0" TextWrapping="Wrap"/>
                             </StackPanel>
                             <CheckBox x:Name="DemoToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" Checked="Demo_Click" Unchecked="Demo_Click"/>
                         </Grid>
@@ -978,7 +970,7 @@
                                     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                     <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
                                         <TextBlock Text="Place" Style="{StaticResource T.Label}"/>
-                                        <TextBlock x:Name="PlaceTowerNote" Text="Move and resize it over the game while the dashboard runs." Style="{StaticResource T.Caption}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                        <TextBlock x:Name="PlaceTowerNote" Text="Move and resize it over the game while the overlays run." Style="{StaticResource T.Caption}" Margin="0,3,0,0" TextWrapping="Wrap"/>
                                     </StackPanel>
                                     <Button x:Name="PlaceTowerButton" Grid.Column="1" Style="{StaticResource Btn.Ghost}" Content="Move" VerticalAlignment="Center" Click="PlaceTower_Click"/>
                                 </Grid>
@@ -1025,7 +1017,7 @@
                                     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                     <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
                                         <TextBlock Text="Place" Style="{StaticResource T.Label}"/>
-                                        <TextBlock x:Name="LapLogPlaceNote" Text="Move and resize it over the game while the dashboard runs." Style="{StaticResource T.Caption}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                        <TextBlock x:Name="LapLogPlaceNote" Text="Move and resize it over the game while the overlays run." Style="{StaticResource T.Caption}" Margin="0,3,0,0" TextWrapping="Wrap"/>
                                     </StackPanel>
                                     <Button x:Name="LapLogPlaceButton" Grid.Column="1" Style="{StaticResource Btn.Ghost}" Content="Move" Tag="LapLog" VerticalAlignment="Center" Click="PlacePanel_Click"/>
                                 </Grid>
@@ -1063,7 +1055,7 @@
                                     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                     <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
                                         <TextBlock Text="Place" Style="{StaticResource T.Label}"/>
-                                        <TextBlock x:Name="DataBlocksPlaceNote" Text="Move and resize it over the game while the dashboard runs." Style="{StaticResource T.Caption}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                        <TextBlock x:Name="DataBlocksPlaceNote" Text="Move and resize it over the game while the overlays run." Style="{StaticResource T.Caption}" Margin="0,3,0,0" TextWrapping="Wrap"/>
                                     </StackPanel>
                                     <Button x:Name="DataBlocksPlaceButton" Grid.Column="1" Style="{StaticResource Btn.Ghost}" Content="Move" Tag="DataBlocks" VerticalAlignment="Center" Click="PlacePanel_Click"/>
                                 </Grid>
@@ -1125,7 +1117,7 @@
                                     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                     <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
                                         <TextBlock Text="Place" Style="{StaticResource T.Label}"/>
-                                        <TextBlock x:Name="TickerPlaceNote" Text="Move and resize it over the game while the dashboard runs." Style="{StaticResource T.Caption}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                        <TextBlock x:Name="TickerPlaceNote" Text="Move and resize it over the game while the overlays run." Style="{StaticResource T.Caption}" Margin="0,3,0,0" TextWrapping="Wrap"/>
                                     </StackPanel>
                                     <Button x:Name="TickerPlaceButton" Grid.Column="1" Style="{StaticResource Btn.Ghost}" Content="Move" Tag="Ticker" VerticalAlignment="Center" Click="PlacePanel_Click"/>
                                 </Grid>
@@ -1144,7 +1136,7 @@
                         <StackPanel>
                             <TextBlock Text="Startup" Style="{StaticResource T.PageTitle}"/>
                             <TextBlock Style="{StaticResource T.Secondary}" Margin="0,6,0,0" TextWrapping="Wrap"
-                                       Text="When iRacing starts: close what slows the PC down, and open the apps you race with. After iRacing closes, put it all back. Runs while the dashboard runs."/>
+                                       Text="When iRacing starts: close what slows the PC down, and open the apps you race with. After iRacing closes, put it all back. Works while the dashboards or the overlays run."/>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="24,4,0,0">
                             <TextBlock x:Name="StartupState" Style="{StaticResource T.Label}" VerticalAlignment="Center" Margin="0,0,12,0"/>
@@ -1219,7 +1211,10 @@
                                                         <TextBlock Text="{Binding Path}" Style="{StaticResource T.Caption}" TextTrimming="CharacterEllipsis"/>
                                                     </StackPanel>
                                                     <TextBlock Grid.Column="2" Text="Wait" Style="{StaticResource T.Caption}" VerticalAlignment="Center" Margin="12,0,6,0"/>
-                                                    <TextBox Grid.Column="3" Width="44" Text="{Binding DelaySeconds, UpdateSourceTrigger=LostFocus}" VerticalAlignment="Center" ToolTip="Seconds to wait before starting it" LostFocus="LauncherApp_Changed"/>
+                                                    <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                                                        <TextBox Width="52" HorizontalContentAlignment="Center" Text="{Binding DelaySeconds, UpdateSourceTrigger=LostFocus}" VerticalAlignment="Center" ToolTip="Seconds to wait after the app before it" LostFocus="LauncherApp_Changed"/>
+                                                        <TextBlock Text="s" Style="{StaticResource T.Caption}" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                                                    </StackPanel>
                                                     <CheckBox Grid.Column="4" Content="Minimized" IsChecked="{Binding Minimized}" VerticalAlignment="Center" Margin="14,0,8,0" Foreground="{DynamicResource Brush.TextSecondary}" Checked="LauncherApp_Changed" Unchecked="LauncherApp_Changed"/>
                                                     <Button Grid.Column="5" Style="{StaticResource Btn.Ghost}" Content="Remove" Tag="{Binding}" Click="LauncherRemove_Click" VerticalAlignment="Center"/>
                                                 </Grid>

@@ -43,14 +43,30 @@ namespace AlmostFastDash.UI
                 _tray.MouseClick += (s, e) => { if (e.Button == Forms.MouseButtons.Left) RestoreFromTray(); };
                 var menu = new Forms.ContextMenuStrip();
                 menu.Items.Add("Open Almost Fast Dash", null, (s, e) => RestoreFromTray());
-                var dashboard = new Forms.ToolStripMenuItem();
-                dashboard.Click += async (s,
-                    e) => { if (IsDashboardRunning()) await StopDashboardAsync(); else { await StartPartAsync(dashboards: true); await StartPartAsync(dashboards: false); } };
-                menu.Items.Add(dashboard);
+                // Each half starts and stops on its own, as with the header's play buttons; each item says what it will do.
+                var dashboards = new Forms.ToolStripMenuItem();
+                dashboards.Click += async (s, e) =>
+                {
+                    if (DashboardsRunning()) await StopPartAsync(dashboards: true);
+                    else await StartPartAsync(dashboards: true);
+                };
+                var overlays = new Forms.ToolStripMenuItem();
+                overlays.Click += async (s, e) =>
+                {
+                    if (OverlaysRunning()) await StopPartAsync(dashboards: false);
+                    else await StartPartAsync(dashboards: false);
+                };
+                menu.Items.Add(dashboards);
+                menu.Items.Add(overlays);
                 menu.Items.Add(new Forms.ToolStripSeparator());
                 menu.Items.Add("Quit", null, (s, e) => Close());
-                // The dashboard item says what it will do when the menu opens.
-                menu.Opening += (s, e) => dashboard.Text = IsDashboardRunning() ? "Stop the dashboard" : "Start the dashboard";
+                menu.Opening += (s, e) =>
+                {
+                    dashboards.Text = DashboardsRunning() ? "Stop the dashboards" : "Start the dashboards";
+                    overlays.Text = OverlaysRunning() ? "Stop the overlays" : "Start the overlays";
+                    overlays.Visible = _settings.General.OverlaysEnabled;
+                    dashboards.Visible = _settings.General.DashboardsEnabled;
+                };
                 _tray.ContextMenuStrip = menu;
             }
             _tray.Visible = true;

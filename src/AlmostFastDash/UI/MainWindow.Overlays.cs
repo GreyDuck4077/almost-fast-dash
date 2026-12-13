@@ -162,7 +162,7 @@ namespace AlmostFastDash.UI
             _placingPanel = null;
             OverlayUnlock.Clear();
             _placingButton.Content = "Move";
-            PlaceNote(_placingButton).Text = "Move and resize it over the game while the dashboard runs.";
+            PlaceNote(_placingButton).Text = "Move and resize it over the game while the overlays run.";
             _placingButton = null;
         }
 

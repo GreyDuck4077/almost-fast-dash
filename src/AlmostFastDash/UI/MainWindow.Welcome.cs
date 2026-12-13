@@ -55,7 +55,7 @@ namespace AlmostFastDash.UI
 
         private void WelcomeAddDevice_Click(object sender, RoutedEventArgs e)
         {
-            NavSettings.IsChecked = true;
+            NavDevices.IsChecked = true;
             OpenDeviceSetup(null);
         }
     }

@@ -566,7 +566,7 @@ namespace AlmostFastDash.Output
             LayeredAlpha = 0x2;
         private const int StyleChanging = 0x007C, MouseActivate = 0x0021, Sizing = 0x0214, ExitSizeMove = 0x0232, ClientArea = 1,
             NoActivateOnClick = 3;
-        private const int SizeLeft = 1, SizeRight = 2, SizeTop = 3, SizeTopLeft = 4, SizeTopRight = 5, SizeBottom = 6, SizeBottomLeft = 7;
+        private const int SizeLeft = 1, SizeTop = 3, SizeTopLeft = 4, SizeTopRight = 5, SizeBottom = 6, SizeBottomLeft = 7;
         private const uint CloseCommand = 0xF060, ByCommand = 0x0, Greyed = 0x1;
         private static readonly IntPtr TopMost = new IntPtr(-1);
 

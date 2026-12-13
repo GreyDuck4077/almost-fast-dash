@@ -24,7 +24,6 @@ namespace AlmostFastDash.Overlays
         public double ClassBest;
         public int Decimals = 1;
         public bool Sign = true, Race;
-        public int SectorCount;
     }
 
     /// <summary>One column the standings tower can show.</summary>

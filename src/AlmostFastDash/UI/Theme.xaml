@@ -2,8 +2,6 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!-- ===== Color tokens ===== -->
-    <Color x:Key="C.Bg">#121218</Color>
-    <Color x:Key="C.Accent">#3D7BF7</Color>
     <SolidColorBrush x:Key="Brush.Bg" Color="#121218"/>
     <SolidColorBrush x:Key="Brush.Sidebar" Color="#0E0E13"/>
     <SolidColorBrush x:Key="Brush.Surface" Color="#1B1B24"/>
@@ -32,7 +30,6 @@
     <SolidColorBrush x:Key="Brush.Success" Color="#52E052"/>
     <SolidColorBrush x:Key="Brush.SuccessSubtle" Color="#2652E052"/>
     <SolidColorBrush x:Key="Brush.Warning" Color="#FFCC00"/>
-    <SolidColorBrush x:Key="Brush.WarningSubtle" Color="#26FFCC00"/>
     <SolidColorBrush x:Key="Brush.Danger" Color="#FF6345"/>
     <SolidColorBrush x:Key="Brush.DangerSubtle" Color="#26FF6345"/>
     <SolidColorBrush x:Key="Brush.LedOff" Color="#24242C"/>

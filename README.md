@@ -11,14 +11,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Sota4077/almost-fast-dash/releases/latest"><img src="https://img.shields.io/github/v/release/Sota4077/almost-fast-dash?style=flat-square&label=download&color=2dd4bf" alt="Latest release"></a>
+  <a href="https://github.com/GreyDuck4077/almost-fast-dash/releases/latest"><img src="https://img.shields.io/github/v/release/GreyDuck4077/almost-fast-dash?style=flat-square&label=download&color=2dd4bf" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-2dd4bf?style=flat-square" alt="Windows 10 and 11">
   <img src="https://img.shields.io/badge/sim-iRacing-2dd4bf?style=flat-square" alt="For iRacing">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Sota4077/almost-fast-dash?style=flat-square&color=2dd4bf" alt="GPL-3.0 license"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/GreyDuck4077/almost-fast-dash?style=flat-square&color=2dd4bf" alt="GPL-3.0 license"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Sota4077/almost-fast-dash/releases/latest"><strong>Download</strong></a>
+  <a href="https://github.com/GreyDuck4077/almost-fast-dash/releases/latest"><strong>Download</strong></a>
   &nbsp;·&nbsp; <a href="#installing">Install</a>
   &nbsp;·&nbsp; <a href="#dashboards">Dashboards</a>
   &nbsp;·&nbsp; <a href="docs/guide.md">User guide</a>
@@ -37,7 +37,7 @@ liked it too, and they suggested I share it.
 I know vibe coding has a certain negative connotation, and I'd rather say so
 plainly than have anyone find out later: this project was predominantly vibe
 coded. All of the code is here to read, and if something doesn't work for you,
-please [report it](https://github.com/Sota4077/almost-fast-dash/issues/new/choose)
+please [report it](https://github.com/GreyDuck4077/almost-fast-dash/issues/new/choose)
 or ask on [Discord](https://discord.gg/3xs8Ky5u6Q).
 
 <p align="center">
@@ -46,7 +46,7 @@ or ask on [Discord](https://discord.gg/3xs8Ky5u6Q).
 
 ## Highlights
 
-- **Made for the screen on your wheel.** Ten ready-made dashboards, each built
+- **Made for the screen on your wheel.** Eleven ready-made dashboards, each built
   with the same designer you get, so you can change any of them or build your
   own from scratch.
 - **A designer you already know how to use.** Laid out like an image editor:
@@ -69,6 +69,13 @@ or ask on [Discord](https://discord.gg/3xs8Ky5u6Q).
   game, or put it full screen on an HDMI dash screen. On the PC, the graphics
   card scales and composes it, and only the changed parts are copied. Show it
   only when you want it: in the car, out of it, in the garage or spectating.
+- **Overlays for what iRacing doesn't show.** A standings tower with the
+  columns you pick and every class in a multiclass race, your lap log, data
+  blocks and a horizontal strip of the cars around you, over the game and
+  click-through. Start them on their own or with the dashboards, and try them
+  with a made-up race in demo mode.
+- **Ready to race when iRacing starts.** Close what slows the PC down, open
+  the apps you race with, and put it all back when iRacing closes.
 - **Free and open.** GPL-3.0, with no account, no ads and no tracking.
 
 ## Dashboards
@@ -107,6 +114,15 @@ touch screen tap a panel to change what it shows.
       Revs and the live delta in one ring, your stint and fuel, and traffic
       within eight seconds in class colors.
     </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/dash-paddock.png" alt="Paddock dashboard"><br>
+      <strong>Paddock</strong> &nbsp;·&nbsp; any car<br>
+      Clean panels in the look of iRacing's own screens: delta, lap times,
+      position, fuel to add, a big gear and the cars around you.
+    </td>
+    <td width="50%" valign="top"></td>
   </tr>
 </table>
 
@@ -187,7 +203,7 @@ with a tab that names it. The checkered flag shows your result.
 ## Installing
 
 1. Download `AlmostFastDash.exe` from the
-   [latest release](https://github.com/Sota4077/almost-fast-dash/releases/latest).
+   [latest release](https://github.com/GreyDuck4077/almost-fast-dash/releases/latest).
 2. Put it in a folder of its own, such as `Documents\Almost Fast Dash`. The app
    keeps its settings, logs and track maps next to the exe, so don't put it
    anywhere that needs administrator rights to write, such as `Program Files`.
@@ -240,7 +256,7 @@ with your antivirus or at [VirusTotal](https://www.virustotal.com), or
 
 Some antivirus programs flag new, unsigned apps on reputation alone. If yours
 quarantines the exe, check the hash first, then restore the file. Please also
-[open an issue](https://github.com/Sota4077/almost-fast-dash/issues) so the
+[open an issue](https://github.com/GreyDuck4077/almost-fast-dash/issues) so the
 false positive can be reported to the antivirus maker.
 
 ### First run
@@ -283,7 +299,7 @@ hasn't been tried yet, and what you can only design for:
 | **Windows** | 10 and 11, with .NET Framework 4.8 (built into Windows). |
 
 Tried it on something that isn't in the tested rows? Please send a
-[hardware report](https://github.com/Sota4077/almost-fast-dash/issues/new?template=hardware_report.yml)
+[hardware report](https://github.com/GreyDuck4077/almost-fast-dash/issues/new?template=hardware_report.yml)
 with what worked and what didn't. With the dashboard stopped,
 `AlmostFastDash.exe --screen-test report.txt` shows a test pattern on a wheel
 screen and notes its model.
@@ -350,7 +366,7 @@ together.
 
 ## License
 
-Copyright (C) 2026 adam-paul (https://github.com/Sota4077)
+Copyright (C) 2026 adam-paul (https://github.com/GreyDuck4077)
 
 Almost Fast Dash is free and open-source software under the
 [GNU General Public License v3.0](LICENSE). You may use, study, change and share

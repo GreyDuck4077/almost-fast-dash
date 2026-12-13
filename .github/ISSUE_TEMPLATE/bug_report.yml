@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Thanks for taking the time to report this. The more of the details below you can give, the faster it can be fixed.
-        If Windows won't run the app at all, see [Windows protected your PC](https://github.com/Sota4077/almost-fast-dash#windows-protected-your-pc) first.
+        If Windows won't run the app at all, see [Windows protected your PC](https://github.com/GreyDuck4077/almost-fast-dash#windows-protected-your-pc) first.
   - type: input
     id: version
     attributes:

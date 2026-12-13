@@ -50,8 +50,10 @@ namespace AlmostFastDash.UI
             // The page chosen in Settings › Open on.
             switch (_settings.General.StartPage)
             {
-                case "Devices": NavSettings.IsChecked = true; break;
-                case "Settings": NavApp.IsChecked = true; break;
+                case "Devices": NavDevices.IsChecked = true; break;
+                case "Settings": NavSettings.IsChecked = true; break;
+                case "Overlays": NavOverlays.IsChecked = true; break;
+                case "Startup": NavStartup.IsChecked = true; break;
                 default: NavGallery.IsChecked = true; break;
             }
             SetUpTray();
@@ -62,7 +64,7 @@ namespace AlmostFastDash.UI
             {
                 if (!_dashboardOperationInProgress) RefreshDashboardStatus();
                 RefreshShowOn();
-                if (SettingsPage.Visibility == Visibility.Visible) RefreshDeviceStatus();
+                if (DevicesPage.Visibility == Visibility.Visible) RefreshDeviceStatus();
                 if (GalleryPage.Visibility == Visibility.Visible) RefreshWelcome();
             };
             _statusTimer.Start();

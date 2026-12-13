@@ -120,7 +120,7 @@ namespace AlmostFastDash.Runner
             // The LEDs and the wheel screen each have a thread of their own: the screen connects, reconnects and
             // sends by itself, so this loop only decides what to draw and when, and draws the next frame while
             // the last one is still being sent. Their frame waits need Windows' 1 ms timer to keep 60 a second.
-            // Either can be turned off in Settings › Parts of the app: then it isn't started at all (no thread, no
+            // Either can be turned off by its switch on the Devices page: then it isn't started at all (no thread, no
             // looking for the hardware), and it starts or stops within a second of the switch.
             LightLoop lights = null;
             ScreenSender wheel = null;

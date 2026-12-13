@@ -305,13 +305,13 @@ namespace AlmostFastDash.Overlays
             while (Room() < 6 && others.Count > 0) others.RemoveAt(others.Count - 1);
 
             foreach (IGrouping<string, StandingsEntry> cls in others)
-                AddClass(model, cls.OrderBy(r => r.ClassPosition).ToArray(), leaders, null, t, layout, race, me);
-            AddClass(model, mine.OrderBy(r => r.ClassPosition).ToArray(), Math.Max(1, layout.Lines - model.Lines.Count - 1), me, t,
+                AddClass(model, cls.OrderBy(r => r.ClassPosition).ToArray(), leaders, null, layout, race, me);
+            AddClass(model, mine.OrderBy(r => r.ClassPosition).ToArray(), Math.Max(1, layout.Lines - model.Lines.Count - 1), me,
                 layout, race, me);
             return model;
         }
 
-        private static void AddClass(TowerModel model, StandingsEntry[] field, int rows, StandingsEntry me, TelemetrySnapshot t,
+        private static void AddClass(TowerModel model, StandingsEntry[] field, int rows, StandingsEntry me,
             TowerLayout layout, bool race, StandingsEntry player)
         {
             if (field.Length == 0) return;

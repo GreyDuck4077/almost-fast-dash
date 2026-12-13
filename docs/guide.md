@@ -9,6 +9,8 @@ installed it yet, start with [Installing](../README.md#installing).
 - [Screens](#screens)
 - [The designer](#the-designer)
 - [Light profiles](#light-profiles)
+- [Overlays](#overlays)
+- [Startup](#startup)
 - [Settings](#settings)
 - [Troubleshooting](#troubleshooting)
 
@@ -44,9 +46,10 @@ animated lap, live iRacing, the shift point, cars alongside, the pit limiter or
 each flag. **Show on my wheel** puts the preview on the real screen and LEDs
 while the dashboard is stopped.
 
-**Start and stop** the dashboard with the button in the header. It keeps
-running in the background when you close the window. **Settings › Start with
-Windows** starts it when you sign in.
+**Start and stop** the dashboards with the play button next to **Dashboards**
+at the top of the window; the overlays have their own (see [Overlays](#overlays)).
+They keep running in the background when you close the window. **Settings ›
+Start with Windows** starts both when you sign in.
 
 ## Flags
 
@@ -161,7 +164,7 @@ The **Wheel screen** card shows:
   that moved, often a tenth of the screen or less, so the screen keeps up at a
   much higher frame rate. It's on unless you turn it off. If parts of your
   screen ever stop updating, turn it off and please send a
-  [hardware report](https://github.com/Sota4077/almost-fast-dash/issues/new?template=hardware_report.yml).
+  [hardware report](https://github.com/GreyDuck4077/almost-fast-dash/issues/new?template=hardware_report.yml).
 
 The dashboard draws the next frame while the last one is still being sent, at
 up to the frame rate you chose, and only when something on it changed. How
@@ -426,12 +429,68 @@ warnings. Pick one of 24 themes or choose your own three colors.
 Out of the car or in a replay, the LEDs go dark. The checkered flag shows
 once, for ten seconds.
 
+## Overlays
+
+Overlays are windows over iRacing, borderless, that your clicks pass through.
+They show what iRacing's own screens don't: iRacing already has standings, the
+relative, a track map, fuel, incidents, pit and damage boxes and a spotter, so
+these fill the gaps. iRacing needs to run borderless or in a window for
+anything to show over it.
+
+**Start and stop** them with the play button next to **Overlays** at the top
+of the window. It's separate from the dashboards' button, so you can run
+either or both. They show only while you're in a session.
+
+- **Standings tower**: the running order down the side of the screen, as on a
+  race broadcast. With more cars than lines, it shows the leaders and the cars
+  around you, and your own row always shows. In a multiclass race, each other
+  class's leaders sit above yours, headed with the class's size and strength
+  of field. Pick its columns and their order: gaps, intervals, last and best
+  laps, iRating and its estimated change, license, positions gained, pit stops
+  and more.
+- **Lap log**: your laps, newest first, each against your best before it, with
+  the track's temperature and laps with an incident or a pit stop marked.
+- **Data blocks**: the numbers you pick, as tiles: position, laps left, fuel,
+  lap times, temperatures, iRating and more, in the order you set.
+- **Horizontal standings**: the cars around you as a strip across the top of
+  the screen, with the gap to the car ahead or to you.
+
+Each overlay has its own card on the **Overlays** page, with a switch and, when
+you open it, its options. **Move** unlocks it over the game so you can drag
+and resize it; click **Done** when it's where you want it. **Background** sets
+how solid every overlay is behind its text.
+
+**Demo mode** shows the overlays that are on with a made-up race, so you can
+see and place them without iRacing running. Real standings take over as soon
+as you're in a session.
+
+## Startup
+
+The **Startup** page gets the PC ready for a race when iRacing starts, and puts
+it back afterwards. It works while the dashboards or the overlays run.
+
+- **Close when iRacing starts**: programs that slow the PC down, such as a
+  browser, game launchers, sync or RGB tools. Add them from the programs
+  running now or browse for one. **Force** ends a program at once instead of
+  asking it to close first. Windows and iRacing itself are never closed. **Open them again
+  after iRacing** reopens them 20 seconds after iRacing closes.
+- **Open when iRacing starts**: the apps you race with, such as Crew Chief,
+  Garage 61, a spotter, SimHub or OBS. Each can wait a few seconds after the
+  one before, and open minimized. One that's already open is left alone.
+  **Close them after iRacing** closes only the apps opened from here.
+
+**Run now** and **Put back** try both halves without starting iRacing.
+
 ## Settings
 
+- **Parts you don't use** can be turned off where they live, and then never
+  start: the wheel screen and LED devices with the switches on their
+  **Devices** cards, the dashboards and the overlays with the switch at the top
+  of their pages, and Startup on its page.
 - **Units** for speed, fuel and temperature. A new install picks them to match
   your Windows region.
 - **Fuel safety margin**: none, ½, 1 or 2 laps, added to *fuel to add*.
-- The page the app opens on.
+- The page the app opens on: any page in the sidebar.
 - **Minimize to the system tray**.
 - **Switch dashboards by track type**.
 - **Start with Windows**.
@@ -471,7 +530,7 @@ dashboard software. Only VoCore-family M-PRO screens can be driven for now
 
 **Parts of the wheel screen stop updating.** Turn off **Devices › Wheel
 screen › Send only what changed**, so every frame is sent whole. Then please
-send a [hardware report](https://github.com/Sota4077/almost-fast-dash/issues/new?template=hardware_report.yml)
+send a [hardware report](https://github.com/GreyDuck4077/almost-fast-dash/issues/new?template=hardware_report.yml)
 with your screen's model (from `--screen-test`).
 
 **A light came on and you don't know why.** Check **Settings › Diagnostic
@@ -481,5 +540,5 @@ in `Logs` lists which layer lit which LEDs, and when.
 **Windows won't run the app.** See
 ["Windows protected your PC"](../README.md#windows-protected-your-pc).
 
-Still stuck? [Open an issue](https://github.com/Sota4077/almost-fast-dash/issues)
+Still stuck? [Open an issue](https://github.com/GreyDuck4077/almost-fast-dash/issues)
 and describe what you see.
