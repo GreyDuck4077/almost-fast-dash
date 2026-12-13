@@ -20,14 +20,7 @@ namespace AlmostFastDash.UI
             WheelScreenToggle.IsChecked = general.WheelScreenEnabled;
             LightsToggle.IsChecked = general.LightsEnabled;
             TowerToggle.IsChecked = general.StandingsTowerEnabled;
-            int rows = general.TowerRows;
-            TowerRows10.IsChecked = rows <= 12;
-            TowerRows15.IsChecked = rows > 12 && rows <= 17;
-            TowerRows25.IsChecked = rows > 22;
-            TowerRows20.IsChecked = rows > 17 && rows <= 22;
-            TowerLeader.IsChecked = general.TowerGap == "Leader";
-            TowerInterval.IsChecked = TowerLeader.IsChecked != true;
-            TowerClassToggle.IsChecked = general.TowerClassOnly;
+            LoadTower();
             ApplyParts();
         }
 
@@ -40,16 +33,6 @@ namespace AlmostFastDash.UI
             if (!_settings.General.LightsEnabled) ReleaseDevices();
             if (!_settings.General.StandingsTowerEnabled) StopPlacingTower();
             ApplyParts();
-            Save();
-        }
-
-        private void TowerOptions_Changed(object sender, RoutedEventArgs e)
-        {
-            if (_loading) return;
-            foreach (RadioButton rows in new[] { TowerRows10, TowerRows15, TowerRows20, TowerRows25 })
-                if (rows.IsChecked == true) _settings.General.TowerRows = int.Parse((string)rows.Tag);
-            _settings.General.TowerGap = TowerLeader.IsChecked == true ? "Leader" : "Interval";
-            _settings.General.TowerClassOnly = TowerClassToggle.IsChecked == true;
             Save();
         }
 

@@ -118,6 +118,13 @@ No code from SimHub or from VoCore's driver is included.
   font iRacing lists for its own UI, is built into the exe for numbers and
   formulas. It is © 2021 The Azeret Project Authors and licensed under the SIL
   Open Font License 1.1, included as `src/AlmostFastDash/Assets/Fonts/AzeretMono-OFL.txt`.
+- The standings tower's estimated iRating change follows `IRatingCalculator.cs`
+  in [benofficial2's Official Overlays](https://github.com/fixfactory/bo2-official-overlays),
+  Copyright (C) 2025-2026 benofficial2, GPL-3.0-or-later
+  (`src/AlmostFastDash/IRacing/IRatingEstimate.cs`).
+- The standings tower's set of columns was chosen with the TrackThirtyTwo™
+  Leaderboard's published feature list as a reference. No code, layout or art
+  from it is used.
 
 ## Trademarks
 

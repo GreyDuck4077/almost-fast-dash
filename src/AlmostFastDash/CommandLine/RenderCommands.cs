@@ -9,33 +9,29 @@ namespace AlmostFastDash.CommandLine
     {
         /// <summary>
         /// Saves pictures of the standings tower with the preview standings (--render-tower out.png): as a race with
-        /// intervals, gaps to the leader, a long field cut around you, and a practice; each over a grey backdrop.
+        /// every column, and a short tower; each over a grey backdrop.
         /// </summary>
         internal static int RenderTower(string path)
         {
-            TelemetrySnapshot race = IRacingTelemetrySource.CreatePreviewSnapshot();
-            var cases = new List<Tuple<string, TowerModel, int>>
-            {
-                Tuple.Create("interval", TowerModel.From(race, 20, true, false), 20),
-                Tuple.Create("leader", TowerModel.From(race, 20, false, false), 20),
-                Tuple.Create("cut", TowerModel.From(race, 10, true, false), 10),
-            };
-            // You further back, so a ten-row tower has to jump from the leaders to you.
-            StandingsEntry[] moved = race.Standings.Select(r => new StandingsEntry
-            {
-                Position = r.Position, ClassPosition = r.ClassPosition, CarIdx = r.CarIdx, Name = r.Name, CarNumber = r.CarNumber,
-                ClassName = r.Position % 3 == 0 ? "GTP" : r.ClassName,
-                ClassColor = r.Position % 3 == 0 ? System.Drawing.Color.FromArgb(255, 89, 89) : r.ClassColor,
-                GapToLeader = r.GapToLeader, LapsBehind = r.LapsBehind, Laps = r.Laps, BestLap = r.BestLap,
-                InPits = r.InPits, IsPlayer = r.Position == 14
-            }).ToArray();
-            race.Standings = moved;
-            cases.Add(Tuple.Create("cut-multiclass", TowerModel.From(race, 10, true, false), 10));
-            int width = 300;
-            foreach (Tuple<string, TowerModel, int> c in cases)
-                using (var tower = new StandingsTower(c.Item3))
+            // The demo race a few seconds in, with the default columns, then with every column, then cut short.
+            var demo = new DemoRace();
+            TelemetrySnapshot race = demo.Now();
+            var general = new GeneralSettings();
+            var cases = new List<Tuple<string, TowerLayout>> { Tuple.Create("default", TowerLayout.From(general)) };
+            general.TowerColumns = StandingsColumns.All.Select(c => new TowerColumn { Id = c.Id, On = true }).ToList();
+            general.TowerNames = "F. Last";
+            general.TowerDecimals = 2;
+            cases.Add(Tuple.Create("all-columns", TowerLayout.From(general)));
+            general.TowerColumns = null;
+            general.TowerRows = 15;
+            general.TowerOtherLeaders = 1;
+            general.TowerNames = "First Last";
+            general.TowerOpacity = 60;
+            cases.Add(Tuple.Create("short", TowerLayout.From(general)));
+            foreach (Tuple<string, TowerLayout> c in cases)
+                using (var tower = new StandingsTower(c.Item2))
                 {
-                    tower.Draw(c.Item2, width);
+                    tower.Draw(TowerModel.From(race, c.Item2), c.Item2.Width);
                     using (var picture = new System.Drawing.Bitmap(tower.Frame.Width + 40, tower.Frame.Height + 40))
                     {
                         using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(picture))

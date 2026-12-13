@@ -30,12 +30,24 @@ namespace AlmostFastDash.Settings
         public bool OverlayDemo { get; set; }
 
         public bool StandingsTowerEnabled { get; set; }
-        /// <summary>Rows in the tower, 10 to 30. With more cars than that, the leaders and the cars around you.</summary>
+        /// <summary>
+        /// Lines in the tower, 15 to 35: class headings and cars. With more cars than that, each other class's leaders,
+        /// then your class's leaders and the cars around you.
+        /// </summary>
         public int TowerRows { get; set; } = 20;
-        /// <summary>"Interval" (to the car ahead, as on TV) or "Leader" (to the leader).</summary>
-        public string TowerGap { get; set; } = "Interval";
-        /// <summary>Only your class, in a multiclass race.</summary>
+        /// <summary>Only your class, in a multiclass race; otherwise each other class's leaders above yours.</summary>
         public bool TowerClassOnly { get; set; }
+        /// <summary>Leaders shown for each other class, 1 to 3.</summary>
+        public int TowerOtherLeaders { get; set; } = 3;
+        /// <summary>The tower's columns, in order, each on or off (StandingsColumns lists them all).</summary>
+        public List<TowerColumn> TowerColumns { get; set; } = new List<TowerColumn>();
+        /// <summary>"LAST" (SURNAME, as on TV), "F. Last", "First L." or "First Last".</summary>
+        public string TowerNames { get; set; } = "LAST";
+        /// <summary>Decimals on gaps and deltas, 1 or 2, and whether a + shows on a gap.</summary>
+        public int TowerDecimals { get; set; } = 1;
+        public bool TowerSign { get; set; } = true;
+        /// <summary>How solid the rows are behind the text, 0 to 100.</summary>
+        public int TowerOpacity { get; set; } = 92;
 
         /// <summary>
         /// The app launcher: other programs to start with iRacing (and close after it), from Settings › Launcher. Off
@@ -189,5 +201,15 @@ namespace AlmostFastDash.Settings
 
         /// <summary>The process name: the file name without .exe.</summary>
         public string Name => System.IO.Path.GetFileNameWithoutExtension(Path ?? "");
+    }
+}
+
+namespace AlmostFastDash.Settings
+{
+    /// <summary>One of the standings tower's columns, on or off, in the order the list keeps.</summary>
+    internal sealed class TowerColumn
+    {
+        public string Id { get; set; } = "";
+        public bool On { get; set; }
     }
 }

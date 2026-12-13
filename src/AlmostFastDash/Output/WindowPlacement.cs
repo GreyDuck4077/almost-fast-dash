@@ -70,8 +70,11 @@ namespace AlmostFastDash.Output
             if (saved.HasValue && saved.Value.Width >= MinimumWidth)
             {
                 Rectangle s = saved.Value;
-                // Another dashboard may have another shape: keep the width and where it was.
-                var place = new Rectangle(s.X, s.Y, s.Width, Math.Max(1, (int)Math.Round(s.Width / aspect)));
+                // Another dashboard may have another shape: keep the width and where it was. The standings tower keeps its
+                // height instead, so a column added or taken away makes it wider or narrower, not its text smaller.
+                var place = mode == StandingsTower
+                    ? new Rectangle(s.X, s.Y, Math.Max(MinimumWidth, (int)Math.Round(s.Height * aspect)), s.Height)
+                    : new Rectangle(s.X, s.Y, s.Width, Math.Max(1, (int)Math.Round(s.Width / aspect)));
                 long area = (long)place.Width * place.Height, visible = 0;
                 foreach (Rectangle d in displays)
                 {

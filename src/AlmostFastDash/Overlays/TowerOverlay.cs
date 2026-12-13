@@ -13,23 +13,17 @@ namespace AlmostFastDash.Overlays
         private const int RefreshMilliseconds = 250;
         private MonitorOutput _window;
         private StandingsTower _tower;
-        private TelemetrySnapshot _preview;
         private DemoRace _demo;
-        private int _rows, _generation = -1, _width;
-        private long _due;
+        private TowerLayout _layout;
+        private string _shape, _options;
+        private GeneralSettings _general;
+        private int _generation = -1, _width;
+        private long _due, _layoutDue;
 
         /// <summary>Follows the settings and the session; cheap between refreshes.</summary>
         public void Update(TelemetrySnapshot snapshot, GeneralSettings general)
         {
-            int rows = Math.Max(10, Math.Min(30, general.TowerRows));
-            if (_window == null || rows != _rows)
-            {
-                Close();
-                _rows = rows;
-                _tower = new StandingsTower(rows);
-                _window = MonitorOutput.OverGame(WindowPlacement.StandingsTower, StandingsTower.BaseSize(rows), "Standings");
-                Console.WriteLine("Standings tower on.");
-            }
+            FollowLayout(general);
 
             // While it's being placed it shows made-up standings if there are no real ones, so there's something to move.
             bool unlocked = OverlayUnlock.Requested(OverlayUnlock.Tower);
@@ -37,7 +31,6 @@ namespace AlmostFastDash.Overlays
                 snapshot.CarState != CarState.Garage;
             // Demo mode (the Overlays page): made-up racing until iRacing has a real session.
             bool demo = general.OverlayDemo && !live;
-            if (!demo) _demo = null;
             _window.Update(100, live || unlocked || demo, unlocked);
             if (!_window.Showing || !_window.Ready) return;
 
@@ -48,12 +41,40 @@ namespace AlmostFastDash.Overlays
             _generation = _window.Generation;
             _width = _window.PlaceSize.Width;
 
-            TelemetrySnapshot data = live ? snapshot : demo ? (_demo ?? (_demo = new DemoRace())).Now()
-                : _preview ?? (_preview = IRacingTelemetrySource.CreatePreviewSnapshot());
-            TowerModel model = TowerModel.From(data, rows, general.TowerGap != "Leader", general.TowerClassOnly);
+            // Without iRacing (demo mode, or placing it): the made-up race.
+            TelemetrySnapshot data = live ? snapshot : (_demo ?? (_demo = new DemoRace())).Now();
+            TowerModel model = TowerModel.From(data, _layout);
             bool changed = _tower.Draw(model, _width);
             if (changed || whole)
                 _window.Submit(_tower.Frame, whole ? new Rectangle(Point.Empty, _tower.Frame.Size) : _tower.Changed);
+        }
+
+        /// <summary>
+        /// Follows the tower's options (checked once a second, or at once when the settings are new): new columns or lines
+        /// make a new window, as its shape changes; other options only a new drawing.
+        /// </summary>
+        private void FollowLayout(GeneralSettings general)
+        {
+            long now = System.Diagnostics.Stopwatch.GetTimestamp();
+            if (_window != null && ReferenceEquals(general, _general) && now < _layoutDue) return;
+            _general = general;
+            _layoutDue = now + System.Diagnostics.Stopwatch.Frequency;
+            TowerLayout layout = TowerLayout.From(general);
+            string options = string.Join("|", layout.Signature, layout.Names, layout.Decimals, layout.Sign, layout.Opacity,
+                layout.ClassOnly, layout.OtherLeaders);
+            if (_window != null && options == _options) return;
+            if (_window == null || layout.Signature != _shape)
+            {
+                Close();
+                _window = MonitorOutput.OverGame(WindowPlacement.StandingsTower, new Size(layout.Width, layout.Height), "Standings");
+                Console.WriteLine("Standings tower on.");
+            }
+            _tower?.Dispose();
+            _tower = new StandingsTower(layout);
+            _layout = layout;
+            _shape = layout.Signature;
+            _options = options;
+            _generation = -1;
         }
 
         private void Close()

@@ -876,42 +876,82 @@
                                 </StackPanel>
                                 <CheckBox x:Name="TowerToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Top" Checked="Parts_Click" Unchecked="Parts_Click"/>
                             </Grid>
-                            <StackPanel x:Name="TowerOptions" Margin="24,8,0,0">
+                            <StackPanel x:Name="TowerOptions" Margin="0,14,0,0">
+                                <Border Style="{StaticResource Divider}"/>
                                 <Grid Style="{StaticResource Row}">
                                     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                     <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
-                                        <TextBlock Text="Rows" Style="{StaticResource T.Label}"/>
-                                        <TextBlock Text="With more cars, the leaders and the cars around you." Style="{StaticResource T.Caption}" Margin="0,3,0,0"/>
+                                        <TextBlock Text="Lines" Style="{StaticResource T.Label}"/>
+                                        <TextBlock Text="Class headings and cars. With more cars than that, the leaders and the cars around you; your own row always shows." Style="{StaticResource T.Caption}" Margin="0,3,0,0" TextWrapping="Wrap"/>
                                     </StackPanel>
                                     <Border Grid.Column="1" Style="{StaticResource Segmented}">
-                                        <StackPanel Orientation="Horizontal">
-                                            <RadioButton x:Name="TowerRows10" Style="{StaticResource Segment}" GroupName="TowerRows" Content="10" Tag="10" Checked="TowerOptions_Changed"/>
-                                            <RadioButton x:Name="TowerRows15" Style="{StaticResource Segment}" GroupName="TowerRows" Content="15" Tag="15" Checked="TowerOptions_Changed"/>
-                                            <RadioButton x:Name="TowerRows20" Style="{StaticResource Segment}" GroupName="TowerRows" Content="20" Tag="20" Checked="TowerOptions_Changed"/>
-                                            <RadioButton x:Name="TowerRows25" Style="{StaticResource Segment}" GroupName="TowerRows" Content="25" Tag="25" Checked="TowerOptions_Changed"/>
+                                        <StackPanel x:Name="TowerLinesChoice" Orientation="Horizontal">
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerRows" Content="15" Tag="15" Checked="TowerOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerRows" Content="20" Tag="20" Checked="TowerOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerRows" Content="25" Tag="25" Checked="TowerOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerRows" Content="30" Tag="30" Checked="TowerOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerRows" Content="35" Tag="35" Checked="TowerOptions_Changed"/>
                                         </StackPanel>
                                     </Border>
                                 </Grid>
                                 <Grid Style="{StaticResource Row}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                        <TextBlock Text="Other classes" Style="{StaticResource T.Label}"/>
+                                        <TextBlock Text="In a multiclass race, each other class's leaders above yours, headed with its size and strength of field." Style="{StaticResource T.Caption}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                    <Border Grid.Column="1" Style="{StaticResource Segmented}" Margin="0,0,14,0">
+                                        <StackPanel x:Name="TowerLeadersChoice" Orientation="Horizontal">
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerLeaders" Content="1" Tag="1" Checked="TowerOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerLeaders" Content="2" Tag="2" Checked="TowerOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerLeaders" Content="3" Tag="3" Checked="TowerOptions_Changed"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <CheckBox x:Name="TowerOthersToggle" Grid.Column="2" Style="{StaticResource Switch}" VerticalAlignment="Center" Checked="TowerOptions_Changed" Unchecked="TowerOptions_Changed"/>
+                                </Grid>
+                                <Grid Style="{StaticResource Row}">
                                     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                        <TextBlock Text="Names" Style="{StaticResource T.Label}"/>
+                                    </StackPanel>
+                                    <Border Grid.Column="1" Style="{StaticResource Segmented}">
+                                        <StackPanel x:Name="TowerNamesChoice" Orientation="Horizontal">
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerNames" Content="SURNAME" Tag="LAST" Checked="TowerOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerNames" Content="F. Last" Tag="F. Last" Checked="TowerOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerNames" Content="First L." Tag="First L." Checked="TowerOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerNames" Content="First Last" Tag="First Last" Checked="TowerOptions_Changed"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                                <Grid Style="{StaticResource Row}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                     <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
                                         <TextBlock Text="Gaps" Style="{StaticResource T.Label}"/>
-                                        <TextBlock Text="In a race: to the car ahead, as on TV, or to the leader." Style="{StaticResource T.Caption}" Margin="0,3,0,0"/>
+                                        <TextBlock Text="Decimals on gaps and deltas, and a + on gaps." Style="{StaticResource T.Caption}" Margin="0,3,0,0"/>
                                     </StackPanel>
-                                    <Border Grid.Column="1" Style="{StaticResource Segmented}">
-                                        <StackPanel Orientation="Horizontal">
-                                            <RadioButton x:Name="TowerInterval" Style="{StaticResource Segment}" GroupName="TowerGap" Content="Interval" Checked="TowerOptions_Changed"/>
-                                            <RadioButton x:Name="TowerLeader" Style="{StaticResource Segment}" GroupName="TowerGap" Content="To the leader" Checked="TowerOptions_Changed"/>
+                                    <Border Grid.Column="1" Style="{StaticResource Segmented}" Margin="0,0,14,0">
+                                        <StackPanel x:Name="TowerDecimalsChoice" Orientation="Horizontal">
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerDecimals" Content="0.0" Tag="1" Checked="TowerOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerDecimals" Content="0.00" Tag="2" Checked="TowerOptions_Changed"/>
                                         </StackPanel>
                                     </Border>
+                                    <CheckBox x:Name="TowerSignToggle" Grid.Column="2" Style="{StaticResource Switch}" VerticalAlignment="Center" ToolTip="Show + on gaps" Checked="TowerOptions_Changed" Unchecked="TowerOptions_Changed"/>
                                 </Grid>
                                 <Grid Style="{StaticResource Row}">
                                     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                     <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
-                                        <TextBlock Text="Your class only" Style="{StaticResource T.Label}"/>
-                                        <TextBlock Text="In a multiclass race. Otherwise every car, with a stripe in its class color." Style="{StaticResource T.Caption}" Margin="0,3,0,0"/>
+                                        <TextBlock Text="Background" Style="{StaticResource T.Label}"/>
+                                        <TextBlock Text="How solid the rows are; lower lets the track show through." Style="{StaticResource T.Caption}" Margin="0,3,0,0"/>
                                     </StackPanel>
-                                    <CheckBox x:Name="TowerClassToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" Checked="TowerOptions_Changed" Unchecked="TowerOptions_Changed"/>
+                                    <Border Grid.Column="1" Style="{StaticResource Segmented}">
+                                        <StackPanel x:Name="TowerOpacityChoice" Orientation="Horizontal">
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerOpacity" Content="100%" Tag="100" Checked="TowerOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerOpacity" Content="90%" Tag="92" Checked="TowerOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerOpacity" Content="75%" Tag="75" Checked="TowerOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerOpacity" Content="50%" Tag="50" Checked="TowerOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerOpacity" Content="25%" Tag="25" Checked="TowerOptions_Changed"/>
+                                        </StackPanel>
+                                    </Border>
                                 </Grid>
                                 <Grid Style="{StaticResource Row}">
                                     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
@@ -921,6 +961,11 @@
                                     </StackPanel>
                                     <Button x:Name="PlaceTowerButton" Grid.Column="1" Style="{StaticResource Btn.Ghost}" Content="Move" VerticalAlignment="Center" Click="PlaceTower_Click"/>
                                 </Grid>
+                                <Border Style="{StaticResource Divider}"/>
+                                <TextBlock Text="Columns" Style="{StaticResource T.Label}" Margin="0,8,0,0"/>
+                                <TextBlock x:Name="TowerColumnsNote" Style="{StaticResource T.Caption}" Margin="0,3,0,10" TextWrapping="Wrap"/>
+                                <!-- Every column, on or off, moved up and down (MainWindow.Parts.cs) -->
+                                <StackPanel x:Name="TowerColumnsList"/>
                             </StackPanel>
                         </StackPanel>
                     </Border>
