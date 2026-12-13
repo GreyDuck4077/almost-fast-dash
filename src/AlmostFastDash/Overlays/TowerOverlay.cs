@@ -13,7 +13,6 @@ namespace AlmostFastDash.Overlays
         private const int RefreshMilliseconds = 250;
         private MonitorOutput _window;
         private StandingsTower _tower;
-        private DemoRace _demo;
         private TowerLayout _layout;
         private string _shape, _options;
         private GeneralSettings _general;
@@ -42,7 +41,7 @@ namespace AlmostFastDash.Overlays
             _width = _window.PlaceSize.Width;
 
             // Without iRacing (demo mode, or placing it): the made-up race.
-            TelemetrySnapshot data = live ? snapshot : (_demo ?? (_demo = new DemoRace())).Now();
+            TelemetrySnapshot data = live ? snapshot : DemoRace.Shared.Now();
             TowerModel model = TowerModel.From(data, _layout);
             bool changed = _tower.Draw(model, _width);
             if (changed || whole)

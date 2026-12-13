@@ -61,6 +61,8 @@ namespace AlmostFastDash.CommandLine
             if (args.Contains("--tower-check")) return TowerCheck.Run();
             string towerImage = ParseOption(args, "--render-tower");
             if (towerImage != null) return RenderCommands.RenderTower(towerImage);
+            string overlaysFolder = ParseOption(args, "--render-overlays");
+            if (overlaysFolder != null) return RenderCommands.RenderOverlays(overlaysFolder);
             string uiScenario = ParseOption(args, "--ui-snapshot");
             if (uiScenario != null) return UiSnapshot.Run(uiScenario, ParseOption(args, uiScenario) ?? "ui.png");
             return null;

@@ -46,8 +46,36 @@ namespace AlmostFastDash.Settings
         /// <summary>Decimals on gaps and deltas, 1 or 2, and whether a + shows on a gap.</summary>
         public int TowerDecimals { get; set; } = 1;
         public bool TowerSign { get; set; } = true;
-        /// <summary>How solid the rows are behind the text, 0 to 100.</summary>
+        /// <summary>How solid every overlay's rows are behind the text, 0 to 100 (the name is from when only the tower had it).</summary>
         public int TowerOpacity { get; set; } = 92;
+
+        /// <summary>
+        /// The lap time log: your laps, newest first, with the gap to your best before it, the track's temperature and
+        /// laps with an incident or a stop marked. Off until it's turned on.
+        /// </summary>
+        public bool LapLogEnabled { get; set; }
+        /// <summary>Laps it shows, 5 to 15.</summary>
+        public int LapLogRows { get; set; } = 8;
+        /// <summary>Whether the track's temperature at the end of each lap shows.</summary>
+        public bool LapLogTemps { get; set; } = true;
+
+        /// <summary>Data blocks: tiles of the numbers you pick (DataBlockCatalog lists them). Off until it's turned on.</summary>
+        public bool DataBlocksEnabled { get; set; }
+        /// <summary>The tiles, in order, each on or off.</summary>
+        public List<TowerColumn> DataBlocks { get; set; } = new List<TowerColumn>();
+        /// <summary>Tiles side by side before a new row, 1 to 8.</summary>
+        public int DataBlocksPerRow { get; set; } = 4;
+
+        /// <summary>
+        /// Horizontal standings: the cars around you as a strip across the top of the screen. Off until it's turned on.
+        /// </summary>
+        public bool TickerEnabled { get; set; }
+        /// <summary>Cars it shows, 5 to 13, with you in the middle when it can.</summary>
+        public int TickerCars { get; set; } = 9;
+        /// <summary>"Interval" (to the car ahead) or "You" (to you; + for a car ahead).</summary>
+        public string TickerGap { get; set; } = "Interval";
+        /// <summary>Only your class, in a multiclass race.</summary>
+        public bool TickerClassOnly { get; set; } = true;
 
         /// <summary>
         /// The app launcher: other programs to start with iRacing (and close after it), from Settings › Launcher. Off

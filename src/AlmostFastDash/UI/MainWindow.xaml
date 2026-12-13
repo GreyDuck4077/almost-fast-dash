@@ -857,6 +857,7 @@
                     <StackPanel x:Name="OverlaysBody">
                     <!-- Demo mode: the overlays over the screen with made-up racing, to see and place them without iRacing -->
                     <Border Style="{StaticResource Card}">
+                        <StackPanel>
                         <Grid>
                             <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                             <StackPanel Margin="0,0,24,0">
@@ -865,6 +866,24 @@
                             </StackPanel>
                             <CheckBox x:Name="DemoToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" Checked="Demo_Click" Unchecked="Demo_Click"/>
                         </Grid>
+                        <Border Style="{StaticResource Divider}" Margin="0,14,0,0"/>
+                        <Grid Style="{StaticResource Row}">
+                            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                <TextBlock Text="Background" Style="{StaticResource T.Label}"/>
+                                <TextBlock Text="How solid every overlay is behind its text; lower lets the track show through." Style="{StaticResource T.Caption}" Margin="0,3,0,0"/>
+                            </StackPanel>
+                            <Border Grid.Column="1" Style="{StaticResource Segmented}">
+                                <StackPanel x:Name="TowerOpacityChoice" Orientation="Horizontal">
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="TowerOpacity" Content="100%" Tag="100" Checked="TowerOptions_Changed"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="TowerOpacity" Content="90%" Tag="92" Checked="TowerOptions_Changed"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="TowerOpacity" Content="75%" Tag="75" Checked="TowerOptions_Changed"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="TowerOpacity" Content="50%" Tag="50" Checked="TowerOptions_Changed"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="TowerOpacity" Content="25%" Tag="25" Checked="TowerOptions_Changed"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                        </StackPanel>
                     </Border>
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
@@ -940,22 +959,6 @@
                                 <Grid Style="{StaticResource Row}">
                                     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                     <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
-                                        <TextBlock Text="Background" Style="{StaticResource T.Label}"/>
-                                        <TextBlock Text="How solid the rows are; lower lets the track show through." Style="{StaticResource T.Caption}" Margin="0,3,0,0"/>
-                                    </StackPanel>
-                                    <Border Grid.Column="1" Style="{StaticResource Segmented}">
-                                        <StackPanel x:Name="TowerOpacityChoice" Orientation="Horizontal">
-                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerOpacity" Content="100%" Tag="100" Checked="TowerOptions_Changed"/>
-                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerOpacity" Content="90%" Tag="92" Checked="TowerOptions_Changed"/>
-                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerOpacity" Content="75%" Tag="75" Checked="TowerOptions_Changed"/>
-                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerOpacity" Content="50%" Tag="50" Checked="TowerOptions_Changed"/>
-                                            <RadioButton Style="{StaticResource Segment}" GroupName="TowerOpacity" Content="25%" Tag="25" Checked="TowerOptions_Changed"/>
-                                        </StackPanel>
-                                    </Border>
-                                </Grid>
-                                <Grid Style="{StaticResource Row}">
-                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
                                         <TextBlock Text="Place" Style="{StaticResource T.Label}"/>
                                         <TextBlock x:Name="PlaceTowerNote" Text="Move and resize it over the game while the dashboard runs." Style="{StaticResource T.Caption}" Margin="0,3,0,0" TextWrapping="Wrap"/>
                                     </StackPanel>
@@ -966,6 +969,145 @@
                                 <TextBlock x:Name="TowerColumnsNote" Style="{StaticResource T.Caption}" Margin="0,3,0,10" TextWrapping="Wrap"/>
                                 <!-- Every column, on or off, moved up and down (MainWindow.Parts.cs) -->
                                 <StackPanel x:Name="TowerColumnsList"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <!-- The lap log, data blocks and horizontal standings (MainWindow.Overlays.cs) -->
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,24,0">
+                                    <TextBlock Text="Lap log" Style="{StaticResource T.Title}"/>
+                                    <TextBlock Text="Your laps, newest first: each time against your best before it, green for a new best, with the track's temperature and laps with an incident or a pit stop marked. Your best on top." Style="{StaticResource T.Caption}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <CheckBox x:Name="LapLogToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Top" Checked="OverlayParts_Click" Unchecked="OverlayParts_Click"/>
+                            </Grid>
+                            <StackPanel x:Name="LapLogOptions" Margin="0,14,0,0">
+                                <Border Style="{StaticResource Divider}"/>
+                                <Grid Style="{StaticResource Row}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="Laps shown" Style="{StaticResource T.Label}" VerticalAlignment="Center"/>
+                                    <Border Grid.Column="1" Style="{StaticResource Segmented}">
+                                        <StackPanel x:Name="LapLogRowsChoice" Orientation="Horizontal">
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="LapLogRows" Content="5" Tag="5" Checked="OverlayOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="LapLogRows" Content="8" Tag="8" Checked="OverlayOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="LapLogRows" Content="10" Tag="10" Checked="OverlayOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="LapLogRows" Content="15" Tag="15" Checked="OverlayOptions_Changed"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                                <Grid Style="{StaticResource Row}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="Track temperature" Style="{StaticResource T.Label}" VerticalAlignment="Center"/>
+                                    <CheckBox x:Name="LapLogTempsToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" Checked="OverlayOptions_Changed" Unchecked="OverlayOptions_Changed"/>
+                                </Grid>
+                                <Grid Style="{StaticResource Row}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                        <TextBlock Text="Place" Style="{StaticResource T.Label}"/>
+                                        <TextBlock x:Name="LapLogPlaceNote" Text="Move and resize it over the game while the dashboard runs." Style="{StaticResource T.Caption}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                    <Button x:Name="LapLogPlaceButton" Grid.Column="1" Style="{StaticResource Btn.Ghost}" Content="Move" Tag="LapLog" VerticalAlignment="Center" Click="PlacePanel_Click"/>
+                                </Grid>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,24,0">
+                                    <TextBlock Text="Data blocks" Style="{StaticResource T.Title}"/>
+                                    <TextBlock Text="The numbers you pick as tiles: position, laps left, fuel, lap times, temperatures, iRating and more." Style="{StaticResource T.Caption}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <CheckBox x:Name="DataBlocksToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Top" Checked="OverlayParts_Click" Unchecked="OverlayParts_Click"/>
+                            </Grid>
+                            <StackPanel x:Name="DataBlocksOptions" Margin="0,14,0,0">
+                                <Border Style="{StaticResource Divider}"/>
+                                <Grid Style="{StaticResource Row}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="Tiles in a row" Style="{StaticResource T.Label}" VerticalAlignment="Center"/>
+                                    <Border Grid.Column="1" Style="{StaticResource Segmented}">
+                                        <StackPanel x:Name="DataBlocksPerRowChoice" Orientation="Horizontal">
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="DataBlocksPerRow" Content="1" Tag="1" Checked="OverlayOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="DataBlocksPerRow" Content="2" Tag="2" Checked="OverlayOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="DataBlocksPerRow" Content="3" Tag="3" Checked="OverlayOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="DataBlocksPerRow" Content="4" Tag="4" Checked="OverlayOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="DataBlocksPerRow" Content="6" Tag="6" Checked="OverlayOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="DataBlocksPerRow" Content="8" Tag="8" Checked="OverlayOptions_Changed"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                                <Grid Style="{StaticResource Row}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                        <TextBlock Text="Place" Style="{StaticResource T.Label}"/>
+                                        <TextBlock x:Name="DataBlocksPlaceNote" Text="Move and resize it over the game while the dashboard runs." Style="{StaticResource T.Caption}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                    <Button x:Name="DataBlocksPlaceButton" Grid.Column="1" Style="{StaticResource Btn.Ghost}" Content="Move" Tag="DataBlocks" VerticalAlignment="Center" Click="PlacePanel_Click"/>
+                                </Grid>
+                                <Border Style="{StaticResource Divider}"/>
+                                <TextBlock Text="Tiles" Style="{StaticResource T.Label}" Margin="0,8,0,0"/>
+                                <TextBlock x:Name="DataBlocksNote" Style="{StaticResource T.Caption}" Margin="0,3,0,10" TextWrapping="Wrap"/>
+                                <StackPanel x:Name="DataBlocksList"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,24,0">
+                                    <TextBlock Text="Horizontal standings" Style="{StaticResource T.Title}"/>
+                                    <TextBlock Text="The cars around you as a strip across the top of the screen, as on a race broadcast: place, name and gap, yours in yellow." Style="{StaticResource T.Caption}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <CheckBox x:Name="TickerToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Top" Checked="OverlayParts_Click" Unchecked="OverlayParts_Click"/>
+                            </Grid>
+                            <StackPanel x:Name="TickerOptions" Margin="0,14,0,0">
+                                <Border Style="{StaticResource Divider}"/>
+                                <Grid Style="{StaticResource Row}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="Cars" Style="{StaticResource T.Label}" VerticalAlignment="Center"/>
+                                    <Border Grid.Column="1" Style="{StaticResource Segmented}">
+                                        <StackPanel x:Name="TickerCarsChoice" Orientation="Horizontal">
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TickerCars" Content="5" Tag="5" Checked="OverlayOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TickerCars" Content="7" Tag="7" Checked="OverlayOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TickerCars" Content="9" Tag="9" Checked="OverlayOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TickerCars" Content="11" Tag="11" Checked="OverlayOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TickerCars" Content="13" Tag="13" Checked="OverlayOptions_Changed"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                                <Grid Style="{StaticResource Row}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                        <TextBlock Text="Gaps" Style="{StaticResource T.Label}"/>
+                                        <TextBlock Text="To the car ahead, or to you (+ for a car ahead of you)." Style="{StaticResource T.Caption}" Margin="0,3,0,0"/>
+                                    </StackPanel>
+                                    <Border Grid.Column="1" Style="{StaticResource Segmented}">
+                                        <StackPanel x:Name="TickerGapChoice" Orientation="Horizontal">
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TickerGap" Content="Interval" Tag="Interval" Checked="OverlayOptions_Changed"/>
+                                            <RadioButton Style="{StaticResource Segment}" GroupName="TickerGap" Content="To you" Tag="You" Checked="OverlayOptions_Changed"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                                <Grid Style="{StaticResource Row}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                        <TextBlock Text="Your class only" Style="{StaticResource T.Label}"/>
+                                        <TextBlock Text="In a multiclass race, only the cars in your class, with their class places." Style="{StaticResource T.Caption}" Margin="0,3,0,0"/>
+                                    </StackPanel>
+                                    <CheckBox x:Name="TickerClassToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" Checked="OverlayOptions_Changed" Unchecked="OverlayOptions_Changed"/>
+                                </Grid>
+                                <Grid Style="{StaticResource Row}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                        <TextBlock Text="Place" Style="{StaticResource T.Label}"/>
+                                        <TextBlock x:Name="TickerPlaceNote" Text="Move and resize it over the game while the dashboard runs." Style="{StaticResource T.Caption}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                    <Button x:Name="TickerPlaceButton" Grid.Column="1" Style="{StaticResource Btn.Ghost}" Content="Move" Tag="Ticker" VerticalAlignment="Center" Click="PlacePanel_Click"/>
+                                </Grid>
                             </StackPanel>
                         </StackPanel>
                     </Border>

@@ -21,7 +21,11 @@ namespace AlmostFastDash.UI
             if (_loading) return;
             _settings.General.DashboardsEnabled = DashboardsToggle.IsChecked == true;
             _settings.General.OverlaysEnabled = OverlaysToggle.IsChecked == true;
-            if (!_settings.General.OverlaysEnabled) StopPlacingTower();
+            if (!_settings.General.OverlaysEnabled)
+            {
+                StopPlacingTower();
+                StopPlacingPanel();
+            }
             ApplySections();
             Save();
         }

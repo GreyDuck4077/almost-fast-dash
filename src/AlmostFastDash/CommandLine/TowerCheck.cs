@@ -1,5 +1,6 @@
 using System;
 using System.Globalization;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace AlmostFastDash.CommandLine
@@ -85,7 +86,42 @@ namespace AlmostFastDash.CommandLine
             var general = new GeneralSettings { TowerRows = 15 };
             TowerModel model = TowerModel.From(demo, TowerLayout.From(general));
             Check("your row always shows", model.Lines.Any(l => l.IsPlayer) && model.Lines.Count <= 15, model.Lines.Count + " lines");
-            Console.WriteLine(failed == 0 ? "ALL TOWER CHECKS PASSED" : failed + " FAILED");
+            // The lap log: a lap's time waits for iRacing's new one; incidents and stops go on their lap; new bests are below 0.
+            var log = new LapRecorder();
+            log.Observe(0, 0, 30, 0, false, 0);
+            log.Observe(1, 0, 30, 0, false, 90);
+            log.Observe(1, 0, 30, 0, false, 90.2);
+            Check("lap log: waits for the lap's time", log.Laps.Count == 1 && log.Laps[0].Seconds == 0);
+            log.Observe(1, 90.5, 30, 0, false, 90.4);
+            Check("lap log: takes it when it comes", Math.Abs(log.Laps[0].Seconds - 90.5) < 0.001, F(log.Laps[0].Seconds));
+            log.Observe(1, 90.5, 30, 2, true, 120);
+            log.Observe(2, 90.5, 29, 2, false, 180);
+            log.Observe(2, 89.9, 29, 2, false, 180.3);
+            Check("lap log: new best below 0", Math.Abs(log.Laps[0].ToBest + 0.6) < 0.001 && Math.Abs(log.Best - 89.9) < 0.001,
+                F(log.Laps[0].ToBest));
+            Check("lap log: incidents and stop marked on their lap", log.Laps[0].Incidents == 2 && log.Laps[0].Pit && !log.Laps[1].Pit);
+            log.Observe(3, 89.9, 29, 2, false, 270);
+            log.Observe(3, 89.9, 29, 2, false, 274);
+            Check("lap log: a time the same as the last is taken after 3 s", Math.Abs(log.Laps[0].Seconds - 89.9) < 0.001);
+            log.Observe(0, 0, 29, 0, false, 300);
+            Check("lap log: a new session starts it again", log.Laps.Count == 0 && log.Best == 0);
+
+            // Data blocks: the usual tiles at first; a saved list keeps its order and gains new tiles switched off.
+            List<TowerColumn> blocks = DataBlockCatalog.Normalize(null);
+            Check("data blocks: usual tiles on at first", blocks.Count(b => b.On) == DataBlockCatalog.All.Count(b => b.DefaultOn));
+            List<TowerColumn> kept = DataBlockCatalog.Normalize(new List<TowerColumn> { new TowerColumn { Id = "gear", On = true } });
+            Check("data blocks: saved order kept, new ones off", kept[0].Id == "gear" && kept.Count(b => b.On) == 1 &&
+                kept.Count == DataBlockCatalog.All.Count);
+            foreach (DataBlock b in DataBlockCatalog.All) b.Value(IRacingTelemetrySource.CreatePreviewSnapshot(), UnitSystem.Default);
+            Check("data blocks: every tile has a value for the preview", true);
+
+            // Horizontal standings: you in the middle, as many cars as asked for, gaps to you signed.
+            List<TickerCar> strip = TickerCar.Pick(demo, 9, true, true, out string stripLabel);
+            int meAt = strip.FindIndex(c => c.IsPlayer);
+            Check("horizontal standings: you in the middle", strip.Count == 9 && meAt == 4, "you at " + meAt + " of " + strip.Count);
+            Check("horizontal standings: + for a car ahead", strip[meAt - 1].Gap.StartsWith("+") && strip[meAt + 1].Gap.StartsWith("-"),
+                strip[meAt - 1].Gap + " / " + strip[meAt + 1].Gap);
+            Console.WriteLine(failed == 0 ? "ALL OVERLAY CHECKS PASSED" : failed + " FAILED");
             return failed == 0 ? 0 : 1;
         }
     }

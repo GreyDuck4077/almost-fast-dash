@@ -123,6 +123,14 @@ namespace AlmostFastDash.Runner
             LightLoop lights = null;
             ScreenSender wheel = null;
             TowerOverlay tower = null;
+            // The other overlays: each made when its switch (and the Overlays section) is on, and closed when either goes off.
+            var panels = new (Func<GeneralSettings, bool> wanted, Func<OverlayPanel> make)[]
+            {
+                (g => g.LapLogEnabled, () => new LapLogPanel()),
+                (g => g.DataBlocksEnabled, () => new DataBlocksPanel()),
+                (g => g.TickerEnabled, () => new HorizontalStandingsPanel())
+            };
+            var panelOverlays = new PanelOverlay[panels.Length];
             LauncherPart launcher = null;
             void FollowParts()
             {
@@ -152,6 +160,16 @@ namespace AlmostFastDash.Runner
                     Console.WriteLine("Standings tower turned off.");
                 }
                 else if (towerWanted && tower == null) tower = new TowerOverlay();
+                for (int p = 0; p < panels.Length; p++)
+                {
+                    bool wanted = parts.OverlaysEnabled && panels[p].wanted(parts);
+                    if (wanted && panelOverlays[p] == null) panelOverlays[p] = new PanelOverlay(panels[p].make());
+                    else if (!wanted && panelOverlays[p] != null)
+                    {
+                        panelOverlays[p].Dispose();
+                        panelOverlays[p] = null;
+                    }
+                }
                 if (parts.LauncherEnabled && launcher == null) launcher = new LauncherPart();
                 else if (!parts.LauncherEnabled) launcher = null;
             }
@@ -221,6 +239,7 @@ namespace AlmostFastDash.Runner
                         }
                         wheel?.SetBrightness(runtime.Settings.General.ScreenBrightness);
                         tower?.Update(snapshot, general);
+                        foreach (PanelOverlay panel in panelOverlays) panel?.Update(snapshot, general);
                         launcher?.Update(snapshot, general);
 
                         bool shiftFlashOn = snapshot.ShiftAlert && ((Environment.TickCount / 140) & 1) == 0;
@@ -379,6 +398,7 @@ namespace AlmostFastDash.Runner
                     wheel?.Dispose();
                     lights?.Dispose();
                     tower?.Dispose();
+                    foreach (PanelOverlay panel in panelOverlays) panel?.Dispose();
                     NoteHidden(null);
                 }
             }

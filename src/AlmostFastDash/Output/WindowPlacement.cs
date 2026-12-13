@@ -24,12 +24,18 @@ namespace AlmostFastDash.Output
             catch (UnauthorizedAccessException) { return null; }
         }
 
+        // Each overlay's window saves from its own thread: one at a time, so none loses another's place.
+        private static readonly object SaveLock = new object();
+
         public static void Save(string mode, Rectangle place)
         {
             try
             {
-                string text = File.Exists(FilePath) ? File.ReadAllText(FilePath) : "";
-                File.WriteAllText(FilePath, Merge(text, mode, place));
+                lock (SaveLock)
+                {
+                    string text = File.Exists(FilePath) ? File.ReadAllText(FilePath) : "";
+                    File.WriteAllText(FilePath, Merge(text, mode, place));
+                }
             }
             catch (IOException) { }
             catch (UnauthorizedAccessException) { }
@@ -72,7 +78,7 @@ namespace AlmostFastDash.Output
                 Rectangle s = saved.Value;
                 // Another dashboard may have another shape: keep the width and where it was. The standings tower keeps its
                 // height instead, so a column added or taken away makes it wider or narrower, not its text smaller.
-                var place = mode == StandingsTower
+                var place = KeepsHeight(mode)
                     ? new Rectangle(s.X, s.Y, Math.Max(MinimumWidth, (int)Math.Round(s.Height * aspect)), s.Height)
                     : new Rectangle(s.X, s.Y, s.Width, Math.Max(1, (int)Math.Round(s.Width / aspect)));
                 long area = (long)place.Width * place.Height, visible = 0;
@@ -100,6 +106,27 @@ namespace AlmostFastDash.Output
                 return new Rectangle(work.X + (int)(work.Width * 0.012), work.Y + (int)(work.Height * 0.1), (int)Math.Round(wide),
                     (int)Math.Round(tall));
             }
+            if (mode == "LapLog")
+            {
+                // Down the right side, below where a relative would be.
+                double tall = work.Height * 0.34, wide = tall * aspect;
+                return new Rectangle(work.Right - (int)Math.Round(wide) - (int)(work.Width * 0.012), work.Y + (int)(work.Height * 0.42),
+                    (int)Math.Round(wide), (int)Math.Round(tall));
+            }
+            if (mode == "DataBlocks")
+            {
+                // Low on the left, under the standings tower.
+                double wide = Math.Min(work.Width * 0.28, work.Height * 0.12 * aspect), tall = wide / aspect;
+                return new Rectangle(work.X + (int)(work.Width * 0.012), work.Bottom - (int)Math.Round(tall) - (int)(work.Height * 0.04),
+                    (int)Math.Round(wide), (int)Math.Round(tall));
+            }
+            if (mode == "Ticker")
+            {
+                // Across the top, in the middle.
+                double wide = work.Width * 0.7, tall = wide / aspect;
+                return new Rectangle(work.X + (int)((work.Width - wide) / 2), work.Y + (int)(work.Height * 0.015), (int)Math.Round(wide),
+                    (int)Math.Round(tall));
+            }
             bool overlay = mode == "Overlay";
             double height = work.Height * (overlay ? 0.26 : 0.45), width = height * aspect;
             double widest = work.Width * (overlay ? 0.6 : 0.7);
@@ -112,6 +139,12 @@ namespace AlmostFastDash.Output
 
         /// <summary>Narrower than this and the dashboard can't be read, or grabbed to make it bigger again.</summary>
         internal const int MinimumWidth = 160;
+
+        /// <summary>
+        /// Overlays that keep their height when their shape changes (a column more makes them wider, not their text smaller);
+        /// the dashboard and the horizontal standings keep their width.
+        /// </summary>
+        internal static bool KeepsHeight(string mode) => mode == StandingsTower || mode == "LapLog" || mode == "DataBlocks";
 
         /// <summary>The name the standings tower's place is kept under.</summary>
         internal const string StandingsTower = "Standings";

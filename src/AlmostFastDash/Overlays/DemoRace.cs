@@ -19,6 +19,10 @@ namespace AlmostFastDash.Overlays
         private readonly Dictionary<int, List<double>> _laps = new Dictionary<int, List<double>>();
         private readonly Dictionary<int, double> _lapClock = new Dictionary<int, double>();
         private DateTime _nextUtc = DateTime.MinValue;
+        private static DemoRace _shared;
+
+        /// <summary>The one made-up race every overlay shows, so they agree with each other.</summary>
+        public static DemoRace Shared => _shared ?? (_shared = new DemoRace());
 
         public DemoRace()
         {

@@ -21,6 +21,7 @@ namespace AlmostFastDash.UI
             LightsToggle.IsChecked = general.LightsEnabled;
             TowerToggle.IsChecked = general.StandingsTowerEnabled;
             LoadTower();
+            LoadOverlayPanels();
             ApplyParts();
         }
 
@@ -60,6 +61,7 @@ namespace AlmostFastDash.UI
         /// </summary>
         private void PlaceTower_Click(object sender, RoutedEventArgs e)
         {
+            StopPlacingPanel();
             if (_placingTower != null)
             {
                 StopPlacingTower();

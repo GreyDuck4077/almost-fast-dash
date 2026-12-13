@@ -41,66 +41,11 @@ namespace AlmostFastDash.UI
         }
 
         /// <summary>The column list: a switch, the column's name and what it shows, and up and down buttons.</summary>
-        private void BuildTowerColumns()
+        private void BuildTowerColumns() => BuildOnOffList(TowerColumnsList, _settings.General.TowerColumns, id =>
         {
-            List<TowerColumn> columns = _settings.General.TowerColumns;
-            TowerColumnsList.Children.Clear();
-            for (int i = 0; i < columns.Count; i++)
-            {
-                TowerColumn column = columns[i];
-                StandingsColumn info = StandingsColumns.Find(column.Id);
-                int index = i;
-                var row = new Grid { Margin = new Thickness(0, 0, 0, 4) };
-                row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-                row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(70) });
-                row.ColumnDefinitions.Add(new ColumnDefinition());
-                row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-                var toggle = new CheckBox { Style = (Style)FindResource("Switch"), IsChecked = column.On,
-                    VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 14, 0), ToolTip = "Show this column" };
-                toggle.Click += (s, e) =>
-                {
-                    column.On = toggle.IsChecked == true;
-                    ShowColumnsNote();
-                    Save();
-                };
-                row.Children.Add(toggle);
-                var header = new TextBlock { Text = info.Header, Style = (Style)FindResource("T.Label"), VerticalAlignment = VerticalAlignment.Center };
-                Grid.SetColumn(header, 1);
-                row.Children.Add(header);
-                var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-                text.Children.Add(new TextBlock { Text = info.Name, Style = (Style)FindResource("T.Label") });
-                text.Children.Add(new TextBlock { Text = info.Description, Style = (Style)FindResource("T.Caption"), TextWrapping = TextWrapping.Wrap });
-                Grid.SetColumn(text, 2);
-                row.Children.Add(text);
-                var moves = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-                moves.Children.Add(MoveButton("", "Move up", index > 0, () => MoveColumn(index, -1)));
-                moves.Children.Add(MoveButton("", "Move down", index < columns.Count - 1, () => MoveColumn(index, 1)));
-                Grid.SetColumn(moves, 3);
-                row.Children.Add(moves);
-                TowerColumnsList.Children.Add(row);
-            }
-            ShowColumnsNote();
-        }
-
-        private Button MoveButton(string icon, string tip, bool enabled, System.Action move)
-        {
-            var button = new Button { Style = (Style)FindResource("Btn.Icon"), Content = icon, ToolTip = tip, IsEnabled = enabled,
-                Margin = new Thickness(4, 0, 0, 0) };
-            button.Click += (s, e) => move();
-            return button;
-        }
-
-        private void MoveColumn(int index, int by)
-        {
-            List<TowerColumn> columns = _settings.General.TowerColumns;
-            int to = index + by;
-            if (to < 0 || to >= columns.Count) return;
-            TowerColumn moved = columns[index];
-            columns.RemoveAt(index);
-            columns.Insert(to, moved);
-            BuildTowerColumns();
-            Save();
-        }
+            StandingsColumn c = StandingsColumns.Find(id);
+            return (c.Header, c.Name, c.Description);
+        }, ShowColumnsNote);
 
         /// <summary>How wide the tower is with the columns that are on.</summary>
         private void ShowColumnsNote()
