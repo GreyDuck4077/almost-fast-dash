@@ -26,6 +26,8 @@ namespace AlmostFastDash.Settings
         /// </summary>
         public bool DashboardsEnabled { get; set; } = true;
         public bool OverlaysEnabled { get; set; } = true;
+        /// <summary>Demo mode: the overlays show over the screen with made-up racing while iRacing isn't in a session.</summary>
+        public bool OverlayDemo { get; set; }
 
         public bool StandingsTowerEnabled { get; set; }
         /// <summary>Rows in the tower, 10 to 30. With more cars than that, the leaders and the cars around you.</summary>

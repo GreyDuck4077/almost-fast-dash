@@ -855,6 +855,17 @@
                         </StackPanel>
                     </Grid>
                     <StackPanel x:Name="OverlaysBody">
+                    <!-- Demo mode: the overlays over the screen with made-up racing, to see and place them without iRacing -->
+                    <Border Style="{StaticResource Card}">
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,24,0">
+                                <TextBlock Text="Demo mode" Style="{StaticResource T.Title}"/>
+                                <TextBlock x:Name="DemoNote" Text="Shows the overlays that are on over your screen with a made-up race: gaps moving, passes, pit stops. Real standings take over as soon as iRacing is in a session." Style="{StaticResource T.Caption}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <CheckBox x:Name="DemoToggle" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Center" Checked="Demo_Click" Unchecked="Demo_Click"/>
+                        </Grid>
+                    </Border>
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <Grid>

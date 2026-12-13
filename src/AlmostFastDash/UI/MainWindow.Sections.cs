@@ -12,6 +12,7 @@ namespace AlmostFastDash.UI
         {
             DashboardsToggle.IsChecked = _settings.General.DashboardsEnabled;
             OverlaysToggle.IsChecked = _settings.General.OverlaysEnabled;
+            DemoToggle.IsChecked = _settings.General.OverlayDemo;
             ApplySections();
         }
 
@@ -23,6 +24,21 @@ namespace AlmostFastDash.UI
             if (!_settings.General.OverlaysEnabled) StopPlacingTower();
             ApplySections();
             Save();
+        }
+
+        /// <summary>
+        /// Demo mode on or off. The dashboard runs the overlays, so turning it on starts the dashboard if it isn't running.
+        /// </summary>
+        private async void Demo_Click(object sender, RoutedEventArgs e)
+        {
+            if (_loading) return;
+            GeneralSettings general = _settings.General;
+            general.OverlayDemo = DemoToggle.IsChecked == true;
+            Save();
+            if (!general.OverlayDemo) return;
+            if (!general.OverlaysEnabled || !general.StandingsTowerEnabled)
+                ShowSaved("Demo mode is on. Turn on Overlays and the standings tower to see it.");
+            if (!IsDashboardRunning()) await StartDashboardAsync();
         }
 
         /// <summary>Each page's On or Off next to its switch, and its contents dimmed while it's off.</summary>

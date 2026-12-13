@@ -14,6 +14,7 @@ namespace AlmostFastDash.Overlays
         private MonitorOutput _window;
         private StandingsTower _tower;
         private TelemetrySnapshot _preview;
+        private DemoRace _demo;
         private int _rows, _generation = -1, _width;
         private long _due;
 
@@ -34,7 +35,10 @@ namespace AlmostFastDash.Overlays
             bool unlocked = OverlayUnlock.Requested(OverlayUnlock.Tower);
             bool live = snapshot != null && snapshot.Connected && !snapshot.IsPreview && snapshot.Standings.Length > 0 &&
                 snapshot.CarState != CarState.Garage;
-            _window.Update(100, live || unlocked, unlocked);
+            // Demo mode (the Overlays page): made-up racing until iRacing has a real session.
+            bool demo = general.OverlayDemo && !live;
+            if (!demo) _demo = null;
+            _window.Update(100, live || unlocked || demo, unlocked);
             if (!_window.Showing || !_window.Ready) return;
 
             long now = System.Diagnostics.Stopwatch.GetTimestamp();
@@ -44,7 +48,8 @@ namespace AlmostFastDash.Overlays
             _generation = _window.Generation;
             _width = _window.PlaceSize.Width;
 
-            TelemetrySnapshot data = live ? snapshot : _preview ?? (_preview = IRacingTelemetrySource.CreatePreviewSnapshot());
+            TelemetrySnapshot data = live ? snapshot : demo ? (_demo ?? (_demo = new DemoRace())).Now()
+                : _preview ?? (_preview = IRacingTelemetrySource.CreatePreviewSnapshot());
             TowerModel model = TowerModel.From(data, rows, general.TowerGap != "Leader", general.TowerClassOnly);
             bool changed = _tower.Draw(model, _width);
             if (changed || whole)
