@@ -150,6 +150,10 @@ namespace AlmostFastDash.UI
             AppPage.Visibility = page == AppPage ? Visibility.Visible : Visibility.Collapsed;
             OverlaysPage.Visibility = page == OverlaysPage ? Visibility.Visible : Visibility.Collapsed;
             StartupPage.Visibility = page == StartupPage ? Visibility.Visible : Visibility.Collapsed;
+            // Where and when the dashboard shows are the dashboards' controls: out of the way on the Overlays and Startup pages.
+            Visibility dashboardControls = page == OverlaysPage || page == StartupPage ? Visibility.Collapsed : Visibility.Visible;
+            ShowOnBar.Visibility = dashboardControls;
+            ShowWhenBar.Visibility = dashboardControls;
             bool dashboards = page == GalleryPage || page == EditorPage;
             if (dashboards) BuildDashboardSubNav();
             ShowSubNav(DashboardSubNav, dashboards);

@@ -40,9 +40,10 @@ namespace AlmostFastDash.UI
             general.OverlayDemo = DemoToggle.IsChecked == true;
             Save();
             if (!general.OverlayDemo) return;
-            if (!general.OverlaysEnabled || !general.StandingsTowerEnabled)
-                ShowSaved("Demo mode is on. Turn on Overlays and the standings tower to see it.");
-            if (!IsDashboardRunning()) await StartDashboardAsync();
+            bool anyOn = general.StandingsTowerEnabled || general.LapLogEnabled || general.DataBlocksEnabled || general.TickerEnabled;
+            if (!general.OverlaysEnabled || !anyOn)
+                ShowSaved("Demo mode is on. Turn on Overlays and an overlay below to see it.");
+            if (!OverlaysRunning()) await StartPartAsync(dashboards: false);
         }
 
         /// <summary>Each page's On or Off next to its switch, and its contents dimmed while it's off.</summary>

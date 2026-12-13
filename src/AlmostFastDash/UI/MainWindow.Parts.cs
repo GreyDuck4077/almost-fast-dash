@@ -68,10 +68,10 @@ namespace AlmostFastDash.UI
                 StopPlacingTower();
                 return;
             }
-            if (!IsDashboardRunning())
+            if (!OverlaysRunning())
             {
-                PlaceTowerNote.Text = "Start the dashboard first: it runs the tower.";
-                ShowSaved("Start the dashboard first.");
+                PlaceTowerNote.Text = "Start the overlays first, with the play button next to Overlays at the top.";
+                ShowSaved("Start the overlays first.");
                 return;
             }
             OverlayUnlock.Write(OverlayUnlock.Tower);

@@ -136,10 +136,10 @@ namespace AlmostFastDash.UI
             StopPlacingTower();
             if (same) return;
             TextBlock note = PlaceNote(button);
-            if (!IsDashboardRunning())
+            if (!OverlaysRunning())
             {
-                note.Text = "Start the dashboard first: it runs the overlays.";
-                ShowSaved("Start the dashboard first.");
+                note.Text = "Start the overlays first, with the play button next to Overlays at the top.";
+                ShowSaved("Start the overlays first.");
                 return;
             }
             string key = (string)button.Tag;

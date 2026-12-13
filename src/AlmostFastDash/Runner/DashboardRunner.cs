@@ -95,6 +95,8 @@ namespace AlmostFastDash.Runner
                         if (File.Exists(DashboardStatusPath) &&
                             File.ReadAllText(DashboardStatusPath).Trim() == Process.GetCurrentProcess().Id.ToString())
                         {
+                            // Before the status, so a play button that writes it again once this has stopped keeps its choice.
+                            RunParts.Clear();
                             File.Delete(DashboardStatusPath);
                             if (File.Exists(ActiveDashboardPath)) File.Delete(ActiveDashboardPath);
                         }
@@ -135,16 +137,19 @@ namespace AlmostFastDash.Runner
             void FollowParts()
             {
                 GeneralSettings parts = runtime.Settings.General;
-                if (parts.LightsEnabled && lights == null)
+                // The main window's two play buttons start and stop the dashboards and the overlays apart (run.parts).
+                (bool runDashboards, bool runOverlays) = RunParts.Read();
+                bool lightsWanted = parts.LightsEnabled && runDashboards;
+                if (lightsWanted && lights == null)
                     lights = new LightLoop(() => preview.Apply(telemetry.GetSnapshot()), () => runtime.Settings, () => runtime.Dashboard,
                         diagnostics.RecordLight);
-                else if (!parts.LightsEnabled && lights != null)
+                else if (!lightsWanted && lights != null)
                 {
                     lights.Dispose();
                     lights = null;
                     Console.WriteLine("LED lights turned off.");
                 }
-                bool wheelWanted = parts.WheelScreenEnabled && parts.DashboardsEnabled;
+                bool wheelWanted = parts.WheelScreenEnabled && parts.DashboardsEnabled && runDashboards;
                 if (wheelWanted && wheel == null) wheel = new ScreenSender(() => runtime.Settings.General, stats);
                 else if (!wheelWanted && wheel != null)
                 {
@@ -152,7 +157,7 @@ namespace AlmostFastDash.Runner
                     wheel = null;
                     Console.WriteLine("Wheel screen turned off.");
                 }
-                bool towerWanted = parts.StandingsTowerEnabled && parts.OverlaysEnabled;
+                bool towerWanted = parts.StandingsTowerEnabled && parts.OverlaysEnabled && runOverlays;
                 if (!towerWanted && tower != null)
                 {
                     tower.Dispose();
@@ -162,12 +167,13 @@ namespace AlmostFastDash.Runner
                 else if (towerWanted && tower == null) tower = new TowerOverlay();
                 for (int p = 0; p < panels.Length; p++)
                 {
-                    bool wanted = parts.OverlaysEnabled && panels[p].wanted(parts);
+                    bool wanted = parts.OverlaysEnabled && runOverlays && panels[p].wanted(parts);
                     if (wanted && panelOverlays[p] == null) panelOverlays[p] = new PanelOverlay(panels[p].make());
                     else if (!wanted && panelOverlays[p] != null)
                     {
                         panelOverlays[p].Dispose();
                         panelOverlays[p] = null;
+                        Console.WriteLine("Overlay turned off.");
                     }
                 }
                 if (parts.LauncherEnabled && launcher == null) launcher = new LauncherPart();
@@ -213,7 +219,7 @@ namespace AlmostFastDash.Runner
                             }
                             // Dashboards turned off (the Dashboards page's switch): no window, nothing drawn; overlays and the
                             // launcher still run.
-                            if (runtime.Settings.General.DashboardsEnabled)
+                            if (runtime.Settings.General.DashboardsEnabled && RunParts.Read().dashboards)
                                 monitor = MonitorOutput.Follow(monitor, runtime.Settings.General, runtime.Dashboard.Name,
                                     runtime.Dashboard.ScreenSize());
                             else if (monitor != null)

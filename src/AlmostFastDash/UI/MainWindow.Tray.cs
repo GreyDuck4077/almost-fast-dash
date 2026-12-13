@@ -45,7 +45,7 @@ namespace AlmostFastDash.UI
                 menu.Items.Add("Open Almost Fast Dash", null, (s, e) => RestoreFromTray());
                 var dashboard = new Forms.ToolStripMenuItem();
                 dashboard.Click += async (s,
-                    e) => { if (IsDashboardRunning()) await StopDashboardAsync(); else await StartDashboardAsync(); };
+                    e) => { if (IsDashboardRunning()) await StopDashboardAsync(); else { await StartPartAsync(dashboards: true); await StartPartAsync(dashboards: false); } };
                 menu.Items.Add(dashboard);
                 menu.Items.Add(new Forms.ToolStripSeparator());
                 menu.Items.Add("Quit", null, (s, e) => Close());
